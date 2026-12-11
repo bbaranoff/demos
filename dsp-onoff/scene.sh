@@ -33,10 +33,10 @@ appel_600
 sleep 3
 say "DSP OFF: pause at a frame boundary. The ARM waits for the DSP: the whole chain stops"
 run "harvard.sh stop"
-sleep 6
+sleep 4
 say "DSP ON again: go. The announcement goes on, then the echo test sends back what the mic hears"
 run "harvard.sh go"
-sleep 17
+sleep 19
 say "Into the phone's mic: one to eight. Back through the echo"
 PULSE_SERVER=$PULSE_SERVER paplay --device=gsm_mic "$W/chiffres.wav"
 sleep 4

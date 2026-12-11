@@ -2,9 +2,239 @@ qosmocon : le téléphone, côté ARM - QEMU Calypso + chargement du firmware, L
 qosmocon: perf: SCHED_RR 2 (osmo-banc-perf; BANC_RT=0 for none)
 qosmocon : DSP pris à chaud sur /tmp/calypso_dsp.sock (dspcon avant ou après ; il vient, part, revient : le firmware redémarre)
 qosmocon : cadencement LOCKSTEP=1 STREAM=1
-qosmocon: QEMU pid 139602 (/usr/local/bin/qemu-system-arm), log qemu.log
-qosmocon: modem pty /dev/pts/36
-got 2 bytes from modem, data looks like: 7e 05  ~.
+qosmocon: QEMU pid 226254 (/usr/local/bin/qemu-system-arm), log qemu.log
+qosmocon: modem pty /dev/pts/39
+got 2 bytes from modem, data looks like: 7e 0a  ~.
+got 1 bytes from modem, data looks like: 03  .
+got 1 bytes from modem, data looks like: 53  S
+got 1 bytes from modem, data looks like: 65  e
+got 1 bytes from modem, data looks like: 74  t
+got 1 bytes from modem, data looks like: 74  t
+got 1 bytes from modem, data looks like: 69  i
+got 1 bytes from modem, data looks like: 6e  n
+got 1 bytes from modem, data looks like: 67  g
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 73  s
+got 1 bytes from modem, data looks like: 6f  o
+got 1 bytes from modem, data looks like: 6d  m
+got 1 bytes from modem, data looks like: 65  e
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 64  d
+got 1 bytes from modem, data looks like: 73  s
+got 1 bytes from modem, data looks like: 70  p
+got 1 bytes from modem, data looks like: 5f  _
+got 1 bytes from modem, data looks like: 61  a
+got 1 bytes from modem, data looks like: 70  p
+got 1 bytes from modem, data looks like: 69  i
+got 1 bytes from modem, data looks like: 2e  .
+got 1 bytes from modem, data looks like: 6e  n
+got 1 bytes from modem, data looks like: 64  d
+got 1 bytes from modem, data looks like: 62  b
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 76  v
+got 1 bytes from modem, data looks like: 61  a
+got 1 bytes from modem, data looks like: 6c  l
+got 1 bytes from modem, data looks like: 75  u
+got 1 bytes from modem, data looks like: 65  e
+got 1 bytes from modem, data looks like: 73  s
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 03  .
+got 1 bytes from modem, data looks like: 53  S
+got 1 bytes from modem, data looks like: 65  e
+got 1 bytes from modem, data looks like: 74  t
+got 1 bytes from modem, data looks like: 74  t
+got 1 bytes from modem, data looks like: 69  i
+got 1 bytes from modem, data looks like: 6e  n
+got 1 bytes from modem, data looks like: 67  g
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 41  A
+got 1 bytes from modem, data looks like: 50  P
+got 1 bytes from modem, data looks like: 49  I
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 4e  N
+got 1 bytes from modem, data looks like: 44  D
+got 1 bytes from modem, data looks like: 42  B
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 70  p
+got 1 bytes from modem, data looks like: 61  a
+got 1 bytes from modem, data looks like: 72  r
+got 1 bytes from modem, data looks like: 61  a
+got 1 bytes from modem, data looks like: 6d  m
+got 1 bytes from modem, data looks like: 65  e
+got 1 bytes from modem, data looks like: 74  t
+got 1 bytes from modem, data looks like: 65  e
+got 1 bytes from modem, data looks like: 72  r
+got 1 bytes from modem, data looks like: 73  s
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 03  .
+got 1 bytes from modem, data looks like: 44  D
+got 1 bytes from modem, data looks like: 53  S
+got 1 bytes from modem, data looks like: 50  P
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 44  D
+got 1 bytes from modem, data looks like: 6f  o
+got 1 bytes from modem, data looks like: 77  w
+got 1 bytes from modem, data looks like: 6e  n
+got 1 bytes from modem, data looks like: 6c  l
+got 1 bytes from modem, data looks like: 6f  o
+got 1 bytes from modem, data looks like: 61  a
+got 1 bytes from modem, data looks like: 64  d
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 53  S
+got 1 bytes from modem, data looks like: 74  t
+got 1 bytes from modem, data looks like: 61  a
+got 1 bytes from modem, data looks like: 74  t
+got 1 bytes from modem, data looks like: 75  u
+got 1 bytes from modem, data looks like: 73  s
+got 1 bytes from modem, data looks like: 3a  :
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 78  x
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 31  1
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 03  .
+got 1 bytes from modem, data looks like: 44  D
+got 1 bytes from modem, data looks like: 53  S
+got 1 bytes from modem, data looks like: 50  P
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 41  A
+got 1 bytes from modem, data looks like: 50  P
+got 1 bytes from modem, data looks like: 49  I
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 56  V
+got 1 bytes from modem, data looks like: 65  e
+got 1 bytes from modem, data looks like: 72  r
+got 1 bytes from modem, data looks like: 73  s
+got 1 bytes from modem, data looks like: 69  i
+got 1 bytes from modem, data looks like: 6f  o
+got 1 bytes from modem, data looks like: 6e  n
+got 1 bytes from modem, data looks like: 3a  :
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 78  x
+got 1 bytes from modem, data looks like: 34  4
+got 1 bytes from modem, data looks like: 65  e
+got 1 bytes from modem, data looks like: 32  2
+got 1 bytes from modem, data looks like: 61  a
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 78  x
+got 1 bytes from modem, data looks like: 34  4
+got 1 bytes from modem, data looks like: 39  9
+got 1 bytes from modem, data looks like: 31  1
+got 1 bytes from modem, data looks like: 61  a
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 03  .
+got 1 bytes from modem, data looks like: 46  F
+got 1 bytes from modem, data looks like: 69  i
+got 1 bytes from modem, data looks like: 6e  n
+got 1 bytes from modem, data looks like: 69  i
+got 1 bytes from modem, data looks like: 73  s
+got 1 bytes from modem, data looks like: 68  h
+got 1 bytes from modem, data looks like: 69  i
+got 1 bytes from modem, data looks like: 6e  n
+got 1 bytes from modem, data looks like: 67  g
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 64  d
+got 1 bytes from modem, data looks like: 6f  o
+got 1 bytes from modem, data looks like: 77  w
+got 1 bytes from modem, data looks like: 6e  n
+got 1 bytes from modem, data looks like: 6c  l
+got 1 bytes from modem, data looks like: 6f  o
+got 1 bytes from modem, data looks like: 61  a
+got 1 bytes from modem, data looks like: 64  d
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 70  p
+got 1 bytes from modem, data looks like: 68  h
+got 1 bytes from modem, data looks like: 61  a
+got 1 bytes from modem, data looks like: 73  s
+got 1 bytes from modem, data looks like: 65  e
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 03  .
+got 1 bytes from modem, data looks like: 44  D
+got 1 bytes from modem, data looks like: 53  S
+got 1 bytes from modem, data looks like: 50  P
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 44  D
+got 1 bytes from modem, data looks like: 6f  o
+got 1 bytes from modem, data looks like: 77  w
+got 1 bytes from modem, data looks like: 6e  n
+got 1 bytes from modem, data looks like: 6c  l
+got 1 bytes from modem, data looks like: 6f  o
+got 1 bytes from modem, data looks like: 61  a
+got 1 bytes from modem, data looks like: 64  d
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 53  S
+got 1 bytes from modem, data looks like: 74  t
+got 1 bytes from modem, data looks like: 61  a
+got 1 bytes from modem, data looks like: 74  t
+got 1 bytes from modem, data looks like: 75  u
+got 1 bytes from modem, data looks like: 73  s
+got 1 bytes from modem, data looks like: 3a  :
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 78  x
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 32  2
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 03  .
+got 1 bytes from modem, data looks like: 44  D
+got 1 bytes from modem, data looks like: 53  S
+got 1 bytes from modem, data looks like: 50  P
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 41  A
+got 1 bytes from modem, data looks like: 50  P
+got 1 bytes from modem, data looks like: 49  I
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 56  V
+got 1 bytes from modem, data looks like: 65  e
+got 1 bytes from modem, data looks like: 72  r
+got 1 bytes from modem, data looks like: 73  s
+got 1 bytes from modem, data looks like: 69  i
+got 1 bytes from modem, data looks like: 6f  o
+got 1 bytes from modem, data looks like: 6e  n
+got 1 bytes from modem, data looks like: 3a  :
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 78  x
+got 1 bytes from modem, data looks like: 33  3
+got 1 bytes from modem, data looks like: 36  6
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 36  6
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 78  x
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 05  .
 got 1 bytes from modem, data looks like: 03  .
 got 1 bytes from modem, data looks like: 07  .
 got 1 bytes from modem, data looks like: 7d  }
@@ -31,42 +261,55 @@ Block size 1024
 Progress: 1%Progress: 3%Progress: 4%Progress: 6%Progress: 7%Progress: 9%Progress: 11%Progress: 12%Progress: 14%Progress: 15%Progress: 17%Progress: 18%Progress: 20%Progress: 22%Progress: 23%Progress: 25%Progress: 26%Progress: 28%Progress: 29%Progress: 31%Progress: 33%Progress: 34%Progress: 36%Progress: 37%Progress: 39%Progress: 40%Progress: 42%Progress: 44%Progress: 45%Progress: 47%Progress: 48%Progress: 50%Progress: 51%Progress: 53%Progress: 55%Progress: 56%Progress: 58%Progress: 59%Progress: 61%Progress: 62%Progress: 64%Progress: 66%Progress: 67%Progress: 69%Progress: 70%Progress: 72%Progress: 73%Progress: 75%Progress: 77%Progress: 78%Progress: 80%Progress: 81%Progress: 83%Progress: 84%Progress: 86%Progress: 88%Progress: 89%Progress: 91%Progress: 92%Progress: 94%Progress: 95%Progress: 97%Progress: 99%Progress: 100%Finished, sent 64 blocks in total
 Received branch ack, your code is running now!
 L1CTL_RESET_REQ: FULL!L1CTL_RESET_REQ: FULL!L1CTL_PM_REQ start=1 end=1
-PM MEAS: ARFCN=1, 84   dBm at baseband, -54  dBm at RF
+PM MEAS: ARFCN=1, 85   dBm at baseband, -52  dBm at RF
 L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
-Starting FCCH RecognitionFB0 (551:3): TOA= 2544, Power= -47dBm, Angle=   -1Hz
-FB1 (561:8): TOA= 8755, Power= -47dBm, Angle=   -1Hz
+Starting FCCH RecognitionFB0 (551:6): TOA= 6288, Power= -45dBm, Angle=   -1Hz
+FB1 (561:8): TOA= 8755, Power= -45dBm, Angle=   -1Hz
   fn_offset=559 (fn=561 + attempt=8 + ntdma = 6)
   delay=8 (fn_offset=559 + 11 - fn=561 - 1
   scheduling next FB/SB detection task with delay 8
 =>FB @ FNR 559 fn_offset=559 qbits=4836
 Synchronize_TDMA
-SB2 (1126:2): TOA=   23, Power= -50dBm, Angle=   94Hz
-=> SB 0x0036641d: BSIC=7 fn=944255(712/13/41) qbits=0
-Synchronize_TDMA
-=>FB @ FNR 1124 fn_offset=944254 qbits=4908
 L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
-Starting FCCH RecognitionFB0 (944541:10): TOA=11280, Power= -47dBm, Angle=   -1Hz
-FB1 (944551:8): TOA= 8755, Power= -47dBm, Angle=   -1Hz
-  fn_offset=944549 (fn=944551 + attempt=8 + ntdma = 6)
-  delay=8 (fn_offset=944549 + 11 - fn=944551 - 1
+Starting FCCH RecognitionFB0 (1135:6): TOA= 6288, Power= -45dBm, Angle=   -1Hz
+FB1 (1145:8): TOA= 8755, Power= -45dBm, Angle=   -1Hz
+  fn_offset=1143 (fn=1145 + attempt=8 + ntdma = 6)
+  delay=8 (fn_offset=1143 + 11 - fn=1145 - 1
   scheduling next FB/SB detection task with delay 8
-=>FB @ FNR 944549 fn_offset=944549 qbits=4836
+=>FB @ FNR 1143 fn_offset=1143 qbits=4836
 Synchronize_TDMA
-SB1 (1889105:1): TOA=   24, Power= -51dBm, Angle=   10Hz
-=> SB 0x001e641d: BSIC=7 fn=944561(712/ 7/41)=> DSP reports SB in bit that is 1933587297 bits in the future?!?
+SB2 (2294:2): TOA=   23, Power= -48dBm, Angle=  177Hz
+=> SB 0x01c9c21c: BSIC=7 fn=516508(389/18/31) qbits=0
 Synchronize_TDMA
-=> DSP reports FB in bit that is 1933587274 bits in the future?!?
-nb_cmd(0) and rxnb.msg != NULLL1CTL_PARAM_REQ (ta=0, tx_power=14)
-L1CTL_RACH_REQ (ra=0x0a, offset=2, combined=1, uic=0xff)
+=>FB @ FNR 2292 fn_offset=516507 qbits=4908
+L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
+Starting FCCH RecognitionFB0 (516641:2): TOA= 1296, Power= -45dBm, Angle=   -1Hz
+FB1 (516651:8): TOA= 8751, Power= -45dBm, Angle=   -1Hz
+  fn_offset=516649 (fn=516651 + attempt=8 + ntdma = 6)
+  delay=8 (fn_offset=516649 + 11 - fn=516651 - 1
+  scheduling next FB/SB detection task with delay 8
+=>FB @ FNR 516649 fn_offset=516649 qbits=4820
+Synchronize_TDMA
+SB1 (1033305:1): TOA=   24, Power= -49dBm, Angle=  107Hz
+=> SB 0x01bdc21c: BSIC=7 fn=516661(389/15/31) qbits=4
+Synchronize_TDMA
+=>FB @ FNR 1033304 fn_offset=516661 qbits=4912
 L1CTL_PARAM_REQ (ta=0, tx_power=14)
-L1CTL_RACH_REQ (ra=0x0e, offset=116, combined=1, uic=0xff)
+L1CTL_RACH_REQ (ra=0x0f, offset=10, combined=1, uic=0xff)
+L1CTL_PARAM_REQ (ta=0, tx_power=14)
+L1CTL_RACH_REQ (ra=0x0c, offset=117, combined=1, uic=0xff)
 L1CTL_RESET_REQ: SCHED!L1CTL_PARAM_REQ (ta=0, tx_power=14)
 L1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_DM_EST_REQ (chan_nr=0x41, tsc=7)
 L1CTL_DM_EST_REQ indicates H0 (ARFCN=1)
 L1CTL_DATA_REQ (link_id=0x00)
 ul=008336b4, ul->payload=008336b8, data_ind=008336b8, data_ind->data=008336b8 l3h=008336b8
-BAT-ADC:   0   0   0   0   0   0   0   0  
+L1CTL_DATA_REQ (link_id=0x00)
+ul=00833184, ul->payload=00833188, data_ind=00833188, data_ind->data=00833188 l3h=00833188
+L1CTL_DATA_REQ (link_id=0x00)
+ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportBAT-ADC:   0   0   0   0   0   0   0   0  
 	Charger at 0 mV.
 	Battery at 0 mV.
 	Charging at 0 mA.
@@ -78,11 +321,6 @@ BAT-ADC:   0   0   0   0   0   0   0   0
 	battery-info.flags=0x00000000
 	bat_compal_e88_chg_state=0
 L1CTL_DATA_REQ (link_id=0x00)
-ul=00833184, ul->payload=00833188, data_ind=00833188, data_ind->data=00833188 l3h=00833188
-L1CTL_DATA_REQ (link_id=0x00)
-ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
-L1CTL_DATA_REQ (link_id=0x40)
-updating measurement reportL1CTL_DATA_REQ (link_id=0x00)
 ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
 L1CTL_DATA_REQ (link_id=0x00)
 ul=0083341c, ul->payload=00833420, data_ind=00833420, data_ind->data=00833420 l3h=00833420
@@ -93,17 +331,17 @@ L1CTL_DATA_REQ (link_id=0x00)
 ul=0083341c, ul->payload=00833420, data_ind=00833420, data_ind->data=00833420 l3h=00833420
 L1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_DM_REL_REQL1CTL_RESET_REQ: FULL!L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
-Starting FCCH RecognitionFB0 (945449:4): TOA= 3792, Power= -47dBm, Angle=   -1Hz
-FB1 (945459:8): TOA= 8755, Power= -47dBm, Angle=   -1Hz
-  fn_offset=945457 (fn=945459 + attempt=8 + ntdma = 6)
-  delay=8 (fn_offset=945457 + 11 - fn=945459 - 1
+Starting FCCH RecognitionFB0 (517559:3): TOA= 2544, Power= -45dBm, Angle=   -1Hz
+FB1 (517569:8): TOA= 8755, Power= -45dBm, Angle=   -1Hz
+  fn_offset=517567 (fn=517569 + attempt=8 + ntdma = 6)
+  delay=8 (fn_offset=517567 + 11 - fn=517569 - 1
   scheduling next FB/SB detection task with delay 8
-=>FB @ FNR 945457 fn_offset=945457 qbits=4836
+=>FB @ FNR 517567 fn_offset=517567 qbits=4836
 Synchronize_TDMA
-SB1 (1890921:1): TOA=   23, Power= -51dBm, Angle=  144Hz
-=> SB 0x0195641d: BSIC=7 fn=945469(713/ 5/31)=> DSP reports SB in bit that is 1931317296 bits in the future?!?
+SB1 (1035141:1): TOA=   24, Power= -49dBm, Angle=  -24Hz
+=> SB 0x015dc31c: BSIC=7 fn=517579(390/23/31) qbits=4
 Synchronize_TDMA
-=> DSP reports FB in bit that is 1931317273 bits in the future?!?
+=>FB @ FNR 1035140 fn_offset=517579 qbits=4912
 L1CTL_NEIGH_PM_REQ new list with 0 entries
 BAT-ADC:   0   0   0   0   0   0   0   0  
 	Charger at 0 mV.
@@ -119,29 +357,29 @@ BAT-ADC:   0   0   0   0   0   0   0   0
 L1CTL_RESET_REQ: FULL!L1CTL_PM_REQ start=1 end=1
 PM MEAS: ARFCN=1, 83   dBm at baseband, -54  dBm at RF
 L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
-Starting FCCH RecognitionFB0 (946631:3): TOA= 2544, Power= -47dBm, Angle=   -1Hz
-FB1 (946641:8): TOA= 8755, Power= -47dBm, Angle=   -1Hz
-  fn_offset=946639 (fn=946641 + attempt=8 + ntdma = 6)
-  delay=8 (fn_offset=946639 + 11 - fn=946641 - 1
+Starting FCCH RecognitionFB0 (518741:3): TOA= 2544, Power= -47dBm, Angle=   -1Hz
+FB1 (518751:8): TOA= 8755, Power= -47dBm, Angle=   -1Hz
+  fn_offset=518749 (fn=518751 + attempt=8 + ntdma = 6)
+  delay=8 (fn_offset=518749 + 11 - fn=518751 - 1
   scheduling next FB/SB detection task with delay 8
-=>FB @ FNR 946639 fn_offset=946639 qbits=4836
+=>FB @ FNR 518749 fn_offset=518749 qbits=4836
 Synchronize_TDMA
-SB1 (1893285:1): TOA=   24, Power= -51dBm, Angle=  195Hz
-=> SB 0x00ca641d: BSIC=7 fn=946652(713/18/41)=> DSP reports SB in bit that is 1928362297 bits in the future?!?
+SB1 (1037505:1): TOA=   24, Power= -51dBm, Angle=  -40Hz
+=> SB 0x00aac31c: BSIC=7 fn=518762(391/10/41) qbits=4
 Synchronize_TDMA
-=> DSP reports FB in bit that is 1928362274 bits in the future?!?
+=>FB @ FNR 1037504 fn_offset=518762 qbits=4912
 L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
-Starting FCCH RecognitionFB0 (946979:2): TOA= 1296, Power= -47dBm, Angle=   -1Hz
-FB1 (946989:8): TOA= 8755, Power= -47dBm, Angle=   -1Hz
-  fn_offset=946987 (fn=946989 + attempt=8 + ntdma = 6)
-  delay=8 (fn_offset=946987 + 11 - fn=946989 - 1
+Starting FCCH RecognitionFB0 (518987:2): TOA= 1296, Power= -47dBm, Angle=   -1Hz
+FB1 (518997:8): TOA= 8755, Power= -47dBm, Angle=   -1Hz
+  fn_offset=518995 (fn=518997 + attempt=8 + ntdma = 6)
+  delay=8 (fn_offset=518995 + 11 - fn=518997 - 1
   scheduling next FB/SB detection task with delay 8
-=>FB @ FNR 946987 fn_offset=946987 qbits=4836
+=>FB @ FNR 518995 fn_offset=518995 qbits=4836
 Synchronize_TDMA
-SB1 (1893981:1): TOA=   23, Power= -51dBm, Angle=   80Hz
-=> SB 0x0105651d: BSIC=7 fn=946999(714/ 1/31)=> DSP reports SB in bit that is 1927492296 bits in the future?!?
+SB1 (1037997:1): TOA=   24, Power= -51dBm, Angle=   67Hz
+=> SB 0x01d5c31c: BSIC=7 fn=519007(391/21/31) qbits=4
 Synchronize_TDMA
-=> DSP reports FB in bit that is 1927492273 bits in the future?!?
+=>FB @ FNR 1037996 fn_offset=519007 qbits=4912
 L1CTL_NEIGH_PM_REQ new list with 0 entries
 nb_cmd(0) and rxnb.msg != NULLBAT-ADC:   0   0   0   0   0   0   0   0  
 	Charger at 0 mV.
@@ -154,7 +392,7 @@ nb_cmd(0) and rxnb.msg != NULLBAT-ADC:   0   0   0   0   0   0   0   0
 	BCICTL2=0x000
 	battery-info.flags=0x00000000
 	bat_compal_e88_chg_state=0
-[1;32mhello[0m [1;37ma[0m [1;35m40c3[0m [36m(0x836920, fn=948079)[0m
+[1;32mhello[0m [1;37ma[0m [1;35m40c3[0m [36m(0x836920, fn=520304)[0m
 BAT-ADC:   0   0   0   0   0   0   0   0  
 	Charger at 0 mV.
 	Battery at 0 mV.

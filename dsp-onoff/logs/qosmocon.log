@@ -2,9 +2,28 @@ qosmocon : le téléphone, côté ARM - QEMU Calypso + chargement du firmware, L
 qosmocon: perf: SCHED_RR 2 (osmo-banc-perf; BANC_RT=0 for none)
 qosmocon : DSP pris à chaud sur /tmp/calypso_dsp.sock (dspcon avant ou après ; il vient, part, revient : le firmware redémarre)
 qosmocon : cadencement LOCKSTEP=1 STREAM=1
-qosmocon: QEMU pid 192572 (/usr/local/bin/qemu-system-arm), log qemu.log
-qosmocon: modem pty /dev/pts/40
-got 2 bytes from modem, data looks like: 3e 69  >i
+qosmocon: QEMU pid 223987 (/usr/local/bin/qemu-system-arm), log qemu.log
+qosmocon: modem pty /dev/pts/39
+got 2 bytes from modem, data looks like: 7e 05  ~.
+got 1 bytes from modem, data looks like: 03  .
+got 1 bytes from modem, data looks like: 07  .
+got 1 bytes from modem, data looks like: 7d  }
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 7d  }
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 7d  }
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 7d  }
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 7d  }
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 7d  }
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 7d  }
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 3e  >
+got 1 bytes from modem, data looks like: 69  i
 Received ident ack from phone, sending parameter sequence
 read_file(/opt/GSM/firmware/board/compal_e88/layer1.highram.bin): file_size=65128, hdr_len=0, dnload_len=65131
 Received parameter ack from phone, starting download
@@ -12,35 +31,35 @@ Block size 1024
 Progress: 1%Progress: 3%Progress: 4%Progress: 6%Progress: 7%Progress: 9%Progress: 11%Progress: 12%Progress: 14%Progress: 15%Progress: 17%Progress: 18%Progress: 20%Progress: 22%Progress: 23%Progress: 25%Progress: 26%Progress: 28%Progress: 29%Progress: 31%Progress: 33%Progress: 34%Progress: 36%Progress: 37%Progress: 39%Progress: 40%Progress: 42%Progress: 44%Progress: 45%Progress: 47%Progress: 48%Progress: 50%Progress: 51%Progress: 53%Progress: 55%Progress: 56%Progress: 58%Progress: 59%Progress: 61%Progress: 62%Progress: 64%Progress: 66%Progress: 67%Progress: 69%Progress: 70%Progress: 72%Progress: 73%Progress: 75%Progress: 77%Progress: 78%Progress: 80%Progress: 81%Progress: 83%Progress: 84%Progress: 86%Progress: 88%Progress: 89%Progress: 91%Progress: 92%Progress: 94%Progress: 95%Progress: 97%Progress: 99%Progress: 100%Finished, sent 64 blocks in total
 Received branch ack, your code is running now!
 L1CTL_RESET_REQ: FULL!L1CTL_RESET_REQ: FULL!L1CTL_PM_REQ start=1 end=1
-PM MEAS: ARFCN=1, 86   dBm at baseband, -51  dBm at RF
+PM MEAS: ARFCN=1, 86   dBm at baseband, -52  dBm at RF
 L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
-Starting FCCH RecognitionFB0 (552:5): TOA= 5040, Power= -44dBm, Angle=   -1Hz
-FB1 (562:8): TOA= 8755, Power= -44dBm, Angle=   -1Hz
-  fn_offset=560 (fn=562 + attempt=8 + ntdma = 6)
-  delay=8 (fn_offset=560 + 11 - fn=562 - 1
+Starting FCCH RecognitionFB0 (550:6): TOA= 6288, Power= -45dBm, Angle=   -1Hz
+FB1 (560:8): TOA= 8755, Power= -45dBm, Angle=   -1Hz
+  fn_offset=558 (fn=560 + attempt=8 + ntdma = 6)
+  delay=8 (fn_offset=558 + 11 - fn=560 - 1
   scheduling next FB/SB detection task with delay 8
-=>FB @ FNR 560 fn_offset=560 qbits=4836
+=>FB @ FNR 558 fn_offset=558 qbits=4836
 Synchronize_TDMA
-SB2 (1128:2): TOA=   23, Power= -47dBm, Angle=  205Hz
-=> SB 0x003a131c: BSIC=7 fn=50480(38/14/41) qbits=0
+SB2 (1124:2): TOA=   23, Power= -48dBm, Angle=  165Hz
+=> SB 0x0185ba1c: BSIC=7 fn=494833(373/ 1/31) qbits=0
 Synchronize_TDMA
-=>FB @ FNR 1126 fn_offset=50479 qbits=4908
+=>FB @ FNR 1122 fn_offset=494832 qbits=4908
 L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
-Starting FCCH RecognitionFB0 (50654:2): TOA= 1296, Power= -44dBm, Angle=   -1Hz
-FB1 (50664:8): TOA= 8755, Power= -44dBm, Angle=   -1Hz
-  fn_offset=50662 (fn=50664 + attempt=8 + ntdma = 6)
-  delay=8 (fn_offset=50662 + 11 - fn=50664 - 1
+Starting FCCH RecognitionFB0 (495017:2): TOA= 1296, Power= -45dBm, Angle=   -1Hz
+FB1 (495027:8): TOA= 8755, Power= -45dBm, Angle=   -1Hz
+  fn_offset=495025 (fn=495027 + attempt=8 + ntdma = 6)
+  delay=8 (fn_offset=495025 + 11 - fn=495027 - 1
   scheduling next FB/SB detection task with delay 8
-=>FB @ FNR 50662 fn_offset=50662 qbits=4836
+=>FB @ FNR 495025 fn_offset=495025 qbits=4836
 Synchronize_TDMA
-SB1 (101331:1): TOA=   23, Power= -48dBm, Angle=  136Hz
-=> SB 0x0101131c: BSIC=7 fn=50674(38/ 0/31) qbits=0
+SB1 (990057:1): TOA=   23, Power= -49dBm, Angle=   38Hz
+=> SB 0x01ddba1c: BSIC=7 fn=495037(373/23/31) qbits=0
 Synchronize_TDMA
-=>FB @ FNR 101330 fn_offset=50674 qbits=4908
-nb_cmd(0) and rxnb.msg != NULLL1CTL_PARAM_REQ (ta=0, tx_power=14)
-L1CTL_RACH_REQ (ra=0x07, offset=5, combined=1, uic=0xff)
+=>FB @ FNR 990056 fn_offset=495037 qbits=4908
 L1CTL_PARAM_REQ (ta=0, tx_power=14)
-L1CTL_RACH_REQ (ra=0x0b, offset=123, combined=1, uic=0xff)
+L1CTL_RACH_REQ (ra=0x02, offset=1, combined=1, uic=0xff)
+L1CTL_PARAM_REQ (ta=0, tx_power=14)
+L1CTL_RACH_REQ (ra=0x09, offset=122, combined=1, uic=0xff)
 L1CTL_RESET_REQ: SCHED!L1CTL_PARAM_REQ (ta=0, tx_power=14)
 L1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_DM_EST_REQ (chan_nr=0x41, tsc=7)
@@ -71,20 +90,20 @@ L1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_DATA_REQ (link_id=0x00)
 ul=00833184, ul->payload=00833188, data_ind=00833188, data_ind->data=00833188 l3h=00833188
 L1CTL_DATA_REQ (link_id=0x00)
-ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
+ul=0083341c, ul->payload=00833420, data_ind=00833420, data_ind->data=00833420 l3h=00833420
 L1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_DM_REL_REQL1CTL_RESET_REQ: FULL!L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
-Starting FCCH RecognitionFB0 (51572:4): TOA= 3792, Power= -44dBm, Angle=   -1Hz
-FB1 (51582:8): TOA= 8755, Power= -44dBm, Angle=   -1Hz
-  fn_offset=51580 (fn=51582 + attempt=8 + ntdma = 6)
-  delay=8 (fn_offset=51580 + 11 - fn=51582 - 1
+Starting FCCH RecognitionFB0 (495935:4): TOA= 3792, Power= -45dBm, Angle=   -1Hz
+FB1 (495945:8): TOA= 8755, Power= -45dBm, Angle=   -1Hz
+  fn_offset=495943 (fn=495945 + attempt=8 + ntdma = 6)
+  delay=8 (fn_offset=495943 + 11 - fn=495945 - 1
   scheduling next FB/SB detection task with delay 8
-=>FB @ FNR 51580 fn_offset=51580 qbits=4836
+=>FB @ FNR 495943 fn_offset=495943 qbits=4836
 Synchronize_TDMA
-SB1 (103167:1): TOA=   23, Power= -48dBm, Angle=  181Hz
-=> SB 0x0121131c: BSIC=7 fn=51592(38/ 8/31) qbits=0
+SB1 (991893:1): TOA=   24, Power= -49dBm, Angle=   52Hz
+=> SB 0x0115bb1c: BSIC=7 fn=495955(374/ 5/31) qbits=4
 Synchronize_TDMA
-=>FB @ FNR 103166 fn_offset=51592 qbits=4908
+=>FB @ FNR 991892 fn_offset=495955 qbits=4912
 L1CTL_NEIGH_PM_REQ new list with 0 entries
 BAT-ADC:   0   0   0   0   0   0   0   0  
 	Charger at 0 mV.
@@ -100,29 +119,29 @@ BAT-ADC:   0   0   0   0   0   0   0   0
 L1CTL_RESET_REQ: FULL!L1CTL_PM_REQ start=1 end=1
 PM MEAS: ARFCN=1, 86   dBm at baseband, -51  dBm at RF
 L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
-Starting FCCH RecognitionFB0 (52754:3): TOA= 2544, Power= -44dBm, Angle=   -1Hz
-FB1 (52764:8): TOA= 8755, Power= -44dBm, Angle=   -1Hz
-  fn_offset=52762 (fn=52764 + attempt=8 + ntdma = 6)
-  delay=8 (fn_offset=52762 + 11 - fn=52764 - 1
+Starting FCCH RecognitionFB0 (497117:3): TOA= 2544, Power= -44dBm, Angle=   -1Hz
+FB1 (497127:8): TOA= 8755, Power= -44dBm, Angle=   -1Hz
+  fn_offset=497125 (fn=497127 + attempt=8 + ntdma = 6)
+  delay=8 (fn_offset=497125 + 11 - fn=497127 - 1
   scheduling next FB/SB detection task with delay 8
-=>FB @ FNR 52762 fn_offset=52762 qbits=4836
+=>FB @ FNR 497125 fn_offset=497125 qbits=4836
 Synchronize_TDMA
-SB1 (105531:1): TOA=   23, Power= -48dBm, Angle=   69Hz
-=> SB 0x00d6131c: BSIC=7 fn=52775(39/21/41) qbits=0
+SB1 (994257:1): TOA=   23, Power= -48dBm, Angle=   52Hz
+=> SB 0x004abb1c: BSIC=7 fn=497138(374/18/41) qbits=0
 Synchronize_TDMA
-=>FB @ FNR 105530 fn_offset=52775 qbits=4908
+=>FB @ FNR 994256 fn_offset=497138 qbits=4908
 L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
-Starting FCCH RecognitionFB0 (53051:2): TOA= 1296, Power= -44dBm, Angle=   -1Hz
-FB1 (53061:8): TOA= 8755, Power= -44dBm, Angle=   -1Hz
-  fn_offset=53059 (fn=53061 + attempt=8 + ntdma = 6)
-  delay=8 (fn_offset=53059 + 11 - fn=53061 - 1
+Starting FCCH RecognitionFB0 (497363:2): TOA= 1296, Power= -44dBm, Angle=   -1Hz
+FB1 (497373:8): TOA= 8755, Power= -44dBm, Angle=   -1Hz
+  fn_offset=497371 (fn=497373 + attempt=8 + ntdma = 6)
+  delay=8 (fn_offset=497371 + 11 - fn=497373 - 1
   scheduling next FB/SB detection task with delay 8
-=>FB @ FNR 53059 fn_offset=53059 qbits=4836
+=>FB @ FNR 497371 fn_offset=497371 qbits=4836
 Synchronize_TDMA
-SB1 (106125:1): TOA=   24, Power= -48dBm, Angle=   27Hz
-=> SB 0x0115141c: BSIC=7 fn=53071(40/ 5/31) qbits=4
+SB1 (994749:1): TOA=   23, Power= -48dBm, Angle=   76Hz
+=> SB 0x018dbb1c: BSIC=7 fn=497383(375/ 3/31) qbits=0
 Synchronize_TDMA
-=>FB @ FNR 106124 fn_offset=53071 qbits=4912
+=>FB @ FNR 994748 fn_offset=497383 qbits=4908
 L1CTL_NEIGH_PM_REQ new list with 0 entries
 nb_cmd(0) and rxnb.msg != NULLBAT-ADC:   0   0   0   0   0   0   0   0  
 	Charger at 0 mV.
@@ -147,27 +166,27 @@ BAT-ADC:   0   0   0   0   0   0   0   0
 	battery-info.flags=0x00000000
 	bat_compal_e88_chg_state=0
 L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
-Starting FCCH RecognitionFB0 (55132:9): TOA=10032, Power= -44dBm, Angle=   -1Hz
-FB1 (55142:8): TOA= 8755, Power= -44dBm, Angle=   -1Hz
-  fn_offset=55140 (fn=55142 + attempt=8 + ntdma = 6)
-  delay=8 (fn_offset=55140 + 11 - fn=55142 - 1
+Starting FCCH RecognitionFB0 (499454:4): TOA= 3792, Power= -44dBm, Angle=   -1Hz
+FB1 (499464:8): TOA= 8755, Power= -44dBm, Angle=   -1Hz
+  fn_offset=499462 (fn=499464 + attempt=8 + ntdma = 6)
+  delay=8 (fn_offset=499462 + 11 - fn=499464 - 1
   scheduling next FB/SB detection task with delay 8
-=>FB @ FNR 55140 fn_offset=55140 qbits=4836
+=>FB @ FNR 499462 fn_offset=499462 qbits=4836
 Synchronize_TDMA
-SB1 (110287:1): TOA=   23, Power= -48dBm, Angle=  -14Hz
-=> SB 0x0099141c: BSIC=7 fn=55152(41/ 6/21) qbits=0
+SB1 (998931:1): TOA=   24, Power= -48dBm, Angle=   -5Hz
+=> SB 0x0139bc1c: BSIC=7 fn=499474(376/14/31) qbits=4
 Synchronize_TDMA
-=>FB @ FNR 110286 fn_offset=55152 qbits=4908
+=>FB @ FNR 998930 fn_offset=499474 qbits=4912
+nb_cmd(0) and rxnb.msg != NULLL1CTL_PARAM_REQ (ta=0, tx_power=14)
+L1CTL_RACH_REQ (ra=0xf1, offset=10, combined=1, uic=0xff)
 L1CTL_PARAM_REQ (ta=0, tx_power=14)
-L1CTL_RACH_REQ (ra=0xf7, offset=0, combined=1, uic=0xff)
-L1CTL_PARAM_REQ (ta=0, tx_power=14)
-L1CTL_RACH_REQ (ra=0xe5, offset=116, combined=1, uic=0xff)
+L1CTL_RACH_REQ (ra=0xe4, offset=118, combined=1, uic=0xff)
 L1CTL_RESET_REQ: SCHED!L1CTL_PARAM_REQ (ta=0, tx_power=14)
 L1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_DM_EST_REQ (chan_nr=0x41, tsc=7)
 L1CTL_DM_EST_REQ indicates H0 (ARFCN=1)
 L1CTL_DATA_REQ (link_id=0x00)
-ul=008336b4, ul->payload=008336b8, data_ind=008336b8, data_ind->data=008336b8 l3h=008336b8
+ul=00833800, ul->payload=00833804, data_ind=00833804, data_ind->data=00833804 l3h=00833804
 L1CTL_DATA_REQ (link_id=0x00)
 ul=00833184, ul->payload=00833188, data_ind=00833188, data_ind->data=00833188 l3h=00833188
 L1CTL_DATA_REQ (link_id=0x00)
@@ -197,13 +216,13 @@ ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3
 L1CTL_DATA_REQ (link_id=0x00)
 ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
 L1CTL_DATA_REQ (link_id=0x00)
-ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
+ul=00833184, ul->payload=00833188, data_ind=00833188, data_ind->data=00833188 l3h=00833188
 L1CTL_TCH_MODE_REQ (tch_mode=0x01 audio_mode=0x05)
 L1CTL_DATA_REQ (link_id=0x00)
-ul=00833568, ul->payload=0083356c, data_ind=0083356c, data_ind->data=0083356c l3h=0083356c
+ul=0083341c, ul->payload=00833420, data_ind=00833420, data_ind->data=00833420 l3h=00833420
 L1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_DATA_REQ (link_id=0x00)
-ul=00833568, ul->payload=0083356c, data_ind=0083356c, data_ind->data=0083356c l3h=0083356c
+ul=00833184, ul->payload=00833188, data_ind=00833188, data_ind->data=00833188 l3h=00833188
 L1CTL_PARAM_REQ (ta=0, tx_power=15)
 L1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
@@ -223,24 +242,8 @@ L1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
-updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
-updating measurement reportBAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-L1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_PARAM_REQ (ta=0, tx_power=16)
 L1CTL_DATA_REQ (link_id=0x40)
-updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
-updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
-updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportBAT-ADC:   0   0   0   0   0   0   0   0  
 	Charger at 0 mV.
 	Battery at 0 mV.
@@ -253,11 +256,11 @@ updating measurement reportBAT-ADC:   0   0   0   0   0   0   0   0
 	battery-info.flags=0x00000000
 	bat_compal_e88_chg_state=0
 L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_PARAM_REQ (ta=0, tx_power=17)
 L1CTL_DATA_REQ (link_id=0x40)
-updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportBAT-ADC:   0   0   0   0   0   0   0   0  
 	Charger at 0 mV.
 	Battery at 0 mV.
@@ -269,7 +272,8 @@ updating measurement reportBAT-ADC:   0   0   0   0   0   0   0   0
 	BCICTL2=0x000
 	battery-info.flags=0x00000000
 	bat_compal_e88_chg_state=0
-L1CTL_PARAM_REQ (ta=0, tx_power=18)
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_PARAM_REQ (ta=0, tx_power=18)
 L1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_PARAM_REQ (ta=0, tx_power=19)
@@ -292,6 +296,21 @@ updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportBAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportBAT-ADC:   0   0   0   0   0   0   0   0  
 	Charger at 0 mV.
@@ -340,30 +359,30 @@ L1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_DATA_REQ (link_id=0x00)
-ul=00833568, ul->payload=0083356c, data_ind=0083356c, data_ind->data=0083356c l3h=0083356c
-L1CTL_DATA_REQ (link_id=0x00)
 ul=00833184, ul->payload=00833188, data_ind=00833188, data_ind->data=00833188 l3h=00833188
 L1CTL_DATA_REQ (link_id=0x00)
-ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
+ul=0083341c, ul->payload=00833420, data_ind=00833420, data_ind->data=00833420 l3h=00833420
+L1CTL_DATA_REQ (link_id=0x00)
+ul=00833568, ul->payload=0083356c, data_ind=0083356c, data_ind->data=0083356c l3h=0083356c
 L1CTL_DATA_REQ (link_id=0x40)
 updating measurement reportL1CTL_DATA_REQ (link_id=0x00)
-ul=0083341c, ul->payload=00833420, data_ind=00833420, data_ind->data=00833420 l3h=00833420
+ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
 L1CTL_DATA_REQ (link_id=0x00)
 ul=008336b4, ul->payload=008336b8, data_ind=008336b8, data_ind->data=008336b8 l3h=008336b8
 L1CTL_DM_REL_REQL1CTL_RESET_REQ: FULL!L1CTL_RESET_REQ: FULL!L1CTL_PM_REQ start=1 end=1
 PM MEAS: ARFCN=1, 0    dBm at baseband, -138 dBm at RF
 L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
-Starting FCCH RecognitionFB0 (63907:1): TOA=  336, Power= -55dBm, Angle= -577Hz
-FB1 (63914:5): TOA= 5003, Power= -51dBm, Angle=  563Hz
-  fn_offset=63912 (fn=63914 + attempt=5 + ntdma = 3)
-  delay=8 (fn_offset=63912 + 11 - fn=63914 - 1
+Starting FCCH RecognitionFB0 (508676:1): TOA=  336, Power= -55dBm, Angle= -577Hz
+FB1 (508685:7): TOA= 7503, Power= -51dBm, Angle=  563Hz
+  fn_offset=508683 (fn=508685 + attempt=7 + ntdma = 5)
+  delay=8 (fn_offset=508683 + 11 - fn=508685 - 1
   scheduling next FB/SB detection task with delay 8
-=>FB @ FNR 63912 fn_offset=63912 qbits=4828
+=>FB @ FNR 508683 fn_offset=508683 qbits=4828
 Synchronize_TDMA
-SB1 (127834:1): TOA=   23, Power= -55dBm, Angle=  210Hz
-=> SB 0x0041181c: BSIC=7 fn=63924(48/16/21) qbits=0
+SB1 (1017374:1): TOA=   24, Power= -55dBm, Angle=   35Hz
+=> SB 0x0095bf1c: BSIC=7 fn=508695(383/ 5/21) qbits=4
 Synchronize_TDMA
-=>FB @ FNR 127833 fn_offset=63924 qbits=4908
+=>FB @ FNR 1017373 fn_offset=508695 qbits=4912
 BAT-ADC:   0   0   0   0   0   0   0   0  
 	Charger at 0 mV.
 	Battery at 0 mV.
@@ -378,27 +397,14 @@ BAT-ADC:   0   0   0   0   0   0   0   0
 L1CTL_RESET_REQ: FULL!L1CTL_PM_REQ start=1 end=1
 PM MEAS: ARFCN=1, 0    dBm at baseband, -138 dBm at RF
 L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
-Starting FCCH RecognitionFB0 (64810:10): TOA=11280, Power= -51dBm, Angle=   -1Hz
-FB1 (64821:9): TOA=10003, Power= -51dBm, Angle=   -1Hz
-  fn_offset=64819 (fn=64821 + attempt=9 + ntdma = 7)
-  delay=8 (fn_offset=64819 + 11 - fn=64821 - 1
+Starting FCCH RecognitionFB0 (509581:9): TOA=10032, Power= -51dBm, Angle=   -1Hz
+FB1 (509592:9): TOA=10003, Power= -51dBm, Angle=   -1Hz
+  fn_offset=509590 (fn=509592 + attempt=9 + ntdma = 7)
+  delay=8 (fn_offset=509590 + 11 - fn=509592 - 1
   scheduling next FB/SB detection task with delay 8
-=>FB @ FNR 64819 fn_offset=64819 qbits=4828
+=>FB @ FNR 509590 fn_offset=509590 qbits=4828
 Synchronize_TDMA
-SB1 (129644:1): TOA=   24, Power= -55dBm, Angle=   71Hz
-=> SB 0x0138181c: BSIC=7 fn=64832(48/14/11) qbits=4
+SB1 (1019186:1): TOA=   24, Power= -55dBm, Angle=   59Hz
+=> SB 0x010cc01c: BSIC=7 fn=509603(384/ 3/11) qbits=4
 Synchronize_TDMA
-=>FB @ FNR 129643 fn_offset=64832 qbits=4912
-L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
-Starting FCCH RecognitionFB0 (64985:2): TOA= 1296, Power= -51dBm, Angle=   -1Hz
-FB1 (64995:8): TOA= 8755, Power= -51dBm, Angle=   -1Hz
-  fn_offset=64993 (fn=64995 + attempt=8 + ntdma = 6)
-  delay=8 (fn_offset=64993 + 11 - fn=64995 - 1
-  scheduling next FB/SB detection task with delay 8
-=>FB @ FNR 64993 fn_offset=64993 qbits=4836
-Synchronize_TDMA
-SB1 (129993:1): TOA=   24, Power= -55dBm, Angle=   -2Hz
-=> SB 0x0195181c: BSIC=7 fn=65005(49/ 5/31) qbits=4
-Synchronize_TDMA
-=>FB @ FNR 129992 fn_offset=65005 qbits=4912
-L1CTL_NEIGH_PM_REQ new list with 0 entries
+=>FB @ FNR 1019185 fn_offset=509603 qbits=4912
