@@ -12,13 +12,13 @@ dspcon: perf: SCHED_FIFO 2
 7 sections loaded, reset...
 pont : waiting for the ARM on /tmp/calypso_dsp.sock (API RAM: /dev/shm/calypso_api_ram)
        QEMU side: CALYPSO_DSP_EXTERN=1 qemu-system-arm -M calypso ...
-dspcon: DSP ready on /tmp/calypso_dsp.sock (c54x_exe pid 163991, ROM /root/.cache/dspcon/rom)
+dspcon: DSP ready on /tmp/calypso_dsp.sock (c54x_exe pid 192539, ROM /root/.cache/dspcon/rom)
 pont : ARM connected, API RAM 32768 words, 1560184 insn/frame
 dspcon: synchronised on qosmocon (ARM connected)
   [rom-ul] uplink xCCH bursts from the ROM (0x3f8a) -> /dev/shm/calypso_xcch_ul_rom: active
   [rom-tx] final uplink burst from the ROM (TSP script 0x3cbb) -> /dev/shm/calypso_tx_rom: active
   [a5-arm] tick=0 d_a5mode=30490 a_kc=fe00 0200 0200 fe00
-  [montant] dedicated channel (side-band seq=19): released TS0 SDCCH/4 SS=0
+  [montant] dedicated channel (side-band seq=2): released TS0 SDCCH/4 SS=0
   [montant] RACH published on the d_task_ra edge
   [montant] back to clear (seq=1)
   [a5-arm] tick=0 d_a5mode=0 a_kc=0000 0000 0000 0000
@@ -26,14 +26,50 @@ pont : RESET #1 (DL_STATUS=0x0000) fn=0 pc=0xff80
   [a5-arm] tick=0 d_a5mode=30490 a_kc=fe00 0200 0200 fe00
   [vsp] voice port SP0 modelled (CALYPSO_VSP=1): DRR 0x20 <- /dev/shm/calypso_pcm_ul, DXR 0x21 -> /dev/shm/calypso_pcm_dl, IRQ 20
   [a5-arm] tick=0 d_a5mode=0 a_kc=fe00 0200 0200 fe00
-pont : DSP booted (first IDLE) fn=0 insn=206739
-  fn=210     page=0 insn=126     IDLE   d_fb_det=0     a_sch=0000 0000 0000 0000 sync=0240 6ff8 0c42  | frames=217 irq=1 iq=0
-  fn=427     page=0 insn=126     IDLE   d_fb_det=0     a_sch=0000 0000 0000 0000 sync=0240 6ff8 0c42  | frames=434 irq=1 iq=0
-  [ul-dedie] first ALLC task (tick 620): probing the uplink over 300 frames
-  [ul-dedie] tick=620 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=621 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=622 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=623 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+pont : DSP booted (first IDLE) fn=0 insn=80159
+  fn=212     page=0 insn=126     IDLE   d_fb_det=0     a_sch=0000 0000 0000 0000 sync=0240 6ff8 0c42  | frames=217 irq=1 iq=0
+  fn=429     page=0 insn=126     IDLE   d_fb_det=0     a_sch=0000 0000 0000 0000 sync=0240 6ff8 0c42  | frames=434 irq=1 iq=0
+  [ul-dedie] first ALLC task (tick 584): probing the uplink over 300 frames
+  [ul-dedie] tick=584 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=585 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=586 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=587 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=588 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=589 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=590 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=591 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=592 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=593 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=594 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=595 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=596 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=597 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=598 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=599 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=600 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=601 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=602 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=603 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=604 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=605 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=606 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=607 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=608 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=609 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=610 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=611 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=612 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=613 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=614 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=615 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=616 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=617 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=618 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=619 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=620 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=621 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=622 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=623 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=624 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=625 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=626 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
@@ -45,25 +81,25 @@ pont : DSP booted (first IDLE) fn=0 insn=206739
   [ul-dedie] tick=632 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=633 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=634 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=635 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=636 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=637 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=638 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=639 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=640 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=641 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=642 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=635 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=636 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=637 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=638 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=639 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=640 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=641 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=642 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=643 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=644 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  fn=644     page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=651 irq=1 iq=0
-  [ul-dedie] tick=645 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=646 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=647 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=648 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=649 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=650 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=651 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=652 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=645 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=646 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  fn=646     page=0 insn=13728   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=651 irq=1 iq=0
+  [ul-dedie] tick=647 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=648 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=649 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=650 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=651 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=652 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=653 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=654 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=655 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
@@ -82,10 +118,10 @@ pont : DSP booted (first IDLE) fn=0 insn=206739
   [ul-dedie] tick=668 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=669 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=670 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=671 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=672 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=673 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=674 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=671 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=672 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=673 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=674 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=675 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=676 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=677 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
@@ -97,24 +133,24 @@ pont : DSP booted (first IDLE) fn=0 insn=206739
   [ul-dedie] tick=683 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=684 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=685 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=686 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=687 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=688 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=689 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=690 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=691 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=692 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=693 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=686 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=687 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=688 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=689 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=690 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=691 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=692 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=693 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=694 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=695 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=696 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=697 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=698 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=699 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=700 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=701 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=702 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=703 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=696 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=697 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=698 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=699 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=700 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=701 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=702 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=703 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=704 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=705 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=706 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
@@ -133,41 +169,41 @@ pont : DSP booted (first IDLE) fn=0 insn=206739
   [ul-dedie] tick=719 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=720 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=721 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=722 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=723 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=724 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=725 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=722 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=723 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=724 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=725 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=726 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=727 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=728 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=729 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=730 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=731 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=732 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=733 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=734 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=735 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=736 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=737 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=738 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=739 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=740 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=741 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=742 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=743 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=744 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=745 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=746 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=747 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=748 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=749 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=728 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=729 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=730 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=731 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=732 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=733 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=734 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=735 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=736 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=737 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=738 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=739 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=740 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=741 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=742 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=743 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=744 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=745 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=746 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=747 dsp_page=0000 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=748 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=749 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
   [ul-dedie] tick=750 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=751 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=752 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=753 dsp_page=0000 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=754 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=755 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=756 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=751 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=752 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=753 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=754 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=755 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=756 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
   [ul-dedie] tick=757 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
   [ul-dedie] tick=758 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
   [ul-dedie] tick=759 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
@@ -176,53 +212,53 @@ pont : DSP booted (first IDLE) fn=0 insn=206739
   [ul-dedie] tick=762 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
   [ul-dedie] tick=763 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
   [ul-dedie] tick=764 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=765 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=766 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=767 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=768 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=765 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=766 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=767 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=768 dsp_page=0000 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
   [ul-dedie] tick=769 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
   [ul-dedie] tick=770 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
   [ul-dedie] tick=771 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=772 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=773 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=774 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=775 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=776 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=777 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=778 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=779 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=780 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=781 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=782 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=783 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=784 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=785 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=786 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=787 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=788 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=789 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=790 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [montant] RACH ra=0x0e bsic=7 fn=790 -> /dev/shm/calypso_rach
-  [montant]   trigger: d_task_ra=RACH_DSP_TASK (task_ra=0x000a d_rach=0x0e1c)
+  [ul-dedie] tick=772 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=773 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=774 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=775 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=776 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=777 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=778 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=779 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=780 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=781 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=782 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=783 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=784 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=785 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=786 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=787 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=788 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=789 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=790 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=791 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=792 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=793 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=794 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=795 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=796 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=797 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=798 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=799 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=800 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=801 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=802 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=803 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=804 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=805 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=806 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=807 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [montant] RACH ra=0x07 bsic=7 fn=807 -> /dev/shm/calypso_rach
+  [montant]   trigger: d_task_ra=RACH_DSP_TASK (task_ra=0x000a d_rach=0x071c)
   [montant] d_task_ra left to the ROM: it encodes the access burst (MONTANT_EFFACE_TASK_RA=1 for the old behaviour)
-  [rom-tx] #1 tick=791 fn=68309 (tick+dec) RACH offset=8 @3cd0: 00111010...
-  [ul-dedie] tick=791 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=792 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=793 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=794 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=795 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=796 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=797 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=798 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=799 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=800 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=801 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=802 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=803 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=804 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=805 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=806 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=807 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [rom-tx] #1 tick=808 fn=50716 (tick+dec) RACH offset=8 @3cd0: 00111010...
   [ul-dedie] tick=808 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
   [ul-dedie] tick=809 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
   [ul-dedie] tick=810 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
@@ -238,402 +274,366 @@ pont : DSP booted (first IDLE) fn=0 insn=206739
   [ul-dedie] tick=820 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
   [ul-dedie] tick=821 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
   [ul-dedie] tick=822 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=823 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=824 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=825 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=826 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=827 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=828 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=829 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=830 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=831 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=832 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=833 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=834 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=835 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=836 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=837 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=838 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=839 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=840 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=841 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=842 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=843 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=844 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=845 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=823 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=824 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=825 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=826 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=827 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=828 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=829 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=830 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=831 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=832 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=833 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=834 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=835 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=836 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=837 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=838 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=839 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=840 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=841 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=842 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=843 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=844 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=845 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=846 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
   [ul-dedie] tick=847 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=848 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=849 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=850 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=851 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=852 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=853 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=854 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=855 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=856 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=848 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=849 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=850 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=851 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=852 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=853 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=854 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=855 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=856 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
   [ul-dedie] tick=857 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
   [ul-dedie] tick=858 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
-pont : dedicated channel armed: TS1 SDCCH/8 SS=0
-  [montant] dedicated channel (side-band seq=1): armed TS1 SDCCH/8 SS=0
-  [a_cd] fn=859 p51=43 p102=43 state=8040 FIRE KO L2=a3 a7 eb 45 | ok=0 ko=1
   [ul-dedie] tick=859 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
   [ul-dedie] tick=860 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
   [ul-dedie] tick=861 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
-  fn=861     page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=868 irq=1 iq=0
   [ul-dedie] tick=862 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
   [ul-dedie] tick=863 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  fn=863     page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=868 irq=1 iq=0
   [ul-dedie] tick=864 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
   [ul-dedie] tick=865 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
   [ul-dedie] tick=866 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
   [ul-dedie] tick=867 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=868 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=0 u=12 a_cu[0]=8000
-  [montant] SDCCH UL fn=868 task=0x000c L2=0e 00 01 03 49 06 15 00 40 01 c0 00 00 00 00 00 00 00 00 00 00 00 00
-  [rom-tx] #2 tick=869 fn=68387 (a_a5fn) NB TSC7 offset=8 @3cd0: 00000100...
-  [ul-dedie] tick=869 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=12 a_cu[0]=0000
-  [rom-tx] #3 tick=870 fn=68388 (a_a5fn) NB TSC7 offset=8 @3cd0: 00000000...
-  [ul-dedie] tick=870 dsp_page=0003 pg=1 W0 d=0 u=12 W1 d=0 u=12 a_cu[0]=0000
-  [rom-tx] #4 tick=871 fn=68389 (a_a5fn) NB TSC7 offset=8 @3cd0: 00000110...
-  [ul-dedie] tick=871 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=12 a_cu[0]=0000
-  [rom-ul] block 1 published (fn burst0=869, L2=0e 00 01..)
-  [rom-tx] #5 tick=872 fn=68390 (a_a5fn) NB TSC7 offset=8 @3cd0: 00001000...
-  [ul-dedie] tick=872 dsp_page=0003 pg=1 W0 d=0 u=12 W1 d=24 u=0 a_cu[0]=0000
-  [ul-dedie] tick=873 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0000
-  [ul-dedie] tick=874 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0000
-  [ul-dedie] tick=875 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0000
-  [a_cd] fn=876 p51=9 p102=60 state=8000 ok L2=03 03 01 2b | ok=1 ko=1
-  [ul-dedie] tick=876 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=877 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=878 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=879 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=880 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=881 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=882 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=883 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=884 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=885 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=886 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=887 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=0 u=12 a_cu[0]=8000
-  [montant] SDCCH UL fn=887 task=0x000c L2=01 3f 49 05 08 70 00 f1 10 ff fe 33 08 09 10 10 00 10 00 00 10 2b 2b
-  [rom-tx] #6 tick=888 fn=68406 (a_a5fn) NB TSC7 offset=8 @3cd0: 00010000...
-  [ul-dedie] tick=888 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=12 a_cu[0]=0000
-  [ul-dedie] tick=889 dsp_page=0003 pg=1 W0 d=0 u=12 W1 d=0 u=12 a_cu[0]=0000
-  [ul-dedie] tick=890 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=12 a_cu[0]=0000
-  [rom-ul] block 2 published (fn burst0=888, L2=01 3f 49..)
-  [ul-dedie] tick=891 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=892 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=893 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=894 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=895 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=896 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=897 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=898 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=899 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=900 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=901 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=902 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=903 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=904 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=905 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=906 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=907 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=908 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=909 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=910 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=911 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=912 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=913 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=914 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=915 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=916 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=917 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=918 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [ul-dedie] tick=919 dsp_page=0002 pg=0 W0 d=0 u=12 W1 d=0 u=0 a_cu[0]=0000
-  [rom-ul] block 3 published (fn burst0=939, L2=01 03 01..)
-  [a_cd] fn=959 p51=41 p102=41 state=8000 ok L2=0e 00 03 03 | ok=2 ko=1
-  [montant] SDCCH UL fn=970 task=0x000c L2=0e 00 01 03 49 06 15 00 40 01 c0 00 00 00 00 00 00 00 00 00 00 00 00
-  [rom-ul] block 4 published (fn burst0=971, L2=0e 00 01..)
-  [a_cd] fn=978 p51=9 p102=60 state=8000 ok L2=01 73 49 05 | ok=3 ko=1
-  [a_cd] fn=1029 p51=9 p102=9 state=8000 ok L2=03 00 0d 05 | ok=4 ko=1
-  [montant] SDCCH UL fn=1040 task=0x000c L2=03 21 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
-  [a_cd] fn=1061 p51=41 p102=41 state=8000 ok L2=0e 00 03 03 | ok=5 ko=1
-  [montant] SDCCH UL fn=1072 task=0x000c L2=0e 00 01 03 49 06 15 2f 2f 01 c0 00 00 00 00 00 00 00 00 00 00 00 00
-  fn=1078    page=0 insn=13609   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=1085 irq=1 iq=0
-  [a_cd] fn=1080 p51=9 p102=60 state=8000 ok L2=03 03 01 2b | ok=6 ko=1
-  [montant] SDCCH UL fn=1091 task=0x000c L2=01 20 31 05 59 09 33 85 29 05 40 49 82 89 f0 2b 2b 2b 2b 2b 2b 2b 2b
-  [a_cd] fn=1163 p51=41 p102=41 state=8000 ok L2=0e 00 03 03 | ok=7 ko=1
-  [montant] SDCCH UL fn=1174 task=0x000c L2=0e 00 01 03 49 06 15 2f 2f 01 c0 00 00 00 00 00 00 00 00 00 00 00 00
-  [a_cd] fn=1182 p51=9 p102=60 state=8000 ok L2=01 21 01 2b | ok=8 ko=1
-  [a_cd] fn=1233 p51=9 p102=9 state=8000 ok L2=03 22 39 05 | ok=9 ko=1
-  [montant] SDCCH UL fn=1244 task=0x000c L2=03 41 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
-  [a_cd] fn=1265 p51=41 p102=41 state=8000 ok L2=0e 00 03 03 | ok=10 ko=1
-  [montant] SDCCH UL fn=1276 task=0x000c L2=0e 00 01 03 49 06 15 af 2f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  [a_cd] fn=1284 p51=9 p102=60 state=8000 ok L2=03 03 01 2b | ok=11 ko=1
-  [montant] SDCCH UL fn=1295 task=0x000c L2=01 42 09 05 1b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
-  fn=1295    page=0 insn=0       IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=1302 irq=1 iq=0
-  [a_cd] fn=1367 p51=41 p102=41 state=8040 FIRE KO L2=a3 a7 eb 45 | ok=11 ko=2
-  [montant] SDCCH UL fn=1378 task=0x000c L2=0e 00 01 03 49 06 15 af 2f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  [a_cd] fn=1386 p51=9 p102=60 state=8000 ok L2=01 41 01 2b | ok=12 ko=2
-  [a_cd] fn=1437 p51=9 p102=9 state=8000 ok L2=03 44 0d 06 | ok=13 ko=2
-  [montant] SDCCH UL fn=1448 task=0x000c L2=03 61 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
-  [a_cd] fn=1469 p51=41 p102=41 state=8040 FIRE KO L2=a3 a7 eb 45 | ok=13 ko=3
-  [montant] SDCCH UL fn=1480 task=0x000c L2=0e 00 01 03 49 06 15 af 2f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  [a_cd] fn=1488 p51=9 p102=60 state=8000 ok L2=03 03 01 2b | ok=14 ko=3
-  [montant] SDCCH UL fn=1499 task=0x000c L2=01 53 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
-  fn=1512    page=0 insn=0       IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=1519 irq=1 iq=0
-  [a_cd] fn=1571 p51=41 p102=41 state=8040 FIRE KO L2=a3 a7 eb 45 | ok=14 ko=4
-  [montant] SDCCH UL fn=1582 task=0x000c L2=0e 00 01 03 49 06 15 af 2f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  [a_cd] fn=1590 p51=9 p102=60 state=8000 ok L2=01 73 01 2b | ok=15 ko=4
+  [ul-dedie] tick=868 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=869 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=870 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=871 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=872 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=873 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=874 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=875 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=876 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=877 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=878 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=879 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=880 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=881 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=882 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=883 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+pont : dedicated channel armed: TS1 SDCCH/8 SS=0
+  [montant] dedicated channel (side-band seq=1): armed TS1 SDCCH/8 SS=0
+  [a_cd] fn=925 p51=7 p102=7 state=8040 FIRE KO L2=a3 a7 eb 45 | ok=0 ko=1
+  [montant] SDCCH UL fn=934 task=0x000c L2=0e 00 01 03 49 06 15 00 40 01 c0 00 00 00 00 00 00 00 00 00 00 00 00
+  [rom-tx] #2 tick=935 fn=50843 (a_a5fn) NB TSC7 offset=8 @3cd0: 00000100...
+  [rom-tx] #3 tick=936 fn=50844 (a_a5fn) NB TSC7 offset=8 @3cd0: 00000000...
+  [rom-tx] #4 tick=937 fn=50845 (a_a5fn) NB TSC7 offset=8 @3cd0: 00000110...
+  [rom-ul] block 1 published (fn burst0=935, L2=0e 00 01..)
+  [rom-tx] #5 tick=938 fn=50846 (a_a5fn) NB TSC7 offset=8 @3cd0: 00001000...
+  [a_cd] fn=942 p51=24 p102=24 state=8000 ok L2=03 03 01 2b | ok=1 ko=1
+  [montant] SDCCH UL fn=953 task=0x000c L2=01 3f 49 05 08 70 00 f1 10 ff fe 33 08 09 10 10 00 10 00 00 10 2b 2b
+  [rom-tx] #6 tick=954 fn=50862 (a_a5fn) NB TSC7 offset=8 @3cd0: 00010000...
+  [rom-ul] block 2 published (fn burst0=954, L2=01 3f 49..)
+  [rom-ul] block 3 published (fn burst0=1005, L2=01 03 01..)
+  [a_cd] fn=1025 p51=5 p102=5 state=8000 ok L2=0e 00 03 03 | ok=2 ko=1
+  [montant] SDCCH UL fn=1036 task=0x000c L2=0e 00 01 03 49 06 15 00 40 01 c0 00 00 00 00 00 00 00 00 00 00 00 00
+  [rom-ul] block 4 published (fn burst0=1037, L2=0e 00 01..)
+  [a_cd] fn=1044 p51=24 p102=24 state=8000 ok L2=01 73 49 05 | ok=3 ko=1
+  fn=1080    page=1 insn=0       IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=1085 irq=1 iq=0
+  [a_cd] fn=1095 p51=24 p102=75 state=8000 ok L2=03 00 0d 05 | ok=4 ko=1
+  [montant] SDCCH UL fn=1106 task=0x000c L2=03 21 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
+  [a_cd] fn=1127 p51=5 p102=5 state=8000 ok L2=0e 00 03 03 | ok=5 ko=1
+  [montant] SDCCH UL fn=1138 task=0x000c L2=0e 00 01 03 49 06 15 af 2f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  [a_cd] fn=1146 p51=24 p102=24 state=8000 ok L2=03 03 01 2b | ok=6 ko=1
+  [montant] SDCCH UL fn=1157 task=0x000c L2=01 20 31 05 59 09 33 85 29 05 40 49 82 89 f0 2b 2b 2b 2b 2b 2b 2b 2b
+  [a_cd] fn=1229 p51=5 p102=5 state=8000 ok L2=0e 00 03 03 | ok=7 ko=1
+  [montant] SDCCH UL fn=1240 task=0x000c L2=0e 00 01 03 49 06 15 af 2f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  [a_cd] fn=1248 p51=24 p102=24 state=8000 ok L2=01 21 01 2b | ok=8 ko=1
+  fn=1297    page=0 insn=13603   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=1302 irq=1 iq=0
+  [a_cd] fn=1299 p51=24 p102=75 state=8000 ok L2=03 22 39 05 | ok=9 ko=1
+  [montant] SDCCH UL fn=1310 task=0x000c L2=03 41 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
+  [a_cd] fn=1331 p51=5 p102=5 state=8000 ok L2=0e 00 03 03 | ok=10 ko=1
+  [montant] SDCCH UL fn=1342 task=0x000c L2=0e 00 01 03 49 06 15 af 2f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  [a_cd] fn=1350 p51=24 p102=24 state=8000 ok L2=03 03 01 2b | ok=11 ko=1
+  [montant] SDCCH UL fn=1361 task=0x000c L2=01 42 09 05 1b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
+  [a_cd] fn=1433 p51=5 p102=5 state=8040 FIRE KO L2=a3 a7 eb 45 | ok=11 ko=2
+  [montant] SDCCH UL fn=1444 task=0x000c L2=0e 00 01 03 49 06 15 af 2f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  [a_cd] fn=1452 p51=24 p102=24 state=8000 ok L2=01 41 01 2b | ok=12 ko=2
+  [a_cd] fn=1503 p51=24 p102=75 state=8000 ok L2=03 44 0d 06 | ok=13 ko=2
+  [montant] SDCCH UL fn=1514 task=0x000c L2=03 61 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
+  fn=1514    page=0 insn=0       IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=1519 irq=1 iq=0
+  [a_cd] fn=1535 p51=5 p102=5 state=8040 FIRE KO L2=c7 ba eb 45 | ok=13 ko=3
+  [montant] SDCCH UL fn=1546 task=0x000c L2=0e 00 01 03 49 06 15 af 2f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  [a_cd] fn=1554 p51=24 p102=24 state=8000 ok L2=03 03 01 2b | ok=14 ko=3
+  [montant] SDCCH UL fn=1565 task=0x000c L2=01 53 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
+  [a_cd] fn=1637 p51=5 p102=5 state=8040 FIRE KO L2=c7 ba eb 45 | ok=14 ko=4
+  [montant] SDCCH UL fn=1648 task=0x000c L2=0e 00 01 03 49 06 15 af 2f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  [a_cd] fn=1656 p51=24 p102=24 state=8000 ok L2=01 73 01 2b | ok=15 ko=4
   [montant] FB task posted: the mobile is searching for sync, dedicated channel released (TS0 returned to FCCH/SCH)
-  [a_cd] fn=1642 p51=10 p102=10 state=8040 FIRE KO L2=00 00 00 00 | ok=15 ko=5
-  [a_cd] fn=1646 p51=14 p102=14 state=8040 FIRE KO L2=a8 b6 a7 b6 | ok=15 ko=6
-  [a_cd] fn=1652 p51=20 p102=20 state=8040 FIRE KO L2=78 64 ec a4 | ok=15 ko=7
-  [a_cd] fn=1656 p51=24 p102=24 state=8040 FIRE KO L2=f8 91 dd d2 | ok=15 ko=8
-pont : dedicated channel released: TS0 SDCCH/8 SS=0
+  [a_cd] fn=1708 p51=25 p102=76 state=8040 FIRE KO L2=00 00 00 00 | ok=15 ko=5
+  [a_cd] fn=1712 p51=29 p102=80 state=8040 FIRE KO L2=a8 b6 a7 b6 | ok=15 ko=6
+  [a_cd] fn=1718 p51=35 p102=86 state=8040 FIRE KO L2=78 64 ec a4 | ok=15 ko=7
+  [a_cd] fn=1722 p51=39 p102=90 state=8040 FIRE KO L2=f8 91 dd d2 | ok=15 ko=8
+  fn=1731    page=1 insn=0       IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=1736 irq=1 iq=0
   [montant] dedicated channel (side-band seq=2): released TS0 SDCCH/4 SS=0
-  fn=1729    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=1736 irq=1 iq=0
-  fn=1946    page=1 insn=13613   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=1953 irq=1 iq=0
-  fn=2163    page=1 insn=13726   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=2170 irq=1 iq=0
-  fn=2380    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=2387 irq=1 iq=0
-  fn=2597    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=2604 irq=1 iq=0
-  fn=2814    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=2821 irq=1 iq=0
-  fn=3031    page=1 insn=36117   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=3038 irq=1 iq=0
-  fn=3248    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=3255 irq=1 iq=0
-  fn=3465    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=3472 irq=1 iq=0
-  fn=3682    page=1 insn=13614   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=3689 irq=1 iq=0
-  fn=3899    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=3906 irq=1 iq=0
-  fn=4116    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=4123 irq=1 iq=0
-  fn=4333    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=4340 irq=1 iq=0
-  fn=4550    page=1 insn=36113   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=4557 irq=1 iq=0
-  fn=4767    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=4774 irq=1 iq=0
-  fn=4984    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=4991 irq=1 iq=0
-  [montant] RACH ra=0xe0 bsic=7 fn=5172 -> /dev/shm/calypso_rach
-  [montant]   trigger: d_task_ra=RACH_DSP_TASK (task_ra=0x000a d_rach=0xe01c)
-  [rom-tx] #90 tick=5173 fn=72696 (tick+dec) RACH offset=8 @3cd0: 00111010...
-  fn=5201    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=5208 irq=1 iq=0
+pont : dedicated channel released: TS0 SDCCH/8 SS=0
+  fn=1948    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=1953 irq=1 iq=0
+  fn=2165    page=0 insn=13613   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=2170 irq=1 iq=0
+  fn=2382    page=0 insn=13729   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=2387 irq=1 iq=0
+  fn=2599    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=2604 irq=1 iq=0
+  fn=2816    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=2821 irq=1 iq=0
+  fn=3033    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=3038 irq=1 iq=0
+  fn=3250    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=3255 irq=1 iq=0
+  fn=3467    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=3472 irq=1 iq=0
+  fn=3684    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=3689 irq=1 iq=0
+  fn=3901    page=0 insn=13607   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=3906 irq=1 iq=0
+  fn=4118    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=4123 irq=1 iq=0
+  fn=4335    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=4340 irq=1 iq=0
+  fn=4552    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=4557 irq=1 iq=0
+  fn=4769    page=0 insn=36113   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=4774 irq=1 iq=0
+  fn=4986    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=4991 irq=1 iq=0
+  fn=5203    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=5208 irq=1 iq=0
+  [montant] RACH ra=0xf7 bsic=7 fn=5285 -> /dev/shm/calypso_rach
+  [montant]   trigger: d_task_ra=RACH_DSP_TASK (task_ra=0x000a d_rach=0xf71c)
+  [rom-tx] #90 tick=5286 fn=55199 (a_a5fn) RACH offset=8 @3cd0: 00111010...
 pont : dedicated channel armed: TS1 SDCCH/8 SS=0
   [montant] dedicated channel (side-band seq=3): armed TS1 SDCCH/8 SS=0
-  [montant] SDCCH UL fn=5249 task=0x000c L2=0e 00 01 03 49 06 15 00 40 01 c0 00 00 00 00 00 00 00 00 00 00 00 00
-  [a_cd] fn=5250 p51=48 p102=48 state=8040 FIRE KO L2=a3 a7 eb 45 | ok=15 ko=9
-  [a_cd] fn=5257 p51=4 p102=55 state=8000 ok L2=03 03 01 2b | ok=16 ko=9
-  [montant] SDCCH UL fn=5268 task=0x000c L2=01 3f 35 05 24 71 03 33 1f 01 05 f4 9f 71 12 1f 2b 2b 2b 2b 2b 2b 2b
-  [a_cd] fn=5340 p51=36 p102=36 state=8000 ok L2=0e 00 03 03 | ok=17 ko=9
-  [montant] SDCCH UL fn=5351 task=0x000c L2=0e 00 01 03 49 06 15 00 40 01 c0 00 00 00 00 00 00 00 00 00 00 00 00
-  [a_cd] fn=5359 p51=4 p102=55 state=8000 ok L2=01 73 35 05 | ok=18 ko=9
-  [a_cd] fn=5410 p51=4 p102=4 state=8000 ok L2=03 00 09 05 | ok=19 ko=9
-  fn=5418    page=0 insn=0       IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=5425 irq=1 iq=0
-  [montant] SDCCH UL fn=5421 task=0x000c L2=03 21 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
-  [a_cd] fn=5442 p51=36 p102=36 state=8000 ok L2=0e 00 03 03 | ok=20 ko=9
-  [montant] SDCCH UL fn=5453 task=0x000c L2=0e 00 01 03 49 06 15 af 2f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  [a_cd] fn=5461 p51=4 p102=55 state=8000 ok L2=03 03 01 2b | ok=21 ko=9
-  [a_cd] fn=5544 p51=36 p102=36 state=8000 ok L2=0e 00 03 03 | ok=22 ko=9
-  [a_cd] fn=5563 p51=4 p102=55 state=8000 ok L2=01 21 01 2b | ok=23 ko=9
-  [montant] TCH (seq=4): TS2 TSC=7 announced by the bridge, BSP switches at the firmware's first TCH task
-  [a_cd] fn=5614 p51=4 p102=4 state=8000 ok L2=03 22 21 06 | ok=24 ko=9
-  [montant] TCH: the firmware posts task 13 at fn=5618, BSP switches to TS2 (TSC=7)
-  [montant] FACCH UL fn=5618 task=0x000d
-  [sync-dl] tick=5619 page W0: d_ctrl_tch |= B_SYNC_TCH_DL -> 0211 (setting 1)
-  [d_fn] tick=5626 task=14 fn_report=12 fn%104=38
-  [a_dd] fn=5626 state=c214 FIRE=0 BFI=1 err=0 (gap 5626 frames) | seen=1 ko=0 bfi=1
-  [montant] SACCH UL fn=5626 task=0x000e
-  [a_dd] fn=5631 state=c214 FIRE=0 BFI=1 err=0 (gap 5 frames) | seen=2 ko=0 bfi=2
-  [a_dd] fn=5635 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=3 ko=0 bfi=3
-  fn=5635    page=1 insn=95081   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=5642 irq=1 iq=0
-  [a_dd] fn=5639 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=4 ko=0 bfi=4
-  [a_dd] fn=5644 state=c214 FIRE=0 BFI=1 err=0 (gap 5 frames) | seen=5 ko=0 bfi=5
-  [montant] FACCH UL fn=5647 (at GO)
-  [a_dd] fn=5648 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=6 ko=0 bfi=6
-  [d_fn] tick=5652 task=14 fn_report=38 fn%104=64
-  [a_dd] fn=5652 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=7 ko=0 bfi=7
-  [a_dd] fn=5657 state=c214 FIRE=0 BFI=1 err=0 (gap 5 frames) | seen=8 ko=0 bfi=8
-  [a_dd] fn=5661 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=9 ko=0 bfi=9
-  [a_dd] fn=5665 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=10 ko=0 bfi=10
-  [a_dd] fn=5670 state=c214 FIRE=0 BFI=1 err=0 (gap 5 frames) | seen=11 ko=0 bfi=11
-  [a_dd] fn=5674 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=12 ko=0 bfi=12
-  [d_fn] tick=5678 task=14 fn_report=64 fn%104=90
-  [a_dd] fn=5678 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=13 ko=0 bfi=13
-  [a_dd] fn=5683 state=c214 FIRE=0 BFI=1 err=0 (gap 5 frames) | seen=14 ko=0 bfi=14
-  [a_dd] fn=5687 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=15 ko=0 bfi=15
-  [a_dd] fn=5691 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=16 ko=0 bfi=16
-  [a_dd] fn=5696 state=c214 FIRE=0 BFI=1 err=0 (gap 5 frames) | seen=17 ko=0 bfi=17
-  [facch-dl] fn=73223: BTS FACCH placed in a_fd (01 73 01 2b, 0 err) [1]
-  [a_fd] fn=5700 fn%13=6 state=8000 BLUD=1 FIRE=0 d_tch_mode=ca00 L2=01 73 01 2b | ok=1 ko=0
-  [a_dd] fn=5700 state=8084 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=18 ko=0 bfi=18
+  [montant] SDCCH UL fn=5385 task=0x000c L2=01 3f 35 05 24 71 03 33 1f 01 05 f4 20 3e c0 44 2b 2b 2b 2b 2b 2b 2b
+  [a_cd] fn=5386 p51=31 p102=82 state=8040 FIRE KO L2=88 28 bb b5 | ok=15 ko=9
+  [a_cd] fn=5406 p51=0 p102=0 state=8000 ok L2=0e 00 03 03 | ok=16 ko=9
+  [montant] SDCCH UL fn=5417 task=0x000c L2=0e 00 01 03 49 06 15 00 40 01 c0 00 00 00 00 00 00 00 00 00 00 00 00
+  fn=5420    page=1 insn=1535    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=5425 irq=1 iq=0
+  [a_cd] fn=5425 p51=19 p102=19 state=8000 ok L2=03 03 01 2b | ok=17 ko=9
+  [a_cd] fn=5476 p51=19 p102=70 state=8000 ok L2=01 73 35 05 | ok=18 ko=9
+  [a_cd] fn=5508 p51=0 p102=0 state=8000 ok L2=0e 00 03 03 | ok=19 ko=9
+  [montant] SDCCH UL fn=5519 task=0x000c L2=0e 00 01 03 49 06 15 00 40 01 c0 00 00 00 00 00 00 00 00 00 00 00 00
+  [a_cd] fn=5527 p51=19 p102=19 state=8000 ok L2=03 00 09 05 | ok=20 ko=9
+  [montant] SDCCH UL fn=5538 task=0x000c L2=03 21 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
+  [a_cd] fn=5578 p51=19 p102=70 state=8000 ok L2=03 03 01 2b | ok=21 ko=9
+  [montant] SDCCH UL fn=5589 task=0x000c L2=01 20 41 03 45 04 04 60 02 00 81 5e 03 81 06 f0 15 01 01 2b 2b 2b 2b
+  [a_cd] fn=5610 p51=0 p102=0 state=8000 ok L2=0e 00 03 03 | ok=22 ko=9
+  [a_cd] fn=5629 p51=19 p102=19 state=8000 ok L2=03 03 01 2b | ok=23 ko=9
+  fn=5637    page=0 insn=0       IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=5642 irq=1 iq=0
+  [a_cd] fn=5680 p51=19 p102=70 state=8000 ok L2=01 21 01 2b | ok=24 ko=9
+  [montant] TCH (seq=1): TS2 TSC=7 announced by the bridge, BSP switches at the firmware's first TCH task
+  [a_cd] fn=5712 p51=0 p102=0 state=8000 ok L2=0e 00 03 03 | ok=25 ko=9
+  [a_cd] fn=5731 p51=19 p102=19 state=8000 ok L2=03 22 21 06 | ok=26 ko=9
+  [montant] TCH: the firmware posts task 13 at fn=5735, BSP switches to TS2 (TSC=7)
+  [montant] FACCH UL fn=5735 task=0x000d
+  [sync-dl] tick=5736 page W1: d_ctrl_tch |= B_SYNC_TCH_DL -> 0211 (setting 1)
+  [d_fn] tick=5738 task=14 fn_report=90 fn%104=12
+  [a_cd] fn=5739 p51=27 p102=27 state=8040 FIRE KO L2=00 00 00 00 | ok=26 ko=10
+  [a_dd] fn=5743 state=c214 FIRE=0 BFI=1 err=0 (gap 5743 frames) | seen=1 ko=0 bfi=1
+  [a_dd] fn=5747 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=2 ko=0 bfi=2
+  [a_dd] fn=5751 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=3 ko=0 bfi=3
+  [a_dd] fn=5756 state=c214 FIRE=0 BFI=1 err=0 (gap 5 frames) | seen=4 ko=0 bfi=4
+  [a_dd] fn=5760 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=5 ko=0 bfi=5
+  [d_fn] tick=5764 task=14 fn_report=12 fn%104=38
+  [a_dd] fn=5764 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=6 ko=0 bfi=6
+  [montant] SACCH UL fn=5764 task=0x000e
+  [montant] FACCH UL fn=5768 (at GO)
+  [a_dd] fn=5769 state=c214 FIRE=0 BFI=1 err=0 (gap 5 frames) | seen=7 ko=0 bfi=7
+  [a_dd] fn=5773 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=8 ko=0 bfi=8
+  [a_dd] fn=5777 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=9 ko=0 bfi=9
+  [a_dd] fn=5782 state=c214 FIRE=0 BFI=1 err=0 (gap 5 frames) | seen=10 ko=0 bfi=10
+  [a_dd] fn=5786 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=11 ko=0 bfi=11
+  [d_fn] tick=5790 task=14 fn_report=38 fn%104=64
+  [a_dd] fn=5790 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=12 ko=0 bfi=12
+  [a_dd] fn=5795 state=c214 FIRE=0 BFI=1 err=0 (gap 5 frames) | seen=13 ko=0 bfi=13
+  [a_dd] fn=5799 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=14 ko=0 bfi=14
+  [a_dd] fn=5803 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=15 ko=0 bfi=15
+  [a_dd] fn=5808 state=c214 FIRE=0 BFI=1 err=0 (gap 5 frames) | seen=16 ko=0 bfi=16
+  [a_dd] fn=5812 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=17 ko=0 bfi=17
+  [d_fn] tick=5816 task=14 fn_report=64 fn%104=90
+  [a_dd] fn=5816 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=18 ko=0 bfi=18
+  [facch-dl] fn=55734: BTS FACCH placed in a_fd (01 73 01 2b, 0 err) [1]
+  [a_fd] fn=5821 fn%13=10 state=8000 BLUD=1 FIRE=0 d_tch_mode=ca00 L2=01 73 01 2b | ok=1 ko=0
+  [a_dd] fn=5821 state=8084 FIRE=0 BFI=1 err=0 (gap 5 frames) | seen=19 ko=0 bfi=19
   [montant] dedicated channel (side-band seq=4): TCH/F TS2 SS=0, firmware on the TCH (BSP already on the TCH, SDCCH remembered)
-  [montant] FACCH UL fn=5703 (at GO)
-  [d_fn] tick=5704 task=14 fn_report=90 fn%104=12
-  [a_dd] fn=5704 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=19 ko=0 bfi=19
-  [a_cd] fn=5705 p51=44 p102=95 state=8000 ok L2=0e 00 03 03 | ok=25 ko=9
-  [a_dd] fn=5709 state=c214 FIRE=0 BFI=1 err=0 (gap 5 frames) | seen=20 ko=0 bfi=20
-  [d_fn] tick=5730 task=14 fn_report=12 fn%104=38
-  [montant] SACCH UL fn=5730 task=0x000e
-  [d_fn] tick=5756 task=14 fn_report=38 fn%104=64
-  [facch-dl] fn=73279: BTS FACCH placed in a_fd (01 21 01 2b, 0 err) [2]
-  [a_fd] fn=5756 fn%13=10 state=8000 BLUD=1 FIRE=0 d_tch_mode=ca00 L2=01 21 01 2b | ok=2 ko=0
-  [facch-dl] fn=73284: BTS FACCH placed in a_fd (03 20 09 83, 0 err) [3]
-  [a_fd] fn=5761 fn%13=2 state=8000 BLUD=1 FIRE=0 d_tch_mode=ca00 L2=03 20 09 83 | ok=3 ko=0
-  [montant] FACCH UL fn=5764 (at GO)
-  [d_fn] tick=5782 task=14 fn_report=64 fn%104=90
-  [d_fn] tick=5808 task=14 fn_report=90 fn%104=12
-  [a_cd] fn=5809 p51=46 p102=97 state=8000 ok L2=0e 00 03 03 | ok=26 ko=9
-  [facch-dl] fn=73340: BTS FACCH placed in a_fd (03 22 09 83, 0 err) [4]
-  [a_fd] fn=5817 fn%13=6 state=8000 BLUD=1 FIRE=0 d_tch_mode=ca00 L2=03 22 09 83 | ok=4 ko=0
-  [parole-dl] fn=73344: BTS FR frame placed in a_dd (0 err) [1]
-  [parole-dl] fn=73349: BTS FR frame placed in a_dd (0 err) [2]
-  [d_fn] tick=5834 task=14 fn_report=12 fn%104=38
-  [montant] SACCH UL fn=5834 task=0x000e
-  [montant] FACCH UL fn=5851 (at GO)
-  fn=5852    page=0 insn=96503   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=5859 irq=1 iq=0
-  [montant] FACCH UL fn=5855 (at GO)
-  [d_fn] tick=5860 task=14 fn_report=38 fn%104=64
-  [facch-dl] fn=73405: BTS FACCH placed in a_fd (03 32 09 83, 0 err) [5]
-  [a_fd] fn=5882 fn%13=6 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=03 32 09 83 | ok=5 ko=0
+  [montant] FACCH UL fn=5824 (at GO)
+  [a_dd] fn=5825 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=20 ko=0 bfi=20
+  [d_fn] tick=5842 task=14 fn_report=90 fn%104=12
+  [a_cd] fn=5843 p51=29 p102=29 state=8000 ok L2=0e 00 03 03 | ok=27 ko=10
+  fn=5854    page=0 insn=22990   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=5859 irq=1 iq=0
+  [d_fn] tick=5868 task=14 fn_report=12 fn%104=38
+  [montant] SACCH UL fn=5868 task=0x000e
+  [facch-dl] fn=55790: BTS FACCH placed in a_fd (01 21 01 2b, 0 err) [2]
+  [a_fd] fn=5877 fn%13=1 state=8000 BLUD=1 FIRE=0 d_tch_mode=ca00 L2=01 21 01 2b | ok=2 ko=0
+  [facch-dl] fn=55794: BTS FACCH placed in a_fd (03 20 09 83, 0 err) [3]
+  [a_fd] fn=5881 fn%13=5 state=8000 BLUD=1 FIRE=0 d_tch_mode=ca00 L2=03 20 09 83 | ok=3 ko=0
   [montant] FACCH UL fn=5885 (at GO)
-  [d_fn] tick=5886 task=14 fn_report=64 fn%104=90
-  [facch-dl] fn=73431: BTS FACCH placed in a_fd (01 41 01 2b, 0 err) [6]
-  [a_fd] fn=5908 fn%13=6 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=01 41 01 2b | ok=6 ko=0
-  [d_fn] tick=5912 task=14 fn_report=90 fn%104=12
-  [a_cd] fn=5913 p51=48 p102=99 state=8000 ok L2=0e 00 03 03 | ok=27 ko=9
-  [d_fn] tick=5938 task=14 fn_report=12 fn%104=38
-  [montant] SACCH UL fn=5938 task=0x000e
-  [d_fn] tick=5964 task=14 fn_report=38 fn%104=64
-  [d_fn] tick=5990 task=14 fn_report=64 fn%104=90
-  [d_fn] tick=6016 task=14 fn_report=90 fn%104=12
-  [a_cd] fn=6017 p51=50 p102=101 state=8000 ok L2=0f 00 03 03 | ok=28 ko=9
-  [d_fn] tick=6042 task=14 fn_report=12 fn%104=38
-  [montant] SACCH UL fn=6042 task=0x000e
-  [a_dd] fn=6055 state=c200 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=100 ko=0 bfi=40
-  [d_fn] tick=6068 task=14 fn_report=38 fn%104=64
-  fn=6069    page=1 insn=22844   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6076 irq=1 iq=0
-  [d_fn] tick=6094 task=14 fn_report=64 fn%104=90
-  [d_fn] tick=6120 task=14 fn_report=90 fn%104=12
-  [a_cd] fn=6121 p51=1 p102=1 state=8000 ok L2=0f 00 03 03 | ok=29 ko=9
-  [d_fn] tick=6146 task=14 fn_report=12 fn%104=38
-  [montant] SACCH UL fn=6146 task=0x000e
-  [d_fn] tick=6172 task=14 fn_report=38 fn%104=64
-  [d_fn] tick=6198 task=14 fn_report=64 fn%104=90
-  [d_fn] tick=6224 task=14 fn_report=90 fn%104=12
-  [a_cd] fn=6225 p51=3 p102=3 state=8000 ok L2=0f 00 03 03 | ok=30 ko=9
-  [montant] SACCH UL fn=6250 task=0x000e
-  fn=6286    page=0 insn=22994   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6293 irq=1 iq=0
-  [a_cd] fn=6329 p51=5 p102=5 state=8000 ok L2=0f 00 03 03 | ok=31 ko=9
-  [montant] SACCH UL fn=6354 task=0x000e
-pont : PAUSE (SIGUSR1) fn=6417 pc=a6a0 xpc=0 idle=1: state in /dev/shm/calypso_dsp_pause, SIGUSR2 to resume
-pont : RESUME fn=6417 pc=a6a0
+  [d_fn] tick=5894 task=14 fn_report=38 fn%104=64
+  [d_fn] tick=5920 task=14 fn_report=64 fn%104=90
+  [facch-dl] fn=55851: BTS FACCH placed in a_fd (03 22 09 83, 0 err) [4]
+  [a_fd] fn=5938 fn%13=10 state=8000 BLUD=1 FIRE=0 d_tch_mode=ca00 L2=03 22 09 83 | ok=4 ko=0
+  [parole-dl] fn=55855: BTS FR frame placed in a_dd (0 err) [1]
+  [d_fn] tick=5946 task=14 fn_report=90 fn%104=12
+  [parole-dl] fn=55859: BTS FR frame placed in a_dd (0 err) [2]
+  [a_cd] fn=5947 p51=31 p102=31 state=8040 FIRE KO L2=00 00 00 00 | ok=27 ko=11
+  [montant] FACCH UL fn=5971 (at GO)
+  [d_fn] tick=5972 task=14 fn_report=12 fn%104=38
+  [montant] SACCH UL fn=5972 task=0x000e
+  [montant] FACCH UL fn=5976 (at GO)
+  [d_fn] tick=5998 task=14 fn_report=38 fn%104=64
+  [facch-dl] fn=55911: BTS FACCH placed in a_fd (03 32 09 83, 0 err) [5]
+  [a_fd] fn=5998 fn%13=5 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=03 32 09 83 | ok=5 ko=0
+  [montant] FACCH UL fn=6002 (at GO)
+  [d_fn] tick=6024 task=14 fn_report=64 fn%104=90
+  [facch-dl] fn=55942: BTS FACCH placed in a_fd (01 41 01 2b, 0 err) [6]
+  [a_fd] fn=6029 fn%13=10 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=01 41 01 2b | ok=6 ko=0
+  [d_fn] tick=6050 task=14 fn_report=90 fn%104=12
+  [a_cd] fn=6051 p51=33 p102=33 state=8000 ok L2=0e 00 03 03 | ok=28 ko=11
+  fn=6071    page=1 insn=22767   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6076 irq=1 iq=0
+  [d_fn] tick=6076 task=14 fn_report=12 fn%104=38
+  [montant] SACCH UL fn=6076 task=0x000e
+  [d_fn] tick=6102 task=14 fn_report=38 fn%104=64
+  [d_fn] tick=6128 task=14 fn_report=64 fn%104=90
+  [d_fn] tick=6154 task=14 fn_report=90 fn%104=12
+  [a_cd] fn=6155 p51=35 p102=35 state=8000 ok L2=0f 00 03 03 | ok=29 ko=11
+  [a_dd] fn=6172 state=c200 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=100 ko=0 bfi=41
+  [d_fn] tick=6180 task=14 fn_report=12 fn%104=38
+  [montant] SACCH UL fn=6180 task=0x000e
+  [d_fn] tick=6206 task=14 fn_report=38 fn%104=64
+  [d_fn] tick=6232 task=14 fn_report=64 fn%104=90
+  [d_fn] tick=6258 task=14 fn_report=90 fn%104=12
+  [a_cd] fn=6259 p51=37 p102=37 state=8000 ok L2=0f 00 03 03 | ok=30 ko=11
+  [d_fn] tick=6284 task=14 fn_report=12 fn%104=38
+  [montant] SACCH UL fn=6284 task=0x000e
+  fn=6288    page=0 insn=22987   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6293 irq=1 iq=0
+  [d_fn] tick=6310 task=14 fn_report=38 fn%104=64
+  [d_fn] tick=6336 task=14 fn_report=64 fn%104=90
+  [a_cd] fn=6363 p51=39 p102=39 state=8000 ok L2=0f 00 03 03 | ok=31 ko=11
+  [montant] SACCH UL fn=6388 task=0x000e
+  [a_cd] fn=6467 p51=41 p102=41 state=8000 ok L2=0f 00 03 03 | ok=32 ko=11
+  [montant] SACCH UL fn=6492 task=0x000e
+  fn=6505    page=1 insn=95108   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6510 irq=1 iq=0
+pont : PAUSE (SIGUSR1) fn=6529 pc=a6a0 xpc=0 idle=1: state in /dev/shm/calypso_dsp_pause, SIGUSR2 to resume
+pont : RESUME fn=6529 pc=a6a0
 pont : message 4 received while waiting for GO, ignored
-  [parole-dl] fn=73942: BTS FR frame placed in a_dd (0 err) [3]
-  [parole-dl] fn=73947: BTS FR frame placed in a_dd (0 err) [4]
-  [a_cd] fn=6433 p51=7 p102=7 state=8000 ok L2=10 00 03 03 | ok=32 ko=9
-  [montant] SACCH UL fn=6458 task=0x000e
-  [a_dd] fn=6484 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=200 ko=0 bfi=43
-  fn=6504    page=0 insn=16686   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6510 irq=1 iq=0
-  [a_cd] fn=6537 p51=9 p102=9 state=8040 FIRE KO L2=90 e4 c8 b1 | ok=32 ko=10
-  [montant] SACCH UL fn=6562 task=0x000e
-  [a_cd] fn=6641 p51=11 p102=11 state=8040 FIRE KO L2=00 00 00 00 | ok=32 ko=11
-  [montant] SACCH UL fn=6666 task=0x000e
-  fn=6721    page=1 insn=16688   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6727 irq=1 iq=0
-  [a_cd] fn=6745 p51=13 p102=13 state=8040 FIRE KO L2=00 00 00 00 | ok=32 ko=12
-  [montant] SACCH UL fn=6770 task=0x000e
-  [a_cd] fn=6849 p51=15 p102=15 state=8040 FIRE KO L2=00 00 00 00 | ok=32 ko=13
-  [montant] SACCH UL fn=6874 task=0x000e
-  [a_dd] fn=6918 state=c214 FIRE=0 BFI=1 err=0 (gap 5 frames) | seen=300 ko=0 bfi=143
-  fn=6938    page=0 insn=16671   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6944 irq=1 iq=0
-  [a_cd] fn=6953 p51=17 p102=17 state=8040 FIRE KO L2=00 00 00 00 | ok=32 ko=14
-  [montant] SACCH UL fn=6978 task=0x000e
-  [a_cd] fn=7057 p51=19 p102=19 state=8040 FIRE KO L2=00 00 00 00 | ok=32 ko=15
-  [montant] SACCH UL fn=7082 task=0x000e
-  fn=7155    page=1 insn=16673   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=7161 irq=1 iq=0
-  [a_cd] fn=7161 p51=21 p102=21 state=8040 FIRE KO L2=00 00 00 00 | ok=32 ko=16
-  [montant] SACCH UL fn=7186 task=0x000e
-  [a_cd] fn=7265 p51=23 p102=23 state=8040 FIRE KO L2=00 00 00 00 | ok=32 ko=17
-  [montant] SACCH UL fn=7290 task=0x000e
-  [a_dd] fn=7351 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=400 ko=0 bfi=243
-  [a_cd] fn=7369 p51=25 p102=25 state=8040 FIRE KO L2=00 00 00 00 | ok=32 ko=18
-  fn=7372    page=0 insn=16447   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=7378 irq=1 iq=0
-  [montant] SACCH UL fn=7394 task=0x000e
-  [a_cd] fn=7473 p51=27 p102=27 state=8040 FIRE KO L2=00 00 00 00 | ok=32 ko=19
-  [montant] SACCH UL fn=7498 task=0x000e
+  [parole-dl] fn=56444: BTS FR frame placed in a_dd (0 err) [3]
+  [parole-dl] fn=56449: BTS FR frame placed in a_dd (0 err) [4]
+  [a_cd] fn=6571 p51=43 p102=43 state=8000 ok L2=10 00 03 03 | ok=33 ko=11
+  [montant] SACCH UL fn=6596 task=0x000e
+  [a_dd] fn=6601 state=c214 FIRE=0 BFI=1 err=0 (gap 5 frames) | seen=200 ko=0 bfi=45
+  [a_cd] fn=6675 p51=45 p102=45 state=8040 FIRE KO L2=00 00 00 00 | ok=33 ko=12
+  [montant] SACCH UL fn=6700 task=0x000e
+  fn=6723    page=1 insn=16675   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6727 irq=1 iq=0
+  [a_cd] fn=6779 p51=47 p102=47 state=8040 FIRE KO L2=00 00 00 00 | ok=33 ko=13
+  [montant] SACCH UL fn=6804 task=0x000e
+  [a_cd] fn=6883 p51=49 p102=49 state=8040 FIRE KO L2=00 00 00 00 | ok=33 ko=14
+  [montant] SACCH UL fn=6908 task=0x000e
+  fn=6940    page=0 insn=16673   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6944 irq=1 iq=0
+  [a_cd] fn=6987 p51=0 p102=51 state=8040 FIRE KO L2=00 00 00 00 | ok=33 ko=15
+  [montant] SACCH UL fn=7012 task=0x000e
+  [a_dd] fn=7034 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=300 ko=0 bfi=145
+  [a_cd] fn=7091 p51=2 p102=53 state=8040 FIRE KO L2=00 00 00 00 | ok=33 ko=16
+  [montant] SACCH UL fn=7116 task=0x000e
+  fn=7157    page=1 insn=16675   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=7161 irq=1 iq=0
+  [a_cd] fn=7195 p51=4 p102=55 state=8040 FIRE KO L2=00 00 00 00 | ok=33 ko=17
+  [montant] SACCH UL fn=7220 task=0x000e
+  [a_cd] fn=7299 p51=6 p102=57 state=8040 FIRE KO L2=00 00 00 00 | ok=33 ko=18
+  [montant] SACCH UL fn=7324 task=0x000e
+  fn=7374    page=0 insn=16686   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=7378 irq=1 iq=0
+  [a_cd] fn=7403 p51=8 p102=59 state=8040 FIRE KO L2=00 00 00 00 | ok=33 ko=19
+  [montant] SACCH UL fn=7428 task=0x000e
+  [a_dd] fn=7467 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=400 ko=0 bfi=245
+  [a_cd] fn=7507 p51=10 p102=61 state=8040 FIRE KO L2=00 00 00 00 | ok=33 ko=20
+  [montant] SACCH UL fn=7532 task=0x000e
+  fn=7591    page=1 insn=16688   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=7595 irq=1 iq=0
+  [a_cd] fn=7611 p51=12 p102=63 state=8040 FIRE KO L2=00 00 00 00 | ok=33 ko=21
+  [montant] SACCH UL fn=7636 task=0x000e
   [rom-tx] 2000 bursts published: RACH 2, NB 1998, SB 0, DUMMY 0, FB 0, unknown 0
-  [a_cd] fn=7577 p51=29 p102=29 state=8000 ok L2=10 00 03 03 | ok=33 ko=19
-  fn=7589    page=1 insn=95008   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=7595 irq=1 iq=0
-  [montant] SACCH UL fn=7602 task=0x000e
-  [a_cd] fn=7681 p51=31 p102=31 state=8000 ok L2=10 00 03 03 | ok=34 ko=19
-  [a_dd] fn=7784 state=c200 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=500 ko=0 bfi=283
-  [a_cd] fn=7785 p51=33 p102=33 state=8000 ok L2=11 00 03 03 | ok=35 ko=19
-  fn=7806    page=0 insn=95055   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=7812 irq=1 iq=0
-  [a_cd] fn=7889 p51=35 p102=35 state=8000 ok L2=11 00 03 03 | ok=36 ko=19
-  [a_cd] fn=7993 p51=37 p102=37 state=8000 ok L2=11 00 03 03 | ok=37 ko=19
-  fn=8023    page=1 insn=95051   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=8029 irq=1 iq=0
-  [a_cd] fn=8097 p51=39 p102=39 state=8000 ok L2=11 00 03 03 | ok=38 ko=19
-  [a_cd] fn=8201 p51=41 p102=41 state=8000 ok L2=11 00 03 03 | ok=39 ko=19
-  [a_dd] fn=8218 state=c200 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=600 ko=0 bfi=283
-  fn=8240    page=0 insn=9571    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=8246 irq=1 iq=0
-  [a_cd] fn=8305 p51=43 p102=43 state=8000 ok L2=11 00 03 03 | ok=40 ko=19
-  [a_cd] fn=8409 p51=45 p102=45 state=8000 ok L2=11 00 03 03 | ok=41 ko=19
-  fn=8457    page=1 insn=22993   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=8463 irq=1 iq=0
-  [a_dd] fn=8651 state=c200 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=700 ko=0 bfi=283
-  fn=8674    page=0 insn=22991   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=8680 irq=1 iq=0
-  fn=8891    page=1 insn=22993   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=8897 irq=1 iq=0
-  [a_dd] fn=9084 state=c200 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=800 ko=0 bfi=283
-  fn=9108    page=0 insn=23007   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=9114 irq=1 iq=0
-  fn=9325    page=1 insn=23007   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=9331 irq=1 iq=0
-  [a_dd] fn=9518 state=c200 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=900 ko=0 bfi=288
-  fn=9542    page=0 insn=23005   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=9548 irq=1 iq=0
+  [a_cd] fn=7715 p51=14 p102=65 state=8040 FIRE KO L2=00 00 00 00 | ok=33 ko=22
+  [montant] SACCH UL fn=7740 task=0x000e
+  fn=7808    page=0 insn=16686   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=7812 irq=1 iq=0
+  [a_cd] fn=7819 p51=16 p102=67 state=8040 FIRE KO L2=10 00 d8 1e | ok=33 ko=23
+  [a_dd] fn=7901 state=c200 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=500 ko=0 bfi=326
+  [a_cd] fn=7923 p51=18 p102=69 state=8000 ok L2=10 00 03 03 | ok=34 ko=23
+  fn=8025    page=1 insn=22991   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=8029 irq=1 iq=0
+  [a_cd] fn=8027 p51=20 p102=71 state=8000 ok L2=10 00 03 03 | ok=35 ko=23
+  [a_cd] fn=8131 p51=22 p102=73 state=8000 ok L2=11 00 03 03 | ok=36 ko=23
+  [a_cd] fn=8235 p51=24 p102=75 state=8000 ok L2=11 00 03 03 | ok=37 ko=23
+  fn=8242    page=0 insn=22993   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=8246 irq=1 iq=0
+  [a_dd] fn=8334 state=c200 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=600 ko=0 bfi=326
+  fn=8459    page=1 insn=23029   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=8463 irq=1 iq=0
+  fn=8676    page=0 insn=95021   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=8680 irq=1 iq=0
+  [a_dd] fn=8767 state=c200 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=700 ko=0 bfi=326
+  fn=8893    page=1 insn=94838   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=8897 irq=1 iq=0
+  fn=9110    page=0 insn=94907   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=9114 irq=1 iq=0
+  [a_dd] fn=9201 state=c200 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=800 ko=0 bfi=326
+  fn=9327    page=1 insn=22884   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=9331 irq=1 iq=0
+  fn=9544    page=0 insn=22986   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=9548 irq=1 iq=0
+  [a_dd] fn=9634 state=c200 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=900 ko=0 bfi=332
   [rom-tx] 4000 bursts published: RACH 2, NB 3998, SB 0, DUMMY 0, FB 0, unknown 0
-  fn=9759    page=1 insn=23035   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=9765 irq=1 iq=0
-  [a_dd] fn=9951 state=c200 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=1000 ko=0 bfi=288
-  fn=9976    page=0 insn=23033   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=9982 irq=1 iq=0
-  fn=10193   page=1 insn=22811   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=10199 irq=1 iq=0
-  [a_dd] fn=10384 state=c200 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=1100 ko=0 bfi=288
-  fn=10410   page=0 insn=95945   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=10416 irq=1 iq=0
-  fn=10627   page=1 insn=95777   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=10633 irq=1 iq=0
-  [a_dd] fn=10818 state=c200 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=1200 ko=0 bfi=288
-  fn=10844   page=0 insn=96101   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=10850 irq=1 iq=0
-  fn=11061   page=1 insn=22888   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=11067 irq=1 iq=0
-  [a_dd] fn=11251 state=c200 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=1300 ko=0 bfi=288
-  fn=11278   page=0 insn=22985   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=11284 irq=1 iq=0
-  fn=11495   page=1 insn=22990   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=11501 irq=1 iq=0
-  [a_dd] fn=11684 state=c200 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=1400 ko=0 bfi=288
-  fn=11712   page=0 insn=22980   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=11718 irq=1 iq=0
+  fn=9761    page=1 insn=22988   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=9765 irq=1 iq=0
+  fn=9978    page=0 insn=22986   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=9982 irq=1 iq=0
+  [a_dd] fn=10067 state=c200 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=1000 ko=0 bfi=332
+  fn=10195   page=1 insn=23004   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=10199 irq=1 iq=0
+  fn=10412   page=0 insn=22996   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=10416 irq=1 iq=0
+  [a_dd] fn=10501 state=c200 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=1100 ko=0 bfi=332
+  fn=10629   page=1 insn=23008   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=10633 irq=1 iq=0
+  fn=10846   page=0 insn=22987   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=10850 irq=1 iq=0
+  [a_dd] fn=10934 state=c200 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=1200 ko=0 bfi=332
+  fn=11063   page=1 insn=22996   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=11067 irq=1 iq=0
+  fn=11280   page=0 insn=23037   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=11284 irq=1 iq=0
+  [a_dd] fn=11367 state=c200 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=1300 ko=0 bfi=332
+  fn=11497   page=1 insn=96093   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=11501 irq=1 iq=0
+  fn=11714   page=0 insn=95537   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=11718 irq=1 iq=0
+  [a_dd] fn=11801 state=c200 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=1400 ko=0 bfi=332
   [rom-tx] 6000 bursts published: RACH 2, NB 5998, SB 0, DUMMY 0, FB 0, unknown 0
-  fn=11929   page=1 insn=22998   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=11935 irq=1 iq=0
-  [a_dd] fn=12118 state=c200 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=1500 ko=0 bfi=288
-  fn=12146   page=0 insn=23002   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=12152 irq=1 iq=0
-  fn=12363   page=1 insn=23004   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=12369 irq=1 iq=0
-  [a_dd] fn=12551 state=c200 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=1600 ko=0 bfi=288
-  [a_cd] fn=12569 p51=23 p102=23 state=8000 ok L2=13 00 03 03 | ok=81 ko=19
-  fn=12580   page=0 insn=23031   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=12586 irq=1 iq=0
-  fn=12797   page=1 insn=23032   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=12803 irq=1 iq=0
-  [a_dd] fn=12984 state=c200 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=1700 ko=0 bfi=288
-  fn=13014   page=0 insn=22807   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=13020 irq=1 iq=0
-  fn=13231   page=1 insn=94635   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=13237 irq=1 iq=0
-  [a_dd] fn=13418 state=c200 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=1800 ko=0 bfi=288
-  fn=13448   page=0 insn=94631   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=13454 irq=1 iq=0
-  fn=13665   page=1 insn=94634   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=13671 irq=1 iq=0
-  [montant] FACCH UL fn=13698 (at GO)
-  [facch-dl] fn=81279: BTS FACCH placed in a_fd (01 61 01 2b, 0 err) [7]
-  [a_fd] fn=13756 fn%13=2 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=01 61 01 2b | ok=7 ko=0
-  [facch-dl] fn=81283: BTS FACCH placed in a_fd (03 64 19 83, 0 err) [8]
-  [a_fd] fn=13760 fn%13=6 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=03 64 19 83 | ok=8 ko=0
-  [montant] FACCH UL fn=13763 (at GO)
-  [montant] FACCH UL fn=13768 (at GO)
+  fn=11931   page=1 insn=95114   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=11935 irq=1 iq=0
+  fn=12148   page=0 insn=9571    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=12152 irq=1 iq=0
+  [a_dd] fn=12234 state=c200 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=1500 ko=0 bfi=332
+  fn=12365   page=1 insn=22992   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=12369 irq=1 iq=0
+  [a_cd] fn=12395 p51=2 p102=53 state=8000 ok L2=13 00 03 03 | ok=77 ko=23
+  fn=12582   page=0 insn=22990   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=12586 irq=1 iq=0
+  [a_dd] fn=12667 state=c200 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=1600 ko=0 bfi=332
+  fn=12799   page=1 insn=22992   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=12803 irq=1 iq=0
+  fn=13016   page=0 insn=22998   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=13020 irq=1 iq=0
+  [a_dd] fn=13101 state=c200 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=1700 ko=0 bfi=332
+  fn=13233   page=1 insn=23000   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=13237 irq=1 iq=0
+  fn=13450   page=0 insn=22997   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=13454 irq=1 iq=0
+  [a_dd] fn=13534 state=c200 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=1800 ko=0 bfi=332
+  fn=13667   page=1 insn=23033   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=13671 irq=1 iq=0
+  [montant] FACCH UL fn=13802 (at GO)
+  [facch-dl] fn=63768: BTS FACCH placed in a_fd (01 61 01 2b, 0 err) [7]
+  [a_fd] fn=13855 fn%13=10 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=01 61 01 2b | ok=7 ko=0
+  [facch-dl] fn=63772: BTS FACCH placed in a_fd (03 64 19 83, 0 err) [8]
+  [a_fd] fn=13859 fn%13=1 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=03 64 19 83 | ok=8 ko=0
+  [montant] FACCH UL fn=13862 (at GO)
+  [montant] FACCH UL fn=13867 (at GO)
+  fn=13884   page=0 insn=22988   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=13888 irq=1 iq=0
   [rom-tx] 8000 bursts published: RACH 2, NB 7998, SB 0, DUMMY 0, FB 0, unknown 0
-  [facch-dl] fn=81344: BTS FACCH placed in a_fd (01 81 01 2b, 0 err) [9]
-  [a_fd] fn=13821 fn%13=2 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=01 81 01 2b | ok=9 ko=0
-  [facch-dl] fn=81348: BTS FACCH placed in a_fd (03 86 0d 06, 0 err) [10]
-  [a_fd] fn=13825 fn%13=6 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=03 86 0d 06 | ok=10 ko=0
-  [montant] FACCH UL fn=13828 (at GO)
-  [montant] FACCH UL fn=13833 (at GO)
-  [a_dd] fn=13851 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=1900 ko=0 bfi=307
-  fn=13882   page=0 insn=9571    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=13888 irq=1 iq=0
-  [facch-dl] fn=81409: BTS FACCH placed in a_fd (01 73 01 2b, 0 err) [11]
-  [a_fd] fn=13886 fn%13=2 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=01 73 01 2b | ok=11 ko=0
+  [facch-dl] fn=63833: BTS FACCH placed in a_fd (01 81 01 2b, 0 err) [9]
+  [a_fd] fn=13920 fn%13=10 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=01 81 01 2b | ok=9 ko=0
+  [facch-dl] fn=63837: BTS FACCH placed in a_fd (03 86 0d 06, 0 err) [10]
+  [a_fd] fn=13924 fn%13=1 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=03 86 0d 06 | ok=10 ko=0
+  [montant] FACCH UL fn=13927 (at GO)
+  [montant] FACCH UL fn=13932 (at GO)
+  [a_dd] fn=13967 state=c214 FIRE=0 BFI=1 err=0 (gap 4 frames) | seen=1900 ko=0 bfi=354
+  [facch-dl] fn=63898: BTS FACCH placed in a_fd (01 73 01 2b, 0 err) [11]
+  [a_fd] fn=13985 fn%13=10 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=01 73 01 2b | ok=11 ko=0
   [montant] FB task posted: the mobile is searching for sync, dedicated channel released (TS0 returned to FCCH/SCH)
   [montant] dedicated channel (side-band seq=5): released TS0 SDCCH/4 SS=0
 pont : dedicated channel released: TS0 SDCCH/8 SS=0
+  fn=14101   page=1 insn=8333    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 01ac  | frames=14105 irq=1 iq=0
   [montant] TCH (seq=0): announcement TS2 withdrawn (the firmware was not there)
-  fn=14099   page=1 insn=8333    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 01ac  | frames=14105 irq=1 iq=0
-  fn=14316   page=1 insn=8333    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 01ac  | frames=14322 irq=1 iq=0
-  fn=14533   page=1 insn=8333    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 01ac  | frames=14539 irq=1 iq=0
-  fn=14750   page=1 insn=8333    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 01ac  | frames=14756 irq=1 iq=0
-  fn=14967   page=1 insn=8333    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=14973 irq=1 iq=0
+  fn=14318   page=1 insn=8333    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 01ac  | frames=14322 irq=1 iq=0
+  fn=14535   page=1 insn=8111    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 01ac  | frames=14539 irq=1 iq=0
+  fn=14752   page=1 insn=8333    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 01ac  | frames=14756 irq=1 iq=0
+  fn=14969   page=1 insn=8333    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=14973 irq=1 iq=0

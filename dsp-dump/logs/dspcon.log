@@ -1,0 +1,149 @@
+dspcon : le téléphone, côté DSP - c54x_exe sur la ROM masque, servi à QEMU (qosmocon)
+dspcon: perf: cpu 4
+dspcon: perf: SCHED_FIFO 2
+  PROM0  prog  0x07000   28672 words
+  PROM1  prog  0x18000   32768 words
+  PROM2  prog  0x28000   32768 words
+  PROM3  prog  0x38000    8192 words
+  DROM   data  0x09000   20480 words
+  PDROM  data  0x0e000    8192 words
+  PDROM  prog  0x0e000    8192 words
+  Regs   mmr                96 words
+7 sections loaded, reset...
+pont : waiting for the ARM on /tmp/calypso_dsp.sock (API RAM: /dev/shm/calypso_api_ram)
+       QEMU side: CALYPSO_DSP_EXTERN=1 qemu-system-arm -M calypso ...
+dspcon: DSP ready on /tmp/calypso_dsp.sock (c54x_exe pid 181449, ROM /root/.cache/dspcon/rom)
+pont : ARM connected, API RAM 32768 words, 1560184 insn/frame
+dspcon: synchronised on qosmocon (ARM connected)
+  [rom-ul] uplink xCCH bursts from the ROM (0x3f8a) -> /dev/shm/calypso_xcch_ul_rom: active
+  [rom-tx] final uplink burst from the ROM (TSP script 0x3cbb) -> /dev/shm/calypso_tx_rom: active
+  [a5-arm] tick=0 d_a5mode=30490 a_kc=fe00 0200 0200 fe00
+  [montant] dedicated channel (side-band seq=8): armed TS1 SDCCH/8 SS=3
+  [montant] RACH published on the d_task_ra edge
+pont : RESET #1 (DL_STATUS=0x0000) fn=0 pc=0xff80
+  [a5-arm] tick=0 d_a5mode=1502 a_kc=061e 06d7 feab 05fd
+  [montant] SDCCH UL fn=0 task=0xff7d L2=36 fe 2e ff d6 fd fb fb f5 ff 6d 04 d9 08 b7 fe 5d fd 83 fc 06 ff 91
+  [montant] back to clear (seq=1)
+  [a5-arm] tick=0 d_a5mode=1086 a_kc=fef7 fc27 015a 0089
+  [montant] SDCCH UL fn=0 task=0x0017 L2=7a 0c 91 fe 5c f7 c2 05 0a 03 6a f6 4a c6 32 00 47 00 f7 ff ae fe 46
+  [a5-arm] tick=0 d_a5mode=26052 a_kc=90b2 c58b a7d2 899a
+  [a_cd] fn=0 p51=0 p102=0 state=a47c FIRE KO L2=85 b1 c9 4d | ok=0 ko=1
+  [a5-arm] tick=0 d_a5mode=37994 a_kc=4562 923f 6392 3476
+  [a5-arm] tick=0 d_a5mode=7113 a_kc=e03f 22e5 3820 e330
+  [a_cd] fn=0 p51=0 p102=0 state=ce52 FIRE KO L2=65 e6 e2 24 | ok=0 ko=2
+  [a5-arm] tick=0 d_a5mode=47482 a_kc=0000 032c 0080 021e
+  [a_cd] fn=0 p51=0 p102=0 state=82ed FIRE KO L2=ed 82 fb 82 | ok=0 ko=3
+  [a5-arm] tick=0 d_a5mode=9952 a_kc=7bf2 7c3c 7c82 7cc6
+  [a5-arm] tick=0 d_a5mode=62999 a_kc=0012 0012 0012 0009
+  [a_cd] fn=0 p51=0 p102=0 state=fa52 FIRE KO L2=af f6 ce 08 | ok=0 ko=4
+  [montant] SDCCH UL fn=0 task=0x575f L2=51 0b 46 f8 2d 02 0c 03 a7 fa 4a 03 8f 02 30 75 90 65 08 52 98 3a 40
+  [a5-arm] tick=0 d_a5mode=169 a_kc=01aa 01ad 01b0 01b3
+  [montant] RACH ra=0x01 bsic=41 fn=0 -> /dev/shm/calypso_rach
+  [montant]   trigger: d_task_ra=RACH_DSP_TASK (task_ra=0x000a d_rach=0x01a7)
+  [montant] d_task_ra left to the ROM: it encodes the access burst (MONTANT_EFFACE_TASK_RA=1 for the old behaviour)
+  [a5-arm] tick=0 d_a5mode=12 a_kc=ffe5 ffe8 0003 ffdc
+  [montant] SDCCH UL fn=0 task=0xdefd L2=0d 00 c0 ff fb ff 23 00 17 00 eb ff dd ff eb ff f5 ff f1 ff e3 ff 3d
+  fn=0       page=0 insn=137144  busy boot   d_fb_det=65493 a_sch=0005 0028 0028 000e sync=ffd0 ffc8 fff8  | frames=217 irq=0 iq=0
+  [a5-arm] tick=0 d_a5mode=2374 a_kc=e244 771a 009f 7711
+  [a_cd] fn=0 p51=0 p102=0 state=f981 ok L2=ff 02 f0 f0 | ok=1 ko=4
+  [a5-arm] tick=0 d_a5mode=45193 a_kc=b0c1 f400 f400 8294
+  [a_cd] fn=0 p51=0 p102=0 state=f120 ok L2=12 89 1d ed | ok=2 ko=4
+  [a5-arm] tick=0 d_a5mode=33429 a_kc=1017 f110 0001 810b
+  [a_cd] fn=0 p51=0 p102=0 state=e594 ok L2=00 00 12 77 | ok=3 ko=4
+  [montant] SDCCH UL fn=0 task=0xf02d L2=19 77 80 00 16 76 20 00 10 77 20 00 14 77 00 a1 15 77 00 a0 17 77 05
+  [a5-arm] tick=0 d_a5mode=274 a_kc=fead fe08 fdb0 fc79
+  [a5-arm] tick=0 d_a5mode=64512 a_kc=001d fffc f074 a4e4
+  [montant] SDCCH UL fn=0 task=0xfc00 L2=b7 e3 1a 88 20 f0 b7 e3 12 77 16 01 72 f0 15 72 30 f0 ff ff 92 7e 00
+  [a5-arm] tick=0 d_a5mode=14 a_kc=0200 0200 0200 0200
+  [a_cd] fn=0 p51=0 p102=0 state=f7b9 ok L2=ff ff 82 11 | ok=4 ko=4
+  [a5-arm] tick=0 d_a5mode=28819 a_kc=0d61 fe00 f6b6 f495
+  [a5-arm] tick=0 d_a5mode=24576 a_kc=e723 7714 0001 7719
+  [a5-arm] tick=0 d_a5mode=15744 a_kc=f0fc 771a 0001 f072
+  [a_cd] fn=0 p51=0 p102=0 state=fc00 ok L2=00 fc 12 72 | ok=5 ko=4
+  [a5-arm] tick=0 d_a5mode=1 a_kc=8082 8a07 8a06 fc00
+  [montant] ciphering A5/1: Kc published to /dev/shm/calypso_kc_l1 (seq=2)
+  fn=0       page=0 insn=137144  busy boot   d_fb_det=11264 a_sch=00e3 7711 09e1 7691 sync=0001 f274 a2c1  | frames=434 irq=0 iq=0
+  [a5-arm] tick=0 d_a5mode=12501 a_kc=8812 6e8c a1cf 4492
+  [a_cd] fn=0 p51=0 p102=0 state=fd0c ok L2=89 6e 68 a1 | ok=6 ko=4
+  [montant] back to clear (seq=3)
+  [a5-arm] tick=0 d_a5mode=16000 a_kc=3e80 55f0 3e80 0000
+  [a5-arm] tick=0 d_a5mode=64069 a_kc=7491 2811 7491 2812
+  [a5-arm] tick=0 d_a5mode=30456 a_kc=60f8 4359 0002 f830
+  [a5-arm] tick=0 d_a5mode=64512 a_kc=3fbc fc00 f7b6 7211
+  [a5-arm] tick=0 d_a5mode=63520 a_kc=8a11 fc00 4a11 eefa
+  [a5-arm] tick=0 d_a5mode=53557 a_kc=7211 4bb9 f495 61e1
+  [a_cd] fn=0 p51=0 p102=0 state=80e1 FIRE KO L2=b9 4b 11 72 | ok=6 ko=5
+  [a5-arm] tick=0 d_a5mode=1 a_kc=4bfd f5e3 71e1 0006
+  [a_cd] fn=0 p51=0 p102=0 state=f020 ok L2=40 f0 02 00 | ok=7 ko=5
+  [montant] ciphering A5/1: Kc published to /dev/shm/calypso_kc_l1 (seq=4)
+  [a5-arm] tick=0 d_a5mode=20354 a_kc=f486 401b 8294 a0b8
+  [montant] back to clear (seq=5)
+  [a5-arm] tick=0 d_a5mode=30478 a_kc=f495 f495 f495 f495
+  [a5-arm] tick=0 d_a5mode=62068 a_kc=80f8 0a43 18f8 442a
+  fn=0       page=0 insn=137144  busy boot   d_fb_det=0     a_sch=ff4c 6b39 0001 1039 sync=0002 fa20 90e2  | frames=651 irq=0 iq=0
+  [a5-arm] tick=0 d_a5mode=11264 a_kc=0002 f040 0100 8081
+  [a5-arm] tick=0 d_a5mode=61440 a_kc=427c 80f8 427c fc00
+  [a5-arm] tick=0 d_a5mode=30471 a_kc=091a 7712 2c02 7213
+  [a5-arm] tick=0 d_a5mode=4242 a_kc=b1fd 7212 4520 f171
+  [a5-arm] tick=0 d_a5mode=30484 a_kc=0014 f980 8814 f6b7
+  [a5-arm] tick=0 d_a5mode=30483 a_kc=b652 a59a b396 f772
+  [a5-arm] tick=0 d_a5mode=8 a_kc=f272 c9c4 5689 f495
+  [a5-arm] tick=0 d_a5mode=60 a_kc=9d7e 9e7e 9c7e 45da
+  [a5-arm] tick=0 d_a5mode=60431 a_kc=c081 130c 338c bb9a
+  [a5-arm] tick=0 d_a5mode=46200 a_kc=7712 4aca 771a 0007
+  fn=0       page=0 insn=137144  busy boot   d_fb_det=12754 a_sch=8142 4544 f58e f47f sync=0003 f074 e05a  | frames=868 irq=0 iq=0
+  [a5-arm] tick=0 d_a5mode=62993 a_kc=0015 7046 0017 7045
+  [a_cd] fn=0 p51=0 p102=0 state=e905 ok L2=91 82 00 fc | ok=8 ko=5
+  [montant] SDCCH UL fn=0 task=0xf040 L2=00 08 97 82 87 80 46 71 15 00 34 e7 8c 6d 95 6d 8c 13 7f f7 0e 89 8d
+  [a5-arm] tick=0 d_a5mode=30482 a_kc=0013 7714 3340 713d
+  [a_cd] fn=0 p51=0 p102=0 state=e900 ok L2=36 10 84 f4 | ok=9 ko=5
+  [a5-arm] tick=0 d_a5mode=28934 a_kc=f952 7713 2a1f ec04
+  [a_cd] fn=0 p51=0 p102=0 state=80f8 FIRE KO L2=07 8f 08 63 | ok=9 ko=6
+  [a5-arm] tick=0 d_a5mode=49536 a_kc=c180 0000 3e80 55f0
+  [a_cd] fn=0 p51=0 p102=0 state=aa10 ok L2=80 3e f0 55 | ok=10 ko=6
+  [a5-arm] tick=0 d_a5mode=12092 a_kc=0d1e 0e1e 0f1e 101e
+  [a5-arm] tick=0 d_a5mode=17829 a_kc=f4a9 f830 9249 f073
+  [a_cd] fn=0 p51=0 p102=0 state=ee06 ok L2=11 4a f8 61 | ok=11 ko=6
+  [montant] SDCCH UL fn=0 task=0x0003 L2=00 40 a9 f4 30 f8 f0 91 e1 6c 00 d0 f3 91 f8 68 ab 45 fe ff 01 e8 f8
+  [a5-arm] tick=0 d_a5mode=960 a_kc=9a80 10f8 45a5 f030
+  [a_cd] fn=0 p51=0 p102=0 state=f495 ok L2=20 f8 b4 99 | ok=12 ko=6
+  [a5-arm] tick=0 d_a5mode=41330 a_kc=0000 76f8 4543 0000
+  [montant] SDCCH UL fn=0 task=0x7710 L2=00 80 a9 f4 30 f8 d0 a1 e1 6c 00 a8 d3 a1 f8 68 ab 45 c1 ff 20 f0 00
+  [a5-arm] tick=0 d_a5mode=43378 a_kc=f495 f495 f495 f495
+  [a5-arm] tick=0 d_a5mode=45409 a_kc=2600 f120 2600 f502
+  [a_cd] fn=0 p51=0 p102=0 state=b37d FIRE KO L2=20 f1 00 24 | ok=12 ko=7
+  [a5-arm] tick=0 d_a5mode=4096 a_kc=000a ff30 7653 0013
+  fn=0       page=0 insn=137144  busy boot   d_fb_det=64032 a_sch=f074 dc95 821f fe00 sync=f020 3666 1134  | frames=1085 irq=0 iq=0
+  [a5-arm] tick=0 d_a5mode=46307 a_kc=28df 2ad9 cce9 90cd
+  [a_cd] fn=0 p51=0 p102=0 state=881a ok L2=5a 6b a0 00 | ok=13 ko=7
+  [a5-arm] tick=0 d_a5mode=2308 a_kc=f470 0955 f464 f495
+  [a_cd] fn=0 p51=0 p102=0 state=8091 ok L2=04 04 8f 80 | ok=14 ko=7
+  [a5-arm] tick=0 d_a5mode=28984 a_kc=e900 e753 e772 e800
+  [a_cd] fn=0 p51=0 p102=0 state=8083 ok L2=ee b9 74 f2 | ok=15 ko=7
+  [a5-arm] tick=0 d_a5mode=4428 a_kc=f5bc fd4f f4bc fd46
+  [a_cd] fn=0 p51=0 p102=0 state=f495 ok L2=55 81 01 e9 | ok=16 ko=7
+  [a5-arm] tick=0 d_a5mode=30482 a_kc=0006 e801 084a e902
+  [a5-arm] tick=0 d_a5mode=30483 a_kc=7712 4b6c ec06 8092
+  [a_cd] fn=0 p51=0 p102=0 state=f020 ok L2=92 80 13 77 | ok=17 ko=7
+  [a5-arm] tick=0 d_a5mode=57344 a_kc=0007 f000 c413 8813
+  [a_cd] fn=0 p51=0 p102=0 state=f402 ok L2=12 48 7d f4 | ok=18 ko=7
+  [a5-arm] tick=0 d_a5mode=1310 a_kc=8092 8092 8092 625b
+  [a_cd] fn=0 p51=0 p102=0 state=fa45 FIRE KO L2=3f 81 3c 11 | ok=18 ko=8
+  [a5-arm] tick=0 d_a5mode=29006 a_kc=f591 e800 f490 6f94
+  [a_cd] fn=0 p51=0 p102=0 state=f7e3 FIRE KO L2=16 4a 16 77 | ok=18 ko=9
+  [a5-arm] tick=0 d_a5mode=35250 a_kc=5a85 5f95 8e94 8f93
+  fn=0       page=0 insn=137144  busy boot   d_fb_det=17476 a_sch=0015 7695 0000 f020 sync=000e fa20 88f0  | frames=1302 irq=0 iq=0
+  [a5-arm] tick=0 d_a5mode=60421 a_kc=771a 0007 f072 922b
+  [a_cd] fn=0 p51=0 p102=0 state=e59a ok L2=9a e5 94 8c | ok=19 ko=9
+  [montant] SDCCH UL fn=0 task=0xe5da L2=94 8c 1a 77 60 00 72 f0 f0 91 9a e5 9a e5 94 8c 9a e5 94 8c 94 8c 9a
+  [a5-arm] tick=0 d_a5mode=249 a_kc=ff56 ff57 fae4 f9a1
+  [montant] SDCCH UL fn=0 task=0x0108 L2=a6 ff ed fc 64 00 ea ff 79 fe f9 fe c8 ff b7 ff af fe 0e fd 05 00 43
+  fn=0       page=0 insn=137144  busy boot   d_fb_det=848   a_sch=f495 f495 f495 47f8 sync=0235 0023 03df  | frames=1519 irq=0 iq=0
+  fn=0       page=0 insn=137144  busy boot   d_fb_det=848   a_sch=f495 f495 f495 47f8 sync=0235 0023 03df  | frames=1736 irq=0 iq=0
+  fn=0       page=0 insn=137144  busy boot   d_fb_det=848   a_sch=f495 f495 f495 47f8 sync=0235 0023 03df  | frames=1953 irq=0 iq=0
+  fn=0       page=0 insn=137144  busy boot   d_fb_det=848   a_sch=f495 f495 f495 47f8 sync=0235 0023 03df  | frames=2170 irq=0 iq=0
+  fn=0       page=0 insn=137144  busy boot   d_fb_det=848   a_sch=f495 f495 f495 47f8 sync=0235 0023 03df  | frames=2387 irq=0 iq=0
+  fn=0       page=0 insn=137144  busy boot   d_fb_det=848   a_sch=f495 f495 f495 47f8 sync=0235 0023 03df  | frames=2604 irq=0 iq=0
+  fn=0       page=0 insn=137144  busy boot   d_fb_det=848   a_sch=f495 f495 f495 47f8 sync=0235 0023 03df  | frames=2821 irq=0 iq=0
+  fn=0       page=0 insn=137144  busy boot   d_fb_det=848   a_sch=f495 f495 f495 47f8 sync=0235 0023 03df  | frames=3038 irq=0 iq=0
+  fn=0       page=0 insn=137144  busy boot   d_fb_det=848   a_sch=f495 f495 f495 47f8 sync=0235 0023 03df  | frames=3255 irq=0 iq=0

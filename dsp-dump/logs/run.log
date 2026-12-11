@@ -1,0 +1,9 @@
+date_utc: 2026-12-11T09:40:10Z  host: swift (Ubuntu 24.04.5 LTS)
+c54x-exe	0.1+git202612071531.c12d541~noble1
+osmo-banc-interface	0.1+git202612071531.41f9336~noble1
+osmo-bts-trx	1.12.0
+qosmo	0.1+git202612071531.90a9f93~noble1
+harvard.sh: /home/nirvana/c54x_exe/harvard.sh (b34f0b3)
+ROM: TI 3606, 75ce5375a07eac85 PROM0
+sound: unix:/run/user/1000/pulse/native, gsm_audio.monitor; screen: Xvfb :77 1920x1080, xterm DejaVu Sans Mono 17
+scene exit status: 0

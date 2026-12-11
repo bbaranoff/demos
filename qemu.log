@@ -1,5 +1,5 @@
-char device redirected to /dev/pts/35 (label serial0)
-char device redirected to /dev/pts/36 (label serial1)
+char device redirected to /dev/pts/36 (label serial0)
+char device redirected to /dev/pts/37 (label serial1)
 [trx] DSP bridge: shared API RAM (/calypso_api_ram) + socket /tmp/calypso_dsp.sock - the C54x is in c54x_exe, the gr-gsm layer 1 is disabled
 calypso: layer 1 'grgsm' disabled (external DSP)
 [sim] CALYPSO_SIM_CFG unset — keeping default IMSI/Ki
@@ -11,60 +11,56 @@ calypso: layer 1 'grgsm' disabled (external DSP)
 [sim] ATR queued (4 bytes)
 [sim] IRQ RAISE  IT=0x0010 MASKIT=0x0000 rx_count=4
 [sim] IRQ RAISE  IT=0x0010 MASKIT=0x0000 rx_count=4
-[sim] SIM_IT read=0x0010 rx_count=4 edge_cleared=0x0000 post_it=0x0010 mem_io_pc=0x797d6c0606c3
+[sim] SIM_IT read=0x0010 rx_count=4 edge_cleared=0x0000 post_it=0x0010 mem_io_pc=0x75cc88060083
 [sim] IRQ RAISE  IT=0x0010 MASKIT=0x0000 rx_count=3
 [sim] IRQ RAISE  IT=0x0010 MASKIT=0x0000 rx_count=3
-[sim] SIM_IT read=0x0010 rx_count=3 edge_cleared=0x0000 post_it=0x0010 mem_io_pc=0x797d6c0606c3
+[sim] SIM_IT read=0x0010 rx_count=3 edge_cleared=0x0000 post_it=0x0010 mem_io_pc=0x75cc88060083
 [sim] IRQ RAISE  IT=0x0010 MASKIT=0x0000 rx_count=2
 [sim] IRQ RAISE  IT=0x0010 MASKIT=0x0000 rx_count=2
-[sim] SIM_IT read=0x0010 rx_count=2 edge_cleared=0x0000 post_it=0x0010 mem_io_pc=0x797d6c0606c3
+[sim] SIM_IT read=0x0010 rx_count=2 edge_cleared=0x0000 post_it=0x0010 mem_io_pc=0x75cc88060083
 [sim] IRQ RAISE  IT=0x0010 MASKIT=0x0000 rx_count=1
 [sim] IRQ RAISE  IT=0x0010 MASKIT=0x0000 rx_count=1
-[sim] SIM_IT read=0x0010 rx_count=1 edge_cleared=0x0000 post_it=0x0010 mem_io_pc=0x797d6c0606c3
+[sim] SIM_IT read=0x0010 rx_count=1 edge_cleared=0x0000 post_it=0x0010 mem_io_pc=0x75cc88060083
 [sim] IRQ lower  IT=0x0000 MASKIT=0x0000 rx_count=0
 [sim] CONF1 <- 0x0700 (powered=1 rx=0)
 [sim] manual mode (TI): ATR delivered on CONF1=0x0700
 [sim] IRQ lower  IT=0x0000 MASKIT=0xffed rx_count=0
 [sim] ATR queued (4 bytes)
 [sim] IRQ RAISE  IT=0x0010 MASKIT=0xffed rx_count=4
-[sim] SIM_IT read=0x0010 rx_count=4 edge_cleared=0x0000 post_it=0x0010 mem_io_pc=0x797d6c0606c3
-[sim] SIM_IT read=0x0010 rx_count=3 edge_cleared=0x0000 post_it=0x0010 mem_io_pc=0x797d6c0606c3
-[sim] SIM_IT read=0x0010 rx_count=2 edge_cleared=0x0000 post_it=0x0010 mem_io_pc=0x797d6c0606c3
-[sim] SIM_IT read=0x0010 rx_count=1 edge_cleared=0x0000 post_it=0x0010 mem_io_pc=0x797d6c0606c3
+[sim] SIM_IT read=0x0010 rx_count=4 edge_cleared=0x0000 post_it=0x0010 mem_io_pc=0x75cc88060083
+[sim] SIM_IT read=0x0010 rx_count=3 edge_cleared=0x0000 post_it=0x0010 mem_io_pc=0x75cc88060083
+[sim] SIM_IT read=0x0010 rx_count=2 edge_cleared=0x0000 post_it=0x0010 mem_io_pc=0x75cc88060083
+[sim] SIM_IT read=0x0010 rx_count=1 edge_cleared=0x0000 post_it=0x0010 mem_io_pc=0x75cc88060083
 [sim] IRQ lower  IT=0x0000 MASKIT=0xffed rx_count=0
 [sim] WT timeout fired (RX FIFO empty)
 [sim] IRQ RAISE  IT=0x0002 MASKIT=0xffed rx_count=0
 [sim] IRQ lower  IT=0x0000 MASKIT=0xffed rx_count=0
-[sim] SIM_IT read=0x0002 rx_count=0 edge_cleared=0x0002 post_it=0x0000 mem_io_pc=0x797d6c0606c3
+[sim] SIM_IT read=0x0002 rx_count=0 edge_cleared=0x0002 post_it=0x0000 mem_io_pc=0x75cc88060083
 [trx] DSP bridge: RESET_DSP released by the firmware -> PONT_RESET (fn=0)
 [trx] DSP bridge: the firmware TDMA takes over from the boot timer (4 boot frames)
-[trx] A_SCH fn=262 page0 0000->0100 page1 0000->0000 PC_ARM=0x0082530c
-[trx] A_SCH fn=285 page0 0100->8100 page1 0000->0000 PC_ARM=0x00825320
-[trx] A_SCH fn=286 page0 8100->8100 page1 0000->8100 PC_ARM=0x0082530c
-[trx] A_SCH fn=287 page0 8100->0100 page1 8100->8100 PC_ARM=0x0082530c
-[trx] A_SCH fn=288 page0 0100->0100 page1 8100->0100 PC_ARM=0x008243ec
-[trx] A_SCH fn=316 page0 0100->8100 page1 0100->0100 PC_ARM=0x00825320
-[trx] A_SCH fn=317 page0 8100->8100 page1 0100->8000 PC_ARM=0x0082530c
-[trx] A_SCH fn=318 page0 8100->0100 page1 8000->8000 PC_ARM=0x00825308
-[trx] A_SCH fn=341 page0 0100->0100 page1 8000->0100 PC_ARM=0x008252e4
-[trx] A_SCH fn=571 page0 0100->8000 page1 0100->0100 PC_ARM=0x0082530c
-[trx] A_SCH fn=572 page0 8000->8000 page1 0100->8100 PC_ARM=0x00825320
-[trx] A_SCH fn=594 page0 8000->0100 page1 8100->8100 PC_ARM=0x00825320
-[trx] A_SCH fn=595 page0 0100->0100 page1 8100->0100 PC_ARM=0x00825320
-[trx] IMM ASS ra=0x0c: reference 4/0/25 same as last_rach (fn=6604), nothing to rewrite
+[trx] A_SCH fn=261 page0 0000->0100 page1 0000->0000 PC_ARM=0x00825320
+[trx] A_SCH fn=284 page0 0100->8100 page1 0000->0000 PC_ARM=0x0082530c
+[trx] A_SCH fn=285 page0 8100->8100 page1 0000->8000 PC_ARM=0x0082530c
+[trx] A_SCH fn=286 page0 8100->0100 page1 8000->8000 PC_ARM=0x00825320
+[trx] A_SCH fn=319 page0 0100->0100 page1 8000->0100 PC_ARM=0x00822718
+[trx] A_SCH fn=498 page0 0100->8000 page1 0100->0100 PC_ARM=0x0082532c
+[trx] A_SCH fn=499 page0 8000->8000 page1 0100->8100 PC_ARM=0x00825320
+[trx] A_SCH fn=521 page0 8000->0100 page1 8100->8100 PC_ARM=0x00825320
+[trx] A_SCH fn=522 page0 0100->0100 page1 8100->0100 PC_ARM=0x00824400
+[trx] IMM ASS ra=0x06: reference 4/23/22 same as last_rach (fn=6601), nothing to rewrite
 [dcch] dedicated channel armed: chan_nr=0x41 SDCCH/8 SS=0 TN=1
-[trx] A_SCH fn=1488 page0 0100->8000 page1 0100->0100 PC_ARM=0x0082530c
-[trx] A_SCH fn=1489 page0 8000->8000 page1 0100->1111 PC_ARM=0x00825320
-[trx] A_SCH fn=1497 page0 8000->8000 page1 1111->8000 PC_ARM=0x0082530c
-[trx] A_SCH fn=1498 page0 8000->0100 page1 8000->8000 PC_ARM=0x00825320
-[trx] A_SCH fn=1509 page0 0100->0100 page1 8000->0100 PC_ARM=0x00825320
+[trx] A_SCH fn=1415 page0 0100->8000 page1 0100->0100 PC_ARM=0x00825320
+[trx] A_SCH fn=1416 page0 8000->8000 page1 0100->1111 PC_ARM=0x008252f4
+[trx] A_SCH fn=1424 page0 8000->8000 page1 1111->8000 PC_ARM=0x0082530c
+[trx] A_SCH fn=1425 page0 8000->0100 page1 8000->8000 PC_ARM=0x0082530c
+[trx] A_SCH fn=1436 page0 0100->0100 page1 8000->0100 PC_ARM=0x00825320
 [dcch] dedicated channel released: chan_nr=0x00 SDCCH/4 SS=0 TN=0
-[trx] A_SCH fn=2669 page0 0100->8000 page1 0100->0100 PC_ARM=0x008243ec
-[trx] A_SCH fn=2670 page0 8000->8000 page1 0100->8100 PC_ARM=0x00825320
-[trx] A_SCH fn=2682 page0 8000->0100 page1 8100->8100 PC_ARM=0x0082530c
-[trx] A_SCH fn=2683 page0 0100->0100 page1 8100->0100 PC_ARM=0x0082530c
-[trx] A_SCH fn=3015 page0 0100->8000 page1 0100->0100 PC_ARM=0x0082530c
-[trx] A_SCH fn=3016 page0 8000->8000 page1 0100->8100 PC_ARM=0x00825320
-[trx] A_SCH fn=3025 page0 8000->0100 page1 8100->8100 PC_ARM=0x00825320
-[trx] A_SCH fn=3036 page0 0100->0100 page1 8100->0100 PC_ARM=0x0082530c
-qemu-system-arm: terminating on signal 15 from pid 154022 ()
+[trx] A_SCH fn=2596 page0 0100->8000 page1 0100->0100 PC_ARM=0x00825320
+[trx] A_SCH fn=2597 page0 8000->8000 page1 0100->8100 PC_ARM=0x00825320
+[trx] A_SCH fn=2609 page0 8000->0100 page1 8100->8100 PC_ARM=0x00825320
+[trx] A_SCH fn=2610 page0 0100->0100 page1 8100->0100 PC_ARM=0x0082530c
+[trx] A_SCH fn=2942 page0 0100->8000 page1 0100->0100 PC_ARM=0x00825320
+[trx] A_SCH fn=2943 page0 8000->8000 page1 0100->8100 PC_ARM=0x008243ec
+[trx] A_SCH fn=2952 page0 8000->0100 page1 8100->8100 PC_ARM=0x0082530c
+[trx] A_SCH fn=2963 page0 0100->0100 page1 8100->0100 PC_ARM=0x00822a7c
+qemu-system-arm: terminating on signal 15 from pid 191790 ()

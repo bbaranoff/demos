@@ -45,8 +45,8 @@ telephone() { # the phone, window by window; returns once the mobile is camped
 }
 camp() { # wait for the location update (each mobile start does one), then MM idle: a call placed
          # during the LU is rejected (« Call has been rejected »)
-  attendre "${1:-120}" 'LOCATION UPDATING (ACCEPT|REJECT)' "$W/mobile.log"
-  timeout 30 bash -c "until python3 -I $BASE/commun/vty.py 4247 'show ms' 2>/dev/null | grep -q 'MM idle, normal service'; do sleep 1; done"
+  # a phone already registered (same LAI, TMSI kept) does no LU at start: wait for the state, not the LU
+  timeout "${1:-120}" bash -c "until python3 -I $BASE/commun/vty.py 4247 'show ms' 2>/dev/null | grep -q 'MM idle, normal service'; do sleep 1; done"
   sleep 3
 }
 appel_600() { # call 600, back once Asterisk has the channel up; a rejected call is placed again (3 tries)

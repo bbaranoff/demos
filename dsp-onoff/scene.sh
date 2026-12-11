@@ -7,6 +7,8 @@
 # Played by ti/run.sh dsp-onoff. Slides « Demo: the DSP, on, off, on » and « The pause, in the logs ».
 . "$BASE/ti/scene-lib.sh"
 cd "$W"
+# the call to 600 needs Asterisk (osmo-all pbx starts it itself, not through systemd)
+asterisk -rx "core show version" >/dev/null 2>&1 || { echo "dsp-onoff: Asterisk does not answer: osmo-all pbx" >&2; exit 1; }
 
 phase 1.5
 say "TI mode: the network and the bridge are up; the phone is off"

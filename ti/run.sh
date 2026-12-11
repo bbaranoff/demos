@@ -21,7 +21,7 @@ mkdir -p "$HERE/logs" "$HERE/videos"
 
 export HARVARD=${HARVARD:-/home/nirvana/c54x_exe/harvard.sh}
 pgrep -f 'pont/pont_dsp.py' >/dev/null || { echo "ti/run.sh: the bridge is not pont_dsp.py: osmo-all pbx (TI mode)" >&2; exit 1; }
-systemctl is-active -q osmo-msc asterisk || { echo "ti/run.sh: network or Asterisk down: osmo-all pbx" >&2; exit 1; }
+[ "${SANS_RESEAU:-}" = 1 ] || systemctl is-active -q osmo-msc || { echo "ti/run.sh: the network is down: osmo-all pbx" >&2; exit 1; }
 [ -x "$HARVARD" ] || { echo "ti/run.sh: no harvard.sh ($HARVARD)" >&2; exit 1; }
 for c in Xvfb xterm xdotool ffmpeg tmux gdb-multiarch dspcon qosmocon mobile; do command -v $c >/dev/null || { echo "ti/run.sh: $c missing" >&2; exit 1; }; done
 W=$(mktemp -d -p /var/tmp "ti-$NAME.XXXXXX")

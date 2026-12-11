@@ -6,7 +6,7 @@
 #   sudo ./make-all.sh STEP...         only these steps, in this order (images = images-omo + images-demo2)
 # TODO [2026-11-09]: the coverage step (ROM or host, step by step) is not run here; the deck uses the 16 Oct 2026 campaign
 #   table (quarto/logs/couverture-20261016.txt). It needs /opt/GSM/tests in the image: osmo-operator build, or tests cloned into mini.
-# Steps:  images-omo images-demo2 (from blank, no cache)  rec-demo1 rec-demo2 rec-fft-qc rec-toa23 rec-dsp rec-arm rec-dsp-onoff   (recordings, Docker)
+# Steps:  images-omo images-demo2 (from blank, no cache)  rec-demo1 rec-demo2 rec-fft-qc rec-toa23 rec-dsp rec-arm rec-dsp-onoff rec-dsp-dump   (recordings, Docker)
 #         rec-uplink: not by default; the bonus video is recorded by the speaker (osmo/uplink-live.sh)
 #         mp4    every MP4 from its cast + audio: callouts (key lines large, headings in English), each typed
 #                command at least 0.5 s on screen (cast_speedup.py --cmd-hold), sound in sync
@@ -23,7 +23,7 @@ D=$(cd "$(dirname "$0")" && pwd); . "$D/need.sh"
 # the talk repo: the grandparent when this is the talk's submodule (talk/quarto/demos), otherwise TALK
 # (default /home/nirvana/talk)
 if [ -f "$D/../talk.qmd" ]; then TALK=$(cd "$D/../.." && pwd); else TALK=${TALK:-/home/nirvana/talk}; fi; Q=$TALK/quarto
-REC="rec-demo1 rec-demo2 rec-fft-qc rec-toa23 rec-dsp rec-arm rec-dsp-onoff"
+REC="rec-demo1 rec-demo2 rec-fft-qc rec-toa23 rec-dsp rec-arm rec-dsp-onoff rec-dsp-dump"
 case "${1:-}" in
   "") STEPS="images-omo images-demo2 $REC mp4 sync slides video" ;;
   --mp4) STEPS="mp4 sync slides video" ;;
@@ -88,6 +88,7 @@ for s in $STEPS; do
     rec-dsp)       say "record: dsp (verdict, osmo-minioperator)"; "$D/dsp/run.sh" ;;
     rec-arm)       say "record: arm (hello a 40c3 under gdb, TI mode: qosmocon + dspcon)"; "$D/ti/run.sh" arm ;;
     rec-dsp-onoff) say "record: dsp-onoff (the DSP on, off, on: harvard.sh)"; "$D/ti/run.sh" dsp-onoff ;;
+    rec-dsp-dump) say "record: dsp-dump (the DSP dumps its ROM, diff with a real phone)"; SANS_RESEAU=1 "$D/ti/run.sh" dsp-dump ;;
     rec-grgsm-iq)  say "record: grgsm-iq (gr-gsm mode, live I/Q)"; "$D/grgsm-iq/run.sh" ;;
     rec-screens)   say "screens: the phone in its skin"; "$D/screens/c123.sh" rssi ;;
     rec-uplink)
