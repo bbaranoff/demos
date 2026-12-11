@@ -12,30 +12,79 @@ dspcon: perf: SCHED_FIFO 2
 7 sections loaded, reset...
 pont : waiting for the ARM on /tmp/calypso_dsp.sock (API RAM: /dev/shm/calypso_api_ram)
        QEMU side: CALYPSO_DSP_EXTERN=1 qemu-system-arm -M calypso ...
-dspcon: DSP ready on /tmp/calypso_dsp.sock (c54x_exe pid 78600, ROM /root/.cache/dspcon/rom)
+dspcon: DSP ready on /tmp/calypso_dsp.sock (c54x_exe pid 139569, ROM /root/.cache/dspcon/rom)
 pont : ARM connected, API RAM 32768 words, 1560184 insn/frame
 dspcon: synchronised on qosmocon (ARM connected)
   [rom-ul] uplink xCCH bursts from the ROM (0x3f8a) -> /dev/shm/calypso_xcch_ul_rom: active
   [rom-tx] final uplink burst from the ROM (TSP script 0x3cbb) -> /dev/shm/calypso_tx_rom: active
   [a5-arm] tick=0 d_a5mode=30490 a_kc=fe00 0200 0200 fe00
-  [montant] dedicated channel (side-band seq=5): released TS0 SDCCH/4 SS=0
+  [montant] dedicated channel (side-band seq=2): released TS0 SDCCH/4 SS=0
   [montant] RACH published on the d_task_ra edge
   [montant] back to clear (seq=1)
   [a5-arm] tick=0 d_a5mode=0 a_kc=0000 0000 0000 0000
 pont : RESET #1 (DL_STATUS=0x0000) fn=0 pc=0xff80
   [a5-arm] tick=0 d_a5mode=30490 a_kc=fe00 0200 0200 fe00
   [vsp] voice port SP0 modelled (CALYPSO_VSP=1): DRR 0x20 <- /dev/shm/calypso_pcm_ul, DXR 0x21 -> /dev/shm/calypso_pcm_dl, IRQ 20
-pont : DSP booted (first IDLE) fn=0 insn=233199
-  [a5-arm] tick=1 d_a5mode=0 a_kc=fe00 0200 0200 fe00
-  fn=210     page=0 insn=126     IDLE   d_fb_det=0     a_sch=0000 0000 0000 0000 sync=0240 6ff8 0c42  | frames=217 irq=1 iq=0
-  fn=427     page=0 insn=126     IDLE   d_fb_det=0     a_sch=0000 0000 0000 0000 sync=0240 6ff8 0c42  | frames=434 irq=1 iq=0
-  [ul-dedie] first ALLC task (tick 632): probing the uplink over 300 frames
-  [ul-dedie] tick=632 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
-  [ul-dedie] tick=633 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [a5-arm] tick=0 d_a5mode=0 a_kc=fe00 0200 0200 fe00
+pont : DSP booted (first IDLE) fn=0 insn=45107
+  fn=212     page=0 insn=126     IDLE   d_fb_det=0     a_sch=0000 0000 0000 0000 sync=0240 6ff8 0c42  | frames=217 irq=1 iq=0
+  fn=429     page=0 insn=126     IDLE   d_fb_det=0     a_sch=0000 0000 0000 0000 sync=0240 6ff8 0c42  | frames=434 irq=1 iq=0
+  [ul-dedie] first ALLC task (tick 583): probing the uplink over 300 frames
+  [ul-dedie] tick=583 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=584 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=585 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=586 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=587 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=588 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=589 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=590 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=591 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=592 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=593 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=594 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=595 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=596 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=597 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=598 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=599 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=600 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=601 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=602 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=603 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=604 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=605 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=606 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=607 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=608 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=609 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=610 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=611 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=612 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=613 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=614 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=615 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=616 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=617 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=618 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=619 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=620 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=621 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=622 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=623 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=624 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=625 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=626 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=627 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=628 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=629 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=630 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=631 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=632 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=633 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=634 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=635 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=636 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=637 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=636 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=637 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=638 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=639 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=640 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
@@ -43,9 +92,9 @@ pont : DSP booted (first IDLE) fn=0 insn=233199
   [ul-dedie] tick=642 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=643 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=644 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  fn=644     page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=651 irq=1 iq=0
   [ul-dedie] tick=645 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=646 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  fn=646     page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=651 irq=1 iq=0
   [ul-dedie] tick=647 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=648 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=649 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
@@ -82,24 +131,24 @@ pont : DSP booted (first IDLE) fn=0 insn=233199
   [ul-dedie] tick=680 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=681 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=682 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=683 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=684 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=683 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=684 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=685 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=686 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=687 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=688 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=687 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=688 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=689 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=690 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=691 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=692 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=693 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=694 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=695 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=696 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=697 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=698 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=699 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=700 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=693 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=694 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=695 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=696 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=697 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=698 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=699 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=700 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=701 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=702 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=703 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
@@ -133,26 +182,26 @@ pont : DSP booted (first IDLE) fn=0 insn=233199
   [ul-dedie] tick=731 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=732 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=733 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=734 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=735 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=734 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=735 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=736 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=737 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=738 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=739 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=740 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=741 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=740 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=741 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=742 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=743 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=744 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=745 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=744 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=745 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=746 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=747 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=748 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=749 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=750 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=751 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=752 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=753 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=752 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=753 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=754 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=755 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=756 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
@@ -184,26 +233,26 @@ pont : DSP booted (first IDLE) fn=0 insn=233199
   [ul-dedie] tick=782 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=783 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=784 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=785 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=786 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=785 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=786 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=787 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=788 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=789 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=790 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=791 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=792 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=793 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=794 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=795 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=796 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=793 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=794 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=795 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=796 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=797 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=798 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=799 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=800 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=801 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=802 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=803 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=804 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=803 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=804 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=805 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=806 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=807 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
@@ -235,192 +284,142 @@ pont : DSP booted (first IDLE) fn=0 insn=233199
   [ul-dedie] tick=833 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=834 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=835 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=836 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=837 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=836 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=837 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=838 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=839 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=840 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=841 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=842 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
   [ul-dedie] tick=843 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=844 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=845 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=846 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=847 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=848 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=849 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=850 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=851 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=852 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=853 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=854 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=855 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=856 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=857 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=858 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=859 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=860 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=861 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  fn=861     page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=868 irq=1 iq=0
-  [ul-dedie] tick=862 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=863 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=864 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=865 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=866 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=867 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=868 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=869 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=870 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=871 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=872 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=873 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=874 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=875 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=876 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=877 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=878 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=879 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=880 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=881 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=882 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=883 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=884 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=885 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=886 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=887 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=888 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=889 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=890 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=891 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=892 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=893 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=894 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=895 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=896 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=897 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=898 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=899 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=900 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=901 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=902 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=903 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=904 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=905 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=906 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=907 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=908 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=909 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=910 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=911 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=912 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=913 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=914 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=915 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=916 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=917 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=918 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=919 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=920 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=921 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=922 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=923 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=924 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=925 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=926 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=927 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=928 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=929 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=930 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [ul-dedie] tick=931 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
-  [montant] RACH ra=0x0b bsic=7 fn=1065 -> /dev/shm/calypso_rach
-  [montant]   trigger: d_task_ra=RACH_DSP_TASK (task_ra=0x000a d_rach=0x0b1c)
+  [ul-dedie] tick=844 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=845 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=846 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=847 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=848 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=849 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=850 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=851 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=852 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=853 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=854 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=855 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=856 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=857 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=858 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=859 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=860 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=861 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=862 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=863 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  fn=863     page=0 insn=35322   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 0000 0000  | frames=868 irq=1 iq=0
+  [ul-dedie] tick=864 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=865 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=866 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=867 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=868 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=869 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=870 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=871 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=872 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=873 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=874 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=875 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=876 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=877 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=878 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=879 dsp_page=0000 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=880 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=881 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=882 dsp_page=0000 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [montant] RACH ra=0x0a bsic=7 fn=905 -> /dev/shm/calypso_rach
+  [montant]   trigger: d_task_ra=RACH_DSP_TASK (task_ra=0x000a d_rach=0x0a1c)
   [montant] d_task_ra left to the ROM: it encodes the access burst (MONTANT_EFFACE_TASK_RA=1 for the old behaviour)
-  [rom-tx] #1 tick=1066 fn=178375 (tick+dec) RACH offset=8 @3cd0: 00111010...
-  fn=1078    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=1085 irq=1 iq=0
+  [rom-tx] #1 tick=906 fn=944590 (a_a5fn) RACH offset=8 @3cd0: 00111010...
 pont : dedicated channel armed: TS1 SDCCH/8 SS=0
   [montant] dedicated channel (side-band seq=1): armed TS1 SDCCH/8 SS=0
-  [a_cd] fn=1196 p51=23 p102=74 state=8040 FIRE KO L2=ac 0a 99 d7 | ok=0 ko=1
-  [montant] SDCCH UL fn=1205 task=0x000c L2=01 3f 49 05 08 70 00 f1 10 ff fe 33 08 09 10 10 00 10 00 00 10 2b 2b
-  [rom-tx] #2 tick=1206 fn=178515 (a_a5fn) NB TSC7 offset=8 @3cd0: 00010000...
-  [rom-tx] #3 tick=1207 fn=178516 (a_a5fn) NB TSC7 offset=8 @3cd0: 00010001...
-  [rom-tx] #4 tick=1208 fn=178517 (a_a5fn) NB TSC7 offset=8 @3cd0: 00000110...
-  [rom-ul] block 1 published (fn burst0=1206, L2=01 3f 49..)
-  [rom-tx] #5 tick=1209 fn=178518 (a_a5fn) NB TSC7 offset=8 @3cd0: 00001110...
-  [a_cd] fn=1226 p51=2 p102=2 state=8000 ok L2=0e 00 03 03 | ok=1 ko=1
-  [montant] SDCCH UL fn=1237 task=0x000c L2=0e 00 01 03 49 06 15 00 40 01 c0 00 00 00 00 00 00 00 00 00 00 00 00
-  [rom-tx] #6 tick=1238 fn=178547 (a_a5fn) NB TSC7 offset=8 @3cd0: 00000100...
-  [rom-ul] block 2 published (fn burst0=1238, L2=0e 00 01..)
-  [a_cd] fn=1245 p51=21 p102=21 state=8000 ok L2=03 03 01 2b | ok=2 ko=1
-  [rom-ul] block 3 published (fn burst0=1257, L2=01 03 01..)
-  fn=1295    page=1 insn=13613   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=1302 irq=1 iq=0
-  [a_cd] fn=1296 p51=21 p102=72 state=8000 ok L2=01 73 49 05 | ok=3 ko=1
-  [rom-ul] block 4 published (fn burst0=1308, L2=01 03 01..)
-  [a_cd] fn=1328 p51=2 p102=2 state=8000 ok L2=0e 00 03 03 | ok=4 ko=1
-  [montant] SDCCH UL fn=1339 task=0x000c L2=0e 00 01 03 49 06 15 00 40 01 c0 00 00 00 00 00 00 00 00 00 00 00 00
-  [a_cd] fn=1347 p51=21 p102=21 state=8000 ok L2=03 00 0d 05 | ok=5 ko=1
-  [montant] SDCCH UL fn=1358 task=0x000c L2=03 21 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
-  [a_cd] fn=1398 p51=21 p102=72 state=8000 ok L2=03 03 01 2b | ok=6 ko=1
-  [montant] SDCCH UL fn=1409 task=0x000c L2=01 20 31 05 59 09 33 85 29 05 40 49 82 89 f0 2b 2b 2b 2b 2b 2b 2b 2b
-  [a_cd] fn=1430 p51=2 p102=2 state=8000 ok L2=0e 00 03 03 | ok=7 ko=1
-  [montant] SDCCH UL fn=1441 task=0x000c L2=0e 00 01 03 49 06 15 af 2f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  [a_cd] fn=1449 p51=21 p102=21 state=8000 ok L2=03 03 01 2b | ok=8 ko=1
-  [a_cd] fn=1500 p51=21 p102=72 state=8000 ok L2=01 21 01 2b | ok=9 ko=1
-  fn=1512    page=1 insn=7297    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=1519 irq=1 iq=0
-  [a_cd] fn=1532 p51=2 p102=2 state=8000 ok L2=0e 00 03 03 | ok=10 ko=1
-  [montant] SDCCH UL fn=1543 task=0x000c L2=0e 00 01 03 49 06 15 af 2f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  [a_cd] fn=1551 p51=21 p102=21 state=8000 ok L2=03 22 39 05 | ok=11 ko=1
-  [montant] SDCCH UL fn=1562 task=0x000c L2=03 41 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
-  [a_cd] fn=1602 p51=21 p102=72 state=8000 ok L2=03 03 01 2b | ok=12 ko=1
-  [montant] SDCCH UL fn=1613 task=0x000c L2=01 42 09 05 1b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
-  [a_cd] fn=1634 p51=2 p102=2 state=8000 ok L2=0e 00 03 03 | ok=13 ko=1
-  [montant] SDCCH UL fn=1645 task=0x000c L2=0e 00 01 03 49 06 15 af 2f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  [a_cd] fn=1653 p51=21 p102=21 state=8000 ok L2=03 03 01 2b | ok=14 ko=1
-  [a_cd] fn=1704 p51=21 p102=72 state=8000 ok L2=01 41 01 2b | ok=15 ko=1
-  fn=1729    page=0 insn=0       IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=1736 irq=1 iq=0
-  [a_cd] fn=1736 p51=2 p102=2 state=8040 FIRE KO L2=a3 a7 eb 45 | ok=15 ko=2
-  [montant] SDCCH UL fn=1747 task=0x000c L2=0e 00 01 03 49 06 15 af 2f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  [a_cd] fn=1755 p51=21 p102=21 state=8000 ok L2=03 44 0d 06 | ok=16 ko=2
-  [montant] SDCCH UL fn=1766 task=0x000c L2=03 61 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
-  [a_cd] fn=1806 p51=21 p102=72 state=8000 ok L2=03 03 01 2b | ok=17 ko=2
-  [montant] SDCCH UL fn=1817 task=0x000c L2=01 53 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
-  [a_cd] fn=1838 p51=2 p102=2 state=8040 FIRE KO L2=a3 a7 eb 45 | ok=17 ko=3
-  [montant] SDCCH UL fn=1849 task=0x000c L2=0e 00 01 03 49 06 15 af 2f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  [a_cd] fn=1857 p51=21 p102=21 state=8000 ok L2=03 03 01 2b | ok=18 ko=3
-  [a_cd] fn=1908 p51=21 p102=72 state=8000 ok L2=01 73 01 2b | ok=19 ko=3
+  [a_cd] fn=1045 p51=25 p102=25 state=8040 FIRE KO L2=ac 0a 99 d7 | ok=0 ko=1
+  [montant] SDCCH UL fn=1054 task=0x000c L2=01 3f 49 05 08 70 00 f1 10 ff fe 33 08 09 10 10 00 10 00 00 10 2b 2b
+  [rom-tx] #2 tick=1055 fn=944739 (a_a5fn) NB TSC7 offset=8 @3cd0: 00010000...
+  [rom-tx] #3 tick=1056 fn=944740 (a_a5fn) NB TSC7 offset=8 @3cd0: 00010001...
+  [rom-tx] #4 tick=1057 fn=944741 (a_a5fn) NB TSC7 offset=8 @3cd0: 00000110...
+  [rom-ul] block 1 published (fn burst0=1055, L2=01 3f 49..)
+  [rom-tx] #5 tick=1058 fn=944742 (a_a5fn) NB TSC7 offset=8 @3cd0: 00001110...
+  [a_cd] fn=1075 p51=4 p102=55 state=8000 ok L2=0e 00 03 03 | ok=1 ko=1
+  fn=1080    page=0 insn=0       IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=1085 irq=1 iq=0
+  [montant] SDCCH UL fn=1086 task=0x000c L2=0e 00 01 03 49 06 15 00 40 01 c0 00 00 00 00 00 00 00 00 00 00 00 00
+  [rom-tx] #6 tick=1087 fn=944771 (a_a5fn) NB TSC7 offset=8 @3cd0: 00000100...
+  [rom-ul] block 2 published (fn burst0=1087, L2=0e 00 01..)
+  [a_cd] fn=1094 p51=23 p102=74 state=8000 ok L2=03 03 01 2b | ok=2 ko=1
+  [rom-ul] block 3 published (fn burst0=1106, L2=01 03 01..)
+  [a_cd] fn=1145 p51=23 p102=23 state=8000 ok L2=01 73 49 05 | ok=3 ko=1
+  [rom-ul] block 4 published (fn burst0=1157, L2=01 03 01..)
+  [a_cd] fn=1177 p51=4 p102=55 state=8000 ok L2=0e 00 03 03 | ok=4 ko=1
+  [montant] SDCCH UL fn=1188 task=0x000c L2=0e 00 01 03 49 06 15 00 40 01 c0 00 00 00 00 00 00 00 00 00 00 00 00
+  [a_cd] fn=1196 p51=23 p102=74 state=8000 ok L2=03 00 0d 05 | ok=5 ko=1
+  [montant] SDCCH UL fn=1207 task=0x000c L2=03 21 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
+  [a_cd] fn=1247 p51=23 p102=23 state=8000 ok L2=03 03 01 2b | ok=6 ko=1
+  [montant] SDCCH UL fn=1258 task=0x000c L2=01 20 31 05 59 09 33 85 29 05 40 49 82 89 f0 2b 2b 2b 2b 2b 2b 2b 2b
+  [a_cd] fn=1279 p51=4 p102=55 state=8000 ok L2=0e 00 03 03 | ok=7 ko=1
+  [montant] SDCCH UL fn=1290 task=0x000c L2=0e 00 01 03 49 06 15 af 2f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  fn=1297    page=1 insn=13613   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=1302 irq=1 iq=0
+  [a_cd] fn=1298 p51=23 p102=74 state=8000 ok L2=03 03 01 2b | ok=8 ko=1
+  [a_cd] fn=1349 p51=23 p102=23 state=8000 ok L2=01 21 01 2b | ok=9 ko=1
+  [a_cd] fn=1381 p51=4 p102=55 state=8000 ok L2=0e 00 03 03 | ok=10 ko=1
+  [montant] SDCCH UL fn=1392 task=0x000c L2=0e 00 01 03 49 06 15 af 2f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  [a_cd] fn=1400 p51=23 p102=74 state=8000 ok L2=03 22 39 05 | ok=11 ko=1
+  [montant] SDCCH UL fn=1411 task=0x000c L2=03 41 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
+  [a_cd] fn=1451 p51=23 p102=23 state=8000 ok L2=03 03 01 2b | ok=12 ko=1
+  [montant] SDCCH UL fn=1462 task=0x000c L2=01 42 09 05 1b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
+  [a_cd] fn=1483 p51=4 p102=55 state=8000 ok L2=0e 00 03 03 | ok=13 ko=1
+  [montant] SDCCH UL fn=1494 task=0x000c L2=0e 00 01 03 49 06 15 af 2f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  [a_cd] fn=1502 p51=23 p102=74 state=8000 ok L2=03 03 01 2b | ok=14 ko=1
+  fn=1514    page=1 insn=7297    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=1519 irq=1 iq=0
+  [a_cd] fn=1553 p51=23 p102=23 state=8000 ok L2=01 41 01 2b | ok=15 ko=1
+  [a_cd] fn=1585 p51=4 p102=55 state=8040 FIRE KO L2=a3 a7 eb 45 | ok=15 ko=2
+  [montant] SDCCH UL fn=1596 task=0x000c L2=0e 00 01 03 49 06 15 af 2f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  [a_cd] fn=1604 p51=23 p102=74 state=8000 ok L2=03 44 0d 06 | ok=16 ko=2
+  [montant] SDCCH UL fn=1615 task=0x000c L2=03 61 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
+  [a_cd] fn=1655 p51=23 p102=23 state=8000 ok L2=03 03 01 2b | ok=17 ko=2
+  [montant] SDCCH UL fn=1666 task=0x000c L2=01 53 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
+  [a_cd] fn=1687 p51=4 p102=55 state=8040 FIRE KO L2=c7 ba eb 45 | ok=17 ko=3
+  [montant] SDCCH UL fn=1698 task=0x000c L2=0e 00 01 03 49 06 15 af 2f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  [a_cd] fn=1706 p51=23 p102=74 state=8000 ok L2=03 03 01 2b | ok=18 ko=3
+  fn=1731    page=0 insn=0       IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=1736 irq=1 iq=0
+  [a_cd] fn=1757 p51=23 p102=23 state=8000 ok L2=01 73 01 2b | ok=19 ko=3
   [montant] FB task posted: the mobile is searching for sync, dedicated channel released (TS0 returned to FCCH/SCH)
-  fn=1946    page=0 insn=0       IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=1953 irq=1 iq=0
-  [a_cd] fn=1960 p51=22 p102=22 state=8040 FIRE KO L2=80 64 47 a2 | ok=19 ko=4
-  [a_cd] fn=1964 p51=26 p102=26 state=8040 FIRE KO L2=a8 b6 a7 b6 | ok=19 ko=5
-  [a_cd] fn=1970 p51=32 p102=32 state=8040 FIRE KO L2=78 64 ec a4 | ok=19 ko=6
-  [a_cd] fn=1974 p51=36 p102=36 state=8040 FIRE KO L2=f8 91 dd d2 | ok=19 ko=7
+  [a_cd] fn=1809 p51=24 p102=75 state=8040 FIRE KO L2=80 64 47 a2 | ok=19 ko=4
+  [a_cd] fn=1813 p51=28 p102=79 state=8040 FIRE KO L2=a8 b6 a7 b6 | ok=19 ko=5
+  [a_cd] fn=1819 p51=34 p102=85 state=8040 FIRE KO L2=78 64 ec a4 | ok=19 ko=6
+  [a_cd] fn=1823 p51=38 p102=89 state=8040 FIRE KO L2=f8 91 dd d2 | ok=19 ko=7
   [montant] dedicated channel (side-band seq=2): released TS0 SDCCH/4 SS=0
 pont : dedicated channel released: TS0 SDCCH/8 SS=0
-  fn=2163    page=0 insn=13612   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=2170 irq=1 iq=0
-  fn=2380    page=0 insn=13607   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=2387 irq=1 iq=0
-  fn=2597    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=2604 irq=1 iq=0
-  fn=2814    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=2821 irq=1 iq=0
-  fn=3031    page=0 insn=38031   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=3038 irq=1 iq=0
-  fn=3248    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=3255 irq=1 iq=0
-  fn=3465    page=0 insn=121     IDLE   d_fb_det=0     a_sch=8000 0b2a 0000 441c sync=0000 1591 ffff  | frames=3472 irq=1 iq=0
-  fn=3682    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=3689 irq=1 iq=0
-  fn=3899    page=1 insn=36115   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=3906 irq=1 iq=0
-  fn=4116    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=4123 irq=1 iq=0
-  fn=4333    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=4340 irq=1 iq=0
-  fn=4550    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=4557 irq=1 iq=0
-  fn=4767    page=1 insn=1357    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=4774 irq=1 iq=0
-  fn=4984    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=4991 irq=1 iq=0
-  fn=5201    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=5208 irq=1 iq=0
-  fn=5418    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=5425 irq=1 iq=0
-  fn=5635    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=5642 irq=1 iq=0
-  fn=5852    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=5859 irq=1 iq=0
-  fn=6069    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6076 irq=1 iq=0
-  fn=6286    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6293 irq=1 iq=0
-  fn=6503    page=0 insn=13725   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6510 irq=1 iq=0
-  fn=6720    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6727 irq=1 iq=0
-  fn=6937    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6944 irq=1 iq=0
-  fn=7154    page=1 insn=1357    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=7161 irq=1 iq=0
-  fn=7371    page=0 insn=13603   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=7378 irq=1 iq=0
-  fn=7588    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=7595 irq=1 iq=0
-  fn=7805    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=7812 irq=1 iq=0
-  fn=8022    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=8029 irq=1 iq=0
-  fn=8239    page=0 insn=13606   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=8246 irq=1 iq=0
+  fn=1948    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=1953 irq=1 iq=0
+  fn=2165    page=1 insn=13615   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=2170 irq=1 iq=0
+  fn=2382    page=1 insn=13609   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=2387 irq=1 iq=0
+  fn=2599    page=1 insn=1357    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=2604 irq=1 iq=0
+  fn=2816    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=2821 irq=1 iq=0
+  fn=3033    page=1 insn=13611   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=3038 irq=1 iq=0
+  fn=3250    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=3255 irq=1 iq=0
+  fn=3467    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=3472 irq=1 iq=0
+  fn=3684    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=3689 irq=1 iq=0
+  fn=3901    page=0 insn=36111   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=3906 irq=1 iq=0
+  fn=4118    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=4123 irq=1 iq=0
+  fn=4335    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=4340 irq=1 iq=0
+  fn=4552    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=4557 irq=1 iq=0
+  fn=4769    page=0 insn=1337    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=4774 irq=1 iq=0
+  fn=4986    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=4991 irq=1 iq=0
+  fn=5203    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=5208 irq=1 iq=0
+  fn=5420    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=5425 irq=1 iq=0
+  fn=5637    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=5642 irq=1 iq=0
+  fn=5854    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=5859 irq=1 iq=0
+  fn=6071    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6076 irq=1 iq=0
+  fn=6288    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6293 irq=1 iq=0
+  fn=6505    page=1 insn=13727   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6510 irq=1 iq=0
+  fn=6722    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6727 irq=1 iq=0
+  fn=6939    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6944 irq=1 iq=0
+  fn=7156    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=7161 irq=1 iq=0
+  fn=7373    page=1 insn=13605   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=7378 irq=1 iq=0
+  fn=7590    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=7595 irq=1 iq=0
+  fn=7807    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=7812 irq=1 iq=0
+  fn=8024    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=8029 irq=1 iq=0

@@ -1,368 +1,0 @@
-qosmocon : le téléphone, côté ARM - QEMU Calypso + chargement du firmware, L1CTL sur les sockets osmocom_l2
-qosmocon: perf: SCHED_RR 2 (osmo-banc-perf; BANC_RT=0 for none)
-qosmocon : DSP pris à chaud sur /tmp/calypso_dsp.sock (dspcon avant ou après ; il vient, part, revient : le firmware redémarre)
-qosmocon : cadencement LOCKSTEP=1 STREAM=1
-qosmocon: QEMU pid 83277 (/usr/local/bin/qemu-system-arm), log qemu.log
-qosmocon: modem pty /dev/pts/28
-got 2 bytes from modem, data looks like: 3e 69  >i
-Received ident ack from phone, sending parameter sequence
-read_file(/opt/GSM/firmware/board/compal_e88/layer1.highram.bin): file_size=65128, hdr_len=0, dnload_len=65131
-Received parameter ack from phone, starting download
-Block size 1024
-Progress: 1%Progress: 3%Progress: 4%Progress: 6%Progress: 7%Progress: 9%Progress: 11%Progress: 12%Progress: 14%Progress: 15%Progress: 17%Progress: 18%Progress: 20%Progress: 22%Progress: 23%Progress: 25%Progress: 26%Progress: 28%Progress: 29%Progress: 31%Progress: 33%Progress: 34%Progress: 36%Progress: 37%Progress: 39%Progress: 40%Progress: 42%Progress: 44%Progress: 45%Progress: 47%Progress: 48%Progress: 50%Progress: 51%Progress: 53%Progress: 55%Progress: 56%Progress: 58%Progress: 59%Progress: 61%Progress: 62%Progress: 64%Progress: 66%Progress: 67%Progress: 69%Progress: 70%Progress: 72%Progress: 73%Progress: 75%Progress: 77%Progress: 78%Progress: 80%Progress: 81%Progress: 83%Progress: 84%Progress: 86%Progress: 88%Progress: 89%Progress: 91%Progress: 92%Progress: 94%Progress: 95%Progress: 97%Progress: 99%Progress: 100%Finished, sent 64 blocks in total
-Received branch ack, your code is running now!
-L1CTL_RESET_REQ: FULL!L1CTL_RESET_REQ: FULL!L1CTL_PM_REQ start=1 end=1
-PM MEAS: ARFCN=1, 83   dBm at baseband, -54  dBm at RF
-L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
-Starting FCCH RecognitionFB0 (550:6): TOA= 6288, Power= -47dBm, Angle=   -1Hz
-FB1 (560:8): TOA= 8755, Power= -47dBm, Angle=   -1Hz
-  fn_offset=558 (fn=560 + attempt=8 + ntdma = 6)
-  delay=8 (fn_offset=558 + 11 - fn=560 - 1
-  scheduling next FB/SB detection task with delay 8
-=>FB @ FNR 558 fn_offset=558 qbits=4836
-Synchronize_TDMA
-SB2 (1124:2): TOA=   23, Power= -50dBm, Angle=  -13Hz
-=> SB 0x0159641c: BSIC=7 fn=265690(200/22/31) qbits=0
-Synchronize_TDMA
-=>FB @ FNR 1122 fn_offset=265689 qbits=4908
-L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
-Starting FCCH RecognitionFB0 (266027:2): TOA= 1296, Power= -47dBm, Angle=   -1Hz
-FB1 (266037:8): TOA= 8755, Power= -47dBm, Angle=   -1Hz
-  fn_offset=266035 (fn=266037 + attempt=8 + ntdma = 6)
-  delay=8 (fn_offset=266035 + 11 - fn=266037 - 1
-  scheduling next FB/SB detection task with delay 8
-=>FB @ FNR 266035 fn_offset=266035 qbits=4836
-Synchronize_TDMA
-SB1 (532077:1): TOA=   23, Power= -51dBm, Angle=  127Hz
-=> SB 0x013d641c: BSIC=7 fn=266047(200/15/31) qbits=0
-Synchronize_TDMA
-=>FB @ FNR 532076 fn_offset=266047 qbits=4908
-nb_cmd(0) and rxnb.msg != NULLL1CTL_PARAM_REQ (ta=0, tx_power=14)
-L1CTL_RACH_REQ (ra=0x0b, offset=0, combined=1, uic=0xff)
-L1CTL_PARAM_REQ (ta=0, tx_power=14)
-L1CTL_RACH_REQ (ra=0x0a, offset=125, combined=1, uic=0xff)
-L1CTL_RESET_REQ: SCHED!L1CTL_PARAM_REQ (ta=0, tx_power=14)
-L1CTL_DATA_REQ (link_id=0x40)
-updating measurement reportL1CTL_DM_EST_REQ (chan_nr=0x41, tsc=7)
-L1CTL_DM_EST_REQ indicates H0 (ARFCN=1)
-L1CTL_DATA_REQ (link_id=0x00)
-ul=008336b4, ul->payload=008336b8, data_ind=008336b8, data_ind->data=008336b8 l3h=008336b8
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-L1CTL_DATA_REQ (link_id=0x00)
-ul=00833184, ul->payload=00833188, data_ind=00833188, data_ind->data=00833188 l3h=00833188
-L1CTL_DATA_REQ (link_id=0x00)
-ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
-L1CTL_DATA_REQ (link_id=0x40)
-updating measurement reportL1CTL_DATA_REQ (link_id=0x00)
-ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
-L1CTL_DATA_REQ (link_id=0x00)
-ul=0083341c, ul->payload=00833420, data_ind=00833420, data_ind->data=00833420 l3h=00833420
-L1CTL_DATA_REQ (link_id=0x40)
-updating measurement reportL1CTL_DATA_REQ (link_id=0x00)
-ul=00833184, ul->payload=00833188, data_ind=00833188, data_ind->data=00833188 l3h=00833188
-L1CTL_DATA_REQ (link_id=0x00)
-ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
-L1CTL_DATA_REQ (link_id=0x40)
-updating measurement reportL1CTL_DM_REL_REQL1CTL_RESET_REQ: FULL!L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
-Starting FCCH RecognitionFB0 (266894:4): TOA= 3792, Power= -47dBm, Angle=   -1Hz
-FB1 (266904:8): TOA= 8755, Power= -47dBm, Angle=   -1Hz
-  fn_offset=266902 (fn=266904 + attempt=8 + ntdma = 6)
-  delay=8 (fn_offset=266902 + 11 - fn=266904 - 1
-  scheduling next FB/SB detection task with delay 8
-=>FB @ FNR 266902 fn_offset=266902 qbits=4836
-Synchronize_TDMA
-SB1 (533811:1): TOA=   23, Power= -51dBm, Angle=  167Hz
-=> SB 0x01e1641c: BSIC=7 fn=266914(201/24/31) qbits=0
-Synchronize_TDMA
-=>FB @ FNR 533810 fn_offset=266914 qbits=4908
-L1CTL_NEIGH_PM_REQ new list with 0 entries
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-L1CTL_RESET_REQ: FULL!L1CTL_PM_REQ start=1 end=1
-PM MEAS: ARFCN=1, 83   dBm at baseband, -55  dBm at RF
-L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
-Starting FCCH RecognitionFB0 (268076:3): TOA= 2544, Power= -48dBm, Angle=   -1Hz
-FB1 (268086:8): TOA= 8755, Power= -48dBm, Angle=   -1Hz
-  fn_offset=268084 (fn=268086 + attempt=8 + ntdma = 6)
-  delay=8 (fn_offset=268084 + 11 - fn=268086 - 1
-  scheduling next FB/SB detection task with delay 8
-=>FB @ FNR 268084 fn_offset=268084 qbits=4836
-Synchronize_TDMA
-SB1 (536175:1): TOA=   23, Power= -52dBm, Angle=   60Hz
-=> SB 0x002e651c: BSIC=7 fn=268097(202/11/41) qbits=0
-Synchronize_TDMA
-=>FB @ FNR 536174 fn_offset=268097 qbits=4908
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
-Starting FCCH RecognitionFB0 (268475:2): TOA= 1296, Power= -48dBm, Angle=   -1Hz
-FB1 (268485:8): TOA= 8755, Power= -48dBm, Angle=   -1Hz
-  fn_offset=268483 (fn=268485 + attempt=8 + ntdma = 6)
-  delay=8 (fn_offset=268483 + 11 - fn=268485 - 1
-  scheduling next FB/SB detection task with delay 8
-=>FB @ FNR 268483 fn_offset=268483 qbits=4836
-Synchronize_TDMA
-SB1 (536973:1): TOA=   24, Power= -52dBm, Angle=  161Hz
-=> SB 0x014d651c: BSIC=7 fn=268495(202/19/31) qbits=4
-Synchronize_TDMA
-=>FB @ FNR 536972 fn_offset=268495 qbits=4912
-L1CTL_NEIGH_PM_REQ new list with 0 entries
-nb_cmd(0) and rxnb.msg != NULLBAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0
-BAT-ADC:   0   0   0   0   0   0   0   0  
-	Charger at 0 mV.
-	Battery at 0 mV.
-	Charging at 0 mA.
-	Battery capacity is 0%.
-	Battery range is 3199..3999 mV.
-	Battery full at 468 LSB .. full at 585 LSB
-	Charging at 239 LSB (204 mA).
-	BCICTL2=0x000
-	battery-info.flags=0x00000000
-	bat_compal_e88_chg_state=0

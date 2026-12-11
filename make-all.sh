@@ -89,7 +89,7 @@ for s in $STEPS; do
     rec-arm)       say "record: arm (hello a 40c3 under gdb, TI mode: qosmocon + dspcon)"; "$D/ti/run.sh" arm ;;
     rec-dsp-onoff) say "record: dsp-onoff (the DSP on, off, on: harvard.sh)"; "$D/ti/run.sh" dsp-onoff ;;
     rec-grgsm-iq)  say "record: grgsm-iq (gr-gsm mode, live I/Q)"; "$D/grgsm-iq/run.sh" ;;
-    rec-screens)   say "screens: the phone in its skin"; for w in layer1 rssi; do "$D/screens/c123.sh" "$w"; done ;;
+    rec-screens)   say "screens: the phone in its skin"; "$D/screens/c123.sh" rssi ;;
     rec-uplink)
       # The uplink bonus with no one at the microphone: osmo/hello40c3.wav (the speaker's own "hello 40c3", 1.8 s,
       # from the first live take) is played into the phone's microphone when Asterisk enters Echo()

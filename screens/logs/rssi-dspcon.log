@@ -12,7 +12,7 @@ dspcon: perf: SCHED_FIFO 2
 7 sections loaded, reset...
 pont : waiting for the ARM on /tmp/calypso_dsp.sock (API RAM: /dev/shm/calypso_api_ram)
        QEMU side: CALYPSO_DSP_EXTERN=1 qemu-system-arm -M calypso ...
-dspcon: DSP ready on /tmp/calypso_dsp.sock (c54x_exe pid 84398, ROM /root/.cache/dspcon/rom)
+dspcon: DSP ready on /tmp/calypso_dsp.sock (c54x_exe pid 105338, ROM /root/.cache/dspcon/rom)
 pont : ARM connected, API RAM 32768 words, 1560184 insn/frame
 dspcon: synchronised on qosmocon (ARM connected)
   [rom-ul] uplink xCCH bursts from the ROM (0x3f8a) -> /dev/shm/calypso_xcch_ul_rom: active
@@ -25,55 +25,372 @@ dspcon: synchronised on qosmocon (ARM connected)
 pont : RESET #1 (DL_STATUS=0x0000) fn=0 pc=0xff80
   [a5-arm] tick=0 d_a5mode=30490 a_kc=fe00 0200 0200 fe00
   [vsp] voice port SP0 modelled (CALYPSO_VSP=1): DRR 0x20 <- /dev/shm/calypso_pcm_ul, DXR 0x21 -> /dev/shm/calypso_pcm_dl, IRQ 20
-  [a5-arm] tick=0 d_a5mode=0 a_kc=fe00 0200 0200 fe00
-pont : DSP booted (first IDLE) fn=0 insn=183503
-  fn=212     page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=217 irq=1 iq=0
-  fn=429     page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=434 irq=1 iq=0
-  fn=646     page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=651 irq=1 iq=0
-  fn=863     page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=868 irq=1 iq=0
-  fn=1080    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=1085 irq=1 iq=0
-  fn=1297    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=1302 irq=1 iq=0
-  fn=1514    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=1519 irq=1 iq=0
-  fn=1731    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=1736 irq=1 iq=0
-  fn=1948    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=1953 irq=1 iq=0
-  fn=2165    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=2170 irq=1 iq=0
-  fn=2382    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=2387 irq=1 iq=0
-  fn=2599    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=2604 irq=1 iq=0
-  fn=2816    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=2821 irq=1 iq=0
-  fn=3033    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=3038 irq=1 iq=0
-  fn=3250    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=3255 irq=1 iq=0
-  fn=3467    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=3472 irq=1 iq=0
-  fn=3684    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=3689 irq=1 iq=0
-  fn=3901    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=3906 irq=1 iq=0
-  fn=4118    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=4123 irq=1 iq=0
-  fn=4335    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=4340 irq=1 iq=0
-  fn=4552    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=4557 irq=1 iq=0
-  fn=4769    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=4774 irq=1 iq=0
-  fn=4986    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=4991 irq=1 iq=0
-  fn=5203    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=5208 irq=1 iq=0
-  fn=5420    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=5425 irq=1 iq=0
-  fn=5637    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=5642 irq=1 iq=0
-  fn=5854    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=5859 irq=1 iq=0
-  fn=6071    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=6076 irq=1 iq=0
-  fn=6288    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=6293 irq=1 iq=0
-  fn=6505    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=6510 irq=1 iq=0
-  fn=6722    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=6727 irq=1 iq=0
-  fn=6939    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=6944 irq=1 iq=0
-  fn=7156    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=7161 irq=1 iq=0
-  fn=7373    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=7378 irq=1 iq=0
-  fn=7590    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=7595 irq=1 iq=0
-  fn=7807    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=7812 irq=1 iq=0
-  fn=8024    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=8029 irq=1 iq=0
-  fn=8241    page=0 insn=1356    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=8246 irq=1 iq=0
-  fn=8458    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=8463 irq=1 iq=0
-  fn=8675    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=8680 irq=1 iq=0
-  fn=8892    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=8897 irq=1 iq=0
-  fn=9109    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=9114 irq=1 iq=0
-  fn=9326    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=9331 irq=1 iq=0
-  fn=9543    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=9548 irq=1 iq=0
-  fn=9760    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=9765 irq=1 iq=0
-  fn=9977    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=9982 irq=1 iq=0
-  fn=10194   page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=10199 irq=1 iq=0
-  fn=10411   page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=10416 irq=1 iq=0
-  fn=10628   page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=10633 irq=1 iq=0
-  fn=10845   page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=10850 irq=1 iq=0
+pont : DSP booted (first IDLE) fn=0 insn=72567
+  [a5-arm] tick=1 d_a5mode=0 a_kc=fe00 0200 0200 fe00
+  fn=213     page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=217 irq=1 iq=0
+  fn=430     page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=434 irq=1 iq=0
+  fn=647     page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=651 irq=1 iq=0
+  fn=864     page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=868 irq=1 iq=0
+  fn=1081    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=1085 irq=1 iq=0
+  fn=1298    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=1302 irq=1 iq=0
+  fn=1515    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=1519 irq=1 iq=0
+  fn=1732    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=1736 irq=1 iq=0
+  fn=1949    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=1953 irq=1 iq=0
+  fn=2166    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=2170 irq=1 iq=0
+  fn=2383    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=2387 irq=1 iq=0
+  fn=2600    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=2604 irq=1 iq=0
+  fn=2817    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=2821 irq=1 iq=0
+  fn=3034    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=3038 irq=1 iq=0
+  fn=3251    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=3255 irq=1 iq=0
+  fn=3468    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=3472 irq=1 iq=0
+  fn=3685    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=3689 irq=1 iq=0
+  fn=3902    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=3906 irq=1 iq=0
+  fn=4119    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=4123 irq=1 iq=0
+  fn=4336    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=4340 irq=1 iq=0
+  fn=4553    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=4557 irq=1 iq=0
+  [ul-dedie] first ALLC task (tick 4716): probing the uplink over 300 frames
+  [ul-dedie] tick=4716 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4717 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4718 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4719 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4720 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4721 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4722 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4723 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4724 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4725 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4726 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4727 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4728 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4729 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4730 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4731 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4732 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4733 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4734 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4735 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4736 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4737 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4738 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4739 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4740 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4741 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4742 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4743 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4744 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4745 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4746 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4747 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4748 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4749 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4750 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4751 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4752 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4753 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4754 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4755 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4756 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4757 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4758 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4759 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4760 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4761 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4762 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4763 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4764 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4765 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4766 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4767 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4768 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4769 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4770 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  fn=4770    page=1 insn=13614   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=4774 irq=1 iq=0
+  [ul-dedie] tick=4771 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4772 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4773 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4774 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4775 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4776 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4777 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4778 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4779 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4780 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4781 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4782 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4783 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4784 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4785 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4786 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4787 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4788 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4789 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4790 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4791 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4792 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4793 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4794 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4795 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4796 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4797 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4798 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4799 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4800 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4801 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4802 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4803 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4804 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4805 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4806 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4807 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4808 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4809 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4810 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4811 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4812 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4813 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4814 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4815 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4816 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4817 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4818 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4819 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4820 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4821 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4822 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4823 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4824 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4825 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4826 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4827 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4828 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4829 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4830 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4831 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4832 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4833 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4834 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4835 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4836 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4837 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4838 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4839 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4840 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4841 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4842 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4843 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4844 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4845 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4846 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4847 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4848 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4849 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4850 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4851 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4852 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4853 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4854 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4855 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4856 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4857 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4858 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4859 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4860 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4861 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4862 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4863 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4864 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4865 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4866 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4867 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4868 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4869 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4870 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4871 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4872 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4873 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4874 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4875 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4876 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4877 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4878 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4879 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4880 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4881 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4882 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4883 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4884 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4885 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4886 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4887 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4888 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4889 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4890 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4891 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4892 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4893 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4894 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4895 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4896 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4897 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4898 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4899 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4900 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4901 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4902 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4903 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4904 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4905 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4906 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4907 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4908 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4909 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4910 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4911 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4912 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4913 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4914 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4915 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4916 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4917 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4918 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4919 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4920 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4921 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4922 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4923 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4924 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4925 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4926 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4927 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4928 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4929 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4930 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4931 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4932 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4933 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4934 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4935 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4936 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4937 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4938 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4939 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4940 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4941 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4942 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4943 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4944 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4945 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4946 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4947 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4948 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4949 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4950 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4951 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4952 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4953 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4954 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4955 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4956 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4957 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4958 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4959 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4960 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4961 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4962 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4963 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4964 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4965 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4966 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4967 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4968 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4969 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4970 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4971 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4972 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4973 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4974 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4975 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4976 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4977 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4978 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4979 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4980 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4981 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4982 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4983 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4984 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4985 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4986 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4987 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  fn=4987    page=1 insn=13608   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=4991 irq=1 iq=0
+  [ul-dedie] tick=4988 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4989 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4990 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4991 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4992 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4993 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4994 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4995 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4996 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4997 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4998 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=4999 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=5000 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=5001 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=5002 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=5003 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=5004 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=5005 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=5006 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=5007 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=5008 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=5009 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=5010 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=5011 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=5012 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=5013 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=5014 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  [ul-dedie] tick=5015 dsp_page=0002 pg=0 W0 d=0 u=0 W1 d=0 u=0 a_cu[0]=7714
+  fn=5204    page=1 insn=1357    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=5208 irq=1 iq=0
+  fn=5421    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=5425 irq=1 iq=0
+  fn=5638    page=1 insn=35957   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=5642 irq=1 iq=0
+  fn=5855    page=1 insn=13611   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=5859 irq=1 iq=0
+  fn=6072    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6076 irq=1 iq=0
+  fn=6289    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6293 irq=1 iq=0
+  fn=6506    page=1 insn=13733   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6510 irq=1 iq=0
+  fn=6723    page=1 insn=36117   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6727 irq=1 iq=0
+  fn=6940    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=6944 irq=1 iq=0
+  fn=7157    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=7161 irq=1 iq=0
+  fn=7374    page=1 insn=13609   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=7378 irq=1 iq=0
+  fn=7591    page=1 insn=1357    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=7595 irq=1 iq=0
+  fn=7808    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=7812 irq=1 iq=0
+  fn=8025    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=8029 irq=1 iq=0
+  fn=8242    page=1 insn=13607   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=8246 irq=1 iq=0
+  fn=8459    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=8463 irq=1 iq=0
+  fn=8676    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=8680 irq=1 iq=0
+  fn=8893    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=8897 irq=1 iq=0
+  fn=9110    page=1 insn=36113   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=9114 irq=1 iq=0
+  fn=9327    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=9331 irq=1 iq=0
+  fn=9544    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=9548 irq=1 iq=0
+  fn=9761    page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=9765 irq=1 iq=0
+  fn=9978    page=1 insn=1357    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=9982 irq=1 iq=0
+  fn=10195   page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=10199 irq=1 iq=0
+  fn=10412   page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=10416 irq=1 iq=0
+  fn=10629   page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=10633 irq=1 iq=0
+  fn=10846   page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=10850 irq=1 iq=0
+  fn=11063   page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=11067 irq=1 iq=0
+  fn=11280   page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=11284 irq=1 iq=0
+  fn=11497   page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=11501 irq=1 iq=0
+  fn=11714   page=0 insn=13727   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=11718 irq=1 iq=0
+  fn=11931   page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=11935 irq=1 iq=0
+  fn=12148   page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=12152 irq=1 iq=0
+  fn=12365   page=1 insn=1358    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=12369 irq=1 iq=0
+  fn=12582   page=0 insn=13608   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=12586 irq=1 iq=0
+  fn=12799   page=1 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=12803 irq=1 iq=0
+  fn=13016   page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=13020 irq=1 iq=0
+  fn=13233   page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=13237 irq=1 iq=0
+  fn=13450   page=0 insn=13609   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=13454 irq=1 iq=0
+  fn=13667   page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=13671 irq=1 iq=0
+  fn=13884   page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=13888 irq=1 iq=0
+  fn=14101   page=0 insn=13729   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=14105 irq=1 iq=0
+  fn=14318   page=0 insn=36115   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1591 ffff  | frames=14322 irq=1 iq=0

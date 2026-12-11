@@ -12,10 +12,10 @@ There is NO WARRANTY, to the extent permitted by law.
 [1;32m<0005> subscriber.c:638 -> Test card not GPRS registered[0;m
 [1;32m<0005> gsm48_mm.c:5129 (ms 1) Received 'MMR_REG_REQ' event[0;m
 [1;34m<0001> gsm322.c:2968 using DSC of 90[0;m
+[1;34m<0001> gsm48_rr.c:2910 New SYSTEM INFORMATION 4 (lai=001-01-1)[0;m
 [1;34m<0001> gsm48_rr.c:2787 New SYSTEM INFORMATION 2[0;m
 [1;34m<0001> sysinfo.c:947 New SYSTEM INFORMATION 3 (lai=001-01-1)[0;m
 [1;34m<0001> gsm48_rr.c:2878 Changing CCCH_MODE to 2[0;m
-[1;34m<0001> gsm48_rr.c:2910 New SYSTEM INFORMATION 4 (lai=001-01-1)[0;m
 [1;34m<0001> sysinfo.c:860 Now updating previously received SYSTEM INFORMATION 4[0;m
 [1;34m<0001> gsm48_rr.c:2758 New SYSTEM INFORMATION 1[0;m
 [1;32m<0005> gsm48_mm.c:5058 (ms 1) Received 'MM_EVENT_CELL_SELECTED' event in state MM IDLE, PLMN search[0;m
@@ -32,14 +32,15 @@ There is NO WARRANTY, to the extent permitted by law.
 [1;34m<0001> gsm48_rr.c:2420 CHANNEL REQUEST: 00 (Location Update with NECI)[0;m
 [1;34m<0001> gsm322.c:2968 using DSC of 90[0;m
 [1;34m<0001> gsm48_rr.c:2557 RANDOM ACCESS (requests left 8)[0;m
-[1;34m<0001> gsm48_rr.c:2613 RANDOM ACCESS (Tx-integer 12 combined yes S(lots) 0 ra 0x0b)[0;m
+[1;34m<0001> gsm48_rr.c:2613 RANDOM ACCESS (Tx-integer 12 combined yes S(lots) 0 ra 0x0a)[0;m
 [1;34m<0001> gsm48_rr.c:2649 Use MS-TXPWR-MAX-CCH power value 14 (15 dBm)[0;m
 [1;34m<0001> gsm48_rr.c:2557 RANDOM ACCESS (requests left 7)[0;m
-[1;34m<0001> gsm48_rr.c:2613 RANDOM ACCESS (Tx-integer 12 combined yes S(lots) 115 ra 0x01)[0;m
+[1;34m<0001> gsm48_rr.c:2613 RANDOM ACCESS (Tx-integer 12 combined yes S(lots) 115 ra 0x0e)[0;m
 [1;34m<0001> gsm48_rr.c:2649 Use MS-TXPWR-MAX-CCH power value 14 (15 dBm)[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
 [1;34m<0001> gsm48_rr.c:3443 IMMEDIATE ASSIGNMENT:[0;m
-[1;34m<0001> gsm48_rr.c:3465  (ta 0/0m ra 0x0b chan_nr 0x41 ARFCN 1 TS 1 SS 0 TSC 7)[0;m
-[1;34m<0001> gsm48_rr.c:3377 request 0b matches (fn=6,15,28)[0;m
+[1;34m<0001> gsm48_rr.c:3465  (ta 0/0m ra 0x0a chan_nr 0x41 ARFCN 1 TS 1 SS 0 TSC 7)[0;m
+[1;34m<0001> gsm48_rr.c:3377 request 0a matches (fn=8,10,19)[0;m
 [1;34m<0001> gsm48_rr.c:3495 resetting scheduler[0;m
 [1;34m<0001> gsm48_rr.c:4261 sending establish message[0;m
 [1;34m<0001> gsm48_rr.c:289 Using and incrementing V(SD) = 0 (pdisc 5)[0;m
@@ -68,7 +69,7 @@ There is NO WARRANTY, to the extent permitted by law.
 [1;32m<0005> gsm48_mm.c:1962 IDENTITY RESPONSE[0;m
 [1;34m<0001> gsm48_rr.c:7026 (ms 1) Message 'RR_DATA_REQ' received in state dedicated (sapi 0)[0;m
 [1;34m<0001> gsm48_rr.c:289 Using and incrementing V(SD) = 1 (pdisc 5)[0;m
-[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr=70 ber= 11 CGI=001-01-1-6001 TA=0 pwr=14 TS=1/0[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr=71 ber= 11 CGI=001-01-1-6001 TA=0 pwr=14 TS=1/0[0;m
 [1;34m<0001> gsm48_rr.c:3885 MEAS REP: pwr=14 TA=0 meas-invalid=0 rxlev-full=-63 rxlev-sub=-63 rxqual-full=0 rxqual-sub=0 dtx 0 ba 1 no-ncell-n 0[0;m
 [1;34m<0001> gsm48_rr.c:6317 DL SACCH indicates ta 0 (actual ta 0)[0;m
 [1;34m<0001> gsm48_rr.c:6321 DL SACCH indicates tx_power 14[0;m
@@ -81,7 +82,7 @@ There is NO WARRANTY, to the extent permitted by law.
 [1;32m<0005> subscriber.c:317 Updating LOCI on SIM[0;m
 [1;32m<0005> subscriber.c:324 Updating LOCI on test SIM: not implemented![0;m
 [1;32m<0005> gsm48_mm.c:2662 LOCATION UPDATING ACCEPT (lai=001-01-1)[0;m
-[1;32m<0005> gsm48_mm.c:2685 got TMSI 0x235c5898 (593254552)[0;m
+[1;32m<0005> gsm48_mm.c:2685 got TMSI 0x2cc962dd (751395549)[0;m
 [1;32m<0005> subscriber.c:317 Updating LOCI on SIM[0;m
 [1;32m<0005> subscriber.c:324 Updating LOCI on test SIM: not implemented![0;m
 [1;32m<0005> gsm48_mm.c:1745 TMSI REALLOCATION COMPLETE[0;m
@@ -89,7 +90,7 @@ There is NO WARRANTY, to the extent permitted by law.
 [1;34m<0001> gsm48_rr.c:289 Using and incrementing V(SD) = 0 (pdisc 5)[0;m
 [1;32m<0005> gsm48_mm.c:560 starting T3240 (RR release timeout) with 10.0 seconds[0;m
 [1;32m<0005> gsm48_mm.c:1066 new state location updating initiated -> wait for network command[0;m
-[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr=41 ber=  0 CGI=001-01-1-6001 TA=0 pwr=14 TS=1/0[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr=33 ber=  0 CGI=001-01-1-6001 TA=0 pwr=14 TS=1/0[0;m
 [1;34m<0001> gsm48_rr.c:3885 MEAS REP: pwr=14 TA=0 meas-invalid=0 rxlev-full=-63 rxlev-sub=-63 rxqual-full=0 rxqual-sub=0 dtx 0 ba 1 no-ncell-n 0[0;m
 [1;34m<0001> gsm48_rr.c:6317 DL SACCH indicates ta 0 (actual ta 0)[0;m
 [1;34m<0001> gsm48_rr.c:6321 DL SACCH indicates tx_power 14[0;m
@@ -135,9 +136,13 @@ There is NO WARRANTY, to the extent permitted by law.
 [1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
 [1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
 [1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
-[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-77 snr=25 ber=  5 CGI=001-01-1-6001[0;m
-[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-71 snr= 0 ber=  6 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=<=-110 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: no cell info[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: no cell info[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: no cell info[0;m
 [1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-100 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=<=-110 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
 [1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
 [1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
 [1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m

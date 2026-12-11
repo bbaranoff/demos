@@ -46,7 +46,7 @@ fin() {
     tmux respawn-window -k -t osmo-all:qosmocon "bash -c 'qosmocon -D none 2>&1 | tee /tmp/osmo-all/qosmocon.log; read _'"
     tmux respawn-window -k -t osmo-all:mobile "bash -c 'until ss -lxH | grep -qw /tmp/osmocom_l2; do sleep 0.2; done; sleep 1; mobile -c /root/.osmocom/bb/mobile_grgsm.cfg 2>&1 | tee /tmp/osmo-all/mobile.log; read _'"
   fi
-  cp "$W/qosmocon.log" "$W/mobile.log" "$W/phases" "$HERE/logs/" 2>/dev/null || true
+  cp "$W/qosmocon.log" "$W/mobile.log" "$W/phases" "$W/grgsm-decode.out" "$HERE/logs/" 2>/dev/null || true
   rm -rf "$W"
 }
 trap fin EXIT

@@ -80,8 +80,11 @@ CAPT=$!; sleep 1; phase 1; lm_montrer; wait "$CAPT" 2>/dev/null; sleep 1
 vue main; phase 1.5
 run "ls -l --block-size=K air.cfile | awk '{print \$5, \$9}'"
 say "The proof: grgsm_decode on the capture, the cell's broadcast channel"
-run "grgsm_decode -c air.cfile -s 1000000 -a 1 -m BCCH -t 0 -v 2>/dev/null | grep -a -m1 '^SCHBSIC'"
-run "grgsm_decode -c air.cfile -s 1000000 -a 1 -m BCCH -t 0 -v 2>/dev/null | grep -a -E '^ *[0-9]+ [0-9]+: ' | sort -u -k3 | head -4 | cut -c1-90"
+grgsm_decode -c air.cfile -s 1000000 -a 1 -m BCCH -t 0 -v > grgsm-decode.out 2>/dev/null   # the whole output, kept (logs/)
+montre "grgsm_decode -c air.cfile -s 1000000 -a 1 -m BCCH -t 0 -v 2>/dev/null | grep -a -m1 '^SCHBSIC'"
+grep -a -m1 '^SCHBSIC' grgsm-decode.out
+montre "grgsm_decode -c air.cfile -s 1000000 -a 1 -m BCCH -t 0 -v 2>/dev/null | grep -a -E '^ *[0-9]+ [0-9]+: ' | sort -u -k3 | head -4 | cut -c1-90"
+grep -a -E '^ *[0-9]+ [0-9]+: ' grgsm-decode.out | sort -u -k3 | head -4 | cut -c1-90
 
 say "Call to 600: Asterisk answers with an announcement, heard through the phone"
 run "vty 'call 1 600' | grep -v '^call'"

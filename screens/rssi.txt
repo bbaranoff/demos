@@ -1,1 +1,1 @@
-OsmocomBB rssi, github.com/bbaranoff/firmware f65f58a, TI ROM 3606 on c54x-exe · qosmocon -m romload -i 100 rssi.highram.bin; osmo-gtk c123 --modele c123, screens/c123.sh rssi · 2026-12-11
+OsmocomBB rssi, github.com/bbaranoff/firmware f65f58a, TI ROM 3606 on c54x-exe · qosmocon -m romload -i 100 rssi.highram.bin; key ok; osmo-gtk c123 --modele c123, screens/c123.sh rssi · 2026-12-11

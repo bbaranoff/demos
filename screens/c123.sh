@@ -17,7 +17,7 @@ ROMD=${DSPCON_ROM:-/root/.cache/dspcon/rom}; DPY=:78
 W=$(mktemp -d -p /var/tmp "c123-$QUOI.XXXXXX")
 case $QUOI in
   layer1)    FW=/opt/GSM/firmware/board/compal_e88/layer1.highram.bin; MODELE=c123; WAIT=${WAIT:-0} ;;
-  rssi)      FW=$FWREPO/board/compal_e88/rssi.highram.bin; MODELE=c123; WAIT=${WAIT:-45} ;;
+  rssi)      FW=$FWREPO/board/compal_e88/rssi.highram.bin; MODELE=c123; WAIT=${WAIT:-20}; KEYS=${KEYS:-ok}; WAIT2=${WAIT2:-40} ;;
   magnetite) FW=$FWREPO/magnetite/c139-flash.img; MODELE=c139; WAIT=${WAIT:-90} ;;
   *) echo "screens/c123.sh: layer1, rssi or magnetite" >&2; exit 2 ;;
 esac
@@ -65,6 +65,9 @@ else
   fi
 fi
 sleep "$WAIT"
+# keys pressed on the phone before the shot (QEMU's keypad socket): rssi, OK = sync on the cell: BSIC, LAI, cell id
+for k in ${KEYS:-}; do python3 -I -c 'import socket,sys; s=socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM); s.sendto(("tap %s 200" % sys.argv[1]).encode(),"/tmp/calypso_keys.sock")' "$k"; sleep 1; done
+[ -n "${KEYS:-}" ] && sleep "${WAIT2:-30}"
 
 Xvfb "$DPY" -screen 0 1280x1024x24 -nolisten tcp >/dev/null 2>&1 & PIDS+=($!)
 export DISPLAY=$DPY; attendre 10 "xdotool getdisplaygeometry >/dev/null 2>&1"
@@ -81,6 +84,6 @@ case $QUOI in
   rssi)      SRC="OsmocomBB rssi, github.com/bbaranoff/firmware $(git -C "$FWREPO" rev-parse --short HEAD), TI ROM 3606 on c54x-exe" ;;
   magnetite) SRC="FreeCalypso Magnetite c139 (hybrid-ui-vo), github.com/bbaranoff/firmware $(git -C "$FWREPO" rev-parse --short HEAD)" ;;
 esac
-printf '%s · %s; osmo-gtk c123 --modele %s, screens/c123.sh %s · %s\n' "$SRC" "$CMD" "$MODELE" "$QUOI" "$(date +%F)" > "$HERE/$QUOI.txt"
+printf '%s · %s%s; osmo-gtk c123 --modele %s, screens/c123.sh %s · %s\n' "$SRC" "$CMD" "${KEYS:+; key $KEYS}" "$MODELE" "$QUOI" "$(date +%F)" > "$HERE/$QUOI.txt"
 mkdir -p "$HERE/logs"; for f in "$W"/*.log; do cp "$f" "$HERE/logs/$QUOI-$(basename "$f")"; done
 echo "screens/$QUOI.png ($WIDTH x $H): $(cat "$HERE/$QUOI.txt")"

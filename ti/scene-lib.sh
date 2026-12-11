@@ -38,7 +38,7 @@ telephone() { # the phone, window by window; returns once the mobile is camped
   printf '%sroot@%s:~#%s %s\n' "$G" "$H" "$Z" "qosmocon $FW -- -gdb tcp:127.0.0.1:$GDB_STUB"
   win qosmocon "stdbuf -oL -eL qosmocon -m romload -i 100 $FW -- -gdb tcp:127.0.0.1:$GDB_STUB 2>&1 | tee $W/qosmocon.log | grep -a --line-buffered -v -E 'L1CTL_(DATA|PARAM)_REQ|^updating measurement|^BAT-ADC|^[[:space:]]|TOA AVG|DPLL|CNTL_|=====|bat_|BCICTL|battery' | $COUL"
   attendre 60 'running now' "$W/qosmocon.log"
-  win gdbtel "LC_ALL=C python3 -u /opt/GSM/qosmo/tools/gdb-telnet.py --stub $GDB_STUB --elf ${FW%.bin}.elf 2>&1 | tee $W/gdbtel.log"
+  win gdbtel "LC_ALL=C.UTF-8 LANG=C.UTF-8 python3 -u /opt/GSM/qosmo/tools/gdb-telnet.py --stub $GDB_STUB --elf ${FW%.bin}.elf 2>&1 | tee $W/gdbtel.log"
   for _ in $(seq 150); do ecoute /tmp/osmocom_l2 && break; sleep 0.2; done; sleep 1
   printf '%sroot@%s:~#%s %s\n' "$G" "$H" "$Z" "mobile -c ~/.osmocom/bb/mobile.cfg"
   win mobile "PULSE_SERVER=$PULSE_SERVER stdbuf -oL -eL mobile -d DMM:DCC:DRR:DLSMS -c /root/.osmocom/bb/mobile.cfg 2>&1 | tee $W/mobile.log | grep -a --line-buffered -E 'LOCATION UPDATING|new state|CM SERVICE|SETUP|CALL PROCEEDING|ALERTING|CONNECT|DISCONNECT|RELEASE|Call is|ASSIGNMENT|Changing CCCH|Mobile .1. initialized|SMS' | $COUPE 130"
@@ -57,5 +57,8 @@ appel_600() { # call 600, back once Asterisk has the channel up; a rejected call
     sleep 5
   done
   return 1
+}
+moniteur() { # the live panel (commun/moniteur.py) on the right of the main window: the DSP's state and frame, the voice's level
+  tmux -L "$SOCK" split-window -h -d -t rec:main -l 31% "PULSE_SERVER=$PULSE_SERVER python3 -u $BASE/commun/moniteur.py $W/dspcon.log"
 }
 raccroche() { run "vty 'call 1 hangup' >/dev/null; sleep 2; asterisk -rx 'core show channels' | tail -1"; }
