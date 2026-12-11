@@ -1,0 +1,19 @@
+USER         PID     ELAPSED COMMAND
+root        7233       02:16 /usr/bin/osmo-ggsn -c /etc/osmocom/osmo-ggsn.cfg
+root        7272       02:16 /usr/bin/osmo-sgsn -c /etc/osmocom/osmo-sgsn.cfg
+root        7308       02:16 /usr/bin/osmo-pcu -c /etc/osmocom/osmo-pcu.cfg
+
+OsmoSGSN# show ns
+NSEI 00010: UDP, ALIVE since 0d 0h 1m 50s
+  1 NS-VC:
+   NSVCI 00010: UNBLOCKED DYNAMIC udp)[192.168.2.10]:23000<10>[192.168.2.10]:23001 ALIVE since 0d 0h 1m 50s
+UDP bind: 192.168.2.10:23000 DSCP: 0 Priority: 0
+  IP-SNS signalling weight: 1 data weight: 1
+  1 NS-VC:
+   NSVCI 00010: UNBLOCKED DYNAMIC udp)[192.168.2.10]:23000<10>[192.168.2.10]:23001 ALIVE since 0d 0h 1m 50s
+OsmoSGSN# == journal osmo-ggsn (bind/errors)
+== journal osmo-sgsn (bind/errors)
+== journal osmo-pcu (bind/errors)
+Nov 08 18:45:35 demo2-op1 osmo-pcu[7308]: <0001> pcuif_sock.c:210 Failed to connect to the BTS (/tmp/pcu_bts). Retrying...
+Nov 08 18:45:40 demo2-op1 osmo-pcu[7308]: <0001> pcuif_sock.c:210 Failed to connect to the BTS (/tmp/pcu_bts). Retrying...
+Nov 08 18:45:45 demo2-op1 osmo-pcu[7308]: <0001> pcuif_sock.c:210 Failed to connect to the BTS (/tmp/pcu_bts). Retrying...

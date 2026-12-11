@@ -1,0 +1,159 @@
+[ .. ] Chargement de l'environnement
+[ OK ] Chargement de l'environnement (environment/load.env)
+[ .. ] Resolution de run.sh
+[ OK ] Resolution de run.sh (/opt/GSM/qemu-src/run.sh)
+[ .. ] Validation des chemins
+[ OK ] Validation des chemins
+  PLMN MS    MCC __MCC__  MNC __MNC__  operateur 1  ->  IMSI __MCC____MNC__0001000001 / __MCC____MNC__0001000002
+  radio      MS#1 sur ARFCN __ARFCN__ (BTS principale)   MS#2 sur ARFCN 614 (side-car, unit-id 6012)
+[ .. ] Generation mobile MS#1
+  MS#1       aussi ecrit dans /root/.osmocom/bb/mobile_group1.cfg (le fichier que run.sh ouvre)
+[ OK ] Generation mobile MS#1 (/root/.osmocom/bb/mobile.cfg)
+[ .. ] Generation mobile MS#2 (faketrx)
+[ OK ] Generation mobile MS#2 (faketrx) (/root/.osmocom/bb/mobile_faketrx_bts1.cfg)
+  pont TRX : cellule ARFCN __ARFCN__ BSIC 7
+  pont TRX : killall -9 python3 (demande ; emporte aussi fake_trx / sms-interop-relay)
+  pont TRX : REMPLACE osmo-trx-ipc + calypso-ipc-device + si_bridge (SHUNT_LEGIT burst-direct)
+  pont: journal /dev/shm/pont.log (hors LOG_DIR, efface par le teardown)
+
+╔══════════════════════════════════════════════════════╗
+║   Calypso GSM - bootstrap → run.sh                   ║
+╚══════════════════════════════════════════════════════╝
+
+  profil     hybrid (faketrx-qemu)
+  environ.   conteneur docker
+  noeud      aucun - identite SS7 inchangee
+  run.sh     /opt/GSM/qemu-src/run.sh
+  MS#1       /root/.osmocom/bb/mobile.cfg  IMSI __MCC____MNC__0001000001  ARFCN __ARFCN__  VTY 4247
+  MS#2       /root/.osmocom/bb/mobile_faketrx_bts1.cfg  IMSI __MCC____MNC__0001000002  ARFCN 614  VTY 4248
+  journaux   /tmp/osmo-nitb/logs
+  chiffrement a5 1
+
+  gabarits   regeneration demandee (--regen)
+[ .. ] Arret de la pile avant regeneration
+[ OK ] Arret de la pile avant regeneration
+  pcap       anneau de capture arme (/usr/local/bin/tcpdump)
+[ .. ] Arret de la pile avant demarrage
+[ OK ] Arret de la pile avant demarrage
+[ .. ] Transmission a run.sh
+[ OK ] Transmission a run.sh (profil=hybrid)
+
+Remise à zéro — rien ne sera relancé.
+
+  arrêt de la pile…
+  journaux archivés     /tmp/osmo-nitb/logs/../archives/20261108-200710
+  journaux remis à zéro /tmp/osmo-nitb/logs
+  espace disponible     2.0G (1% utilisé)
+
+État propre. Relancez, la ligne de commande fera foi :
+   CALYPSO_MODE=native ./run.sh
+
+[ .. ] Prerequisite checks
+[ OK ] Prerequisite checks
+[ .. ] Emulation profile and propagation
+[ OK ] Emulation profile and propagation
+[ .. ] Host tooling
+[ OK ] Host tooling
+[ .. ] Run directory
+[SKIP] Run directory (already running)
+[ .. ] Shutting down recorded processes
+[SKIP] Shutting down recorded processes (already running)
+[ .. ] Resolving paths and ports
+[ OK ] Resolving paths and ports
+[ .. ] Component preset
+[ OK ] Component preset
+[ .. ] Component coherence
+[ OK ] Component coherence
+[ .. ] QEMU execution flags
+[ OK ] QEMU execution flags
+[ .. ] Core configuration templates
+[ OK ] Core configuration templates
+[ .. ] Logs and working area
+[ OK ] Logs and working area
+[ .. ] Cleaning up the previous run
+[SKIP] Cleaning up the previous run (already running)
+[ .. ] Interfaces and addressing plan
+[SKIP] Interfaces and addressing plan (already running)
+[ .. ] Core — OsmoSTP (SS7/M3UA)
+[ OK ] Core — OsmoSTP (SS7/M3UA)
+[ .. ] Core — OsmoHLR (GSUP registry)
+[ OK ] Core — OsmoHLR (GSUP registry)
+[ .. ] Core — OsmoMGW (MGCP/RTP media)
+[ OK ] Core — OsmoMGW (MGCP/RTP media)
+[SKIP] Multi-operator topology (netns) (disabled by [ "${N_OPERATORS:-1}" -gt 1 ])
+[ .. ] Core — OsmoMSC (CS switching)
+[ OK ] Core — OsmoMSC (CS switching)
+[ .. ] BTS#1 configurations (side-car)
+[SKIP] BTS#1 configurations (side-car) (already running)
+[ .. ] Core — OsmoBSC (BTS controller)
+[ OK ] Core — OsmoBSC (BTS controller)
+[ .. ] Core — APN TUN interface
+[ OK ] Core — APN TUN interface
+[ .. ] DSP ROM (splitting and variants)
+[ OK ] DSP ROM (splitting and variants)
+[ .. ] Shunt I/Q pipe
+[ OK ] Shunt I/Q pipe
+[ .. ] Firmware symbol addresses
+[ OK ] Firmware symbol addresses
+[ .. ] Core — OsmoGGSN (GTP data)
+[ OK ] Core — OsmoGGSN (GTP data)
+[ .. ] Core — OsmoSGSN (packet attach)
+[ OK ] Core — OsmoSGSN (packet attach)
+[ .. ] Core — OsmoPCU (packet scheduler)
+[ OK ] Core — OsmoPCU (packet scheduler)
+[ .. ] Core — Asterisk (SIP PBX)
+[ OK ] Core — Asterisk (SIP PBX)
+[ .. ] Legacy entry point hand-off
+[ OK ] Legacy entry point hand-off
+[ .. ] Mobile configuration
+[SKIP] Mobile configuration (already running)
+[ .. ] Core — MNCC↔SIP gateway
+[ OK ] Core — MNCC↔SIP gateway
+[ .. ] Core — subscribers provisioned in the HLR
+[ OK ] Core — subscribers provisioned in the HLR
+[ .. ] Core — SMS gateway (proto-SMSC)
+[ OK ] Core — SMS gateway (proto-SMSC)
+[ .. ] Audio bridge (PulseAudio + GAPK)
+[ OK ] Audio bridge (PulseAudio + GAPK)
+[SKIP] Osmocom core (HLR/MSC/BSC/MGW/STP) (disabled by [ -z "${MOD_DESC[stp]+x}" ] && [ -z "${MOD_DESC[hlr]+x}" ] && [ -z "${MOD_DESC[msc]+x}" ] && [ -z "${MOD_DESC[bsc]+x}" ])
+[SKIP] Test subscriber in the HLR (disabled by [ -z "${MOD_DESC[abonnes-hlr]+x}" ])
+[ .. ] tmux observation session
+[ OK ] tmux observation session
+[ .. ] Calypso emulator (QEMU)
+[ OK ] Calypso emulator (QEMU)
+[ .. ] Emulator serial PTY
+[ OK ] Emulator serial PTY
+[SKIP] IrDA peer (secondary UART debug) (disabled by [ "${CALYPSO_IRDA_PEER:-0}" = "1" ])
+[SKIP] Croisement mailbox × désassemblage c54x (disabled by [ "${CALYPSO_MAILBOX:-0}" != 0 ])
+[ .. ] osmocon gateway
+[ OK ] osmocon gateway
+[SKIP] calypso-ipc-device I/Q bridge (disabled by [ "${CALYPSO_SKIP_IPC_DEVICE:-0}" != "1" ])
+[SKIP] osmo-trx-ipc transceiver (disabled by [ "${CALYPSO_SKIP_TRX_IPC:-0}" != "1" ])
+[SKIP] Python bridge (legacy mode) (disabled by [ "${CALYPSO_SKIP_BRIDGE_PY:-1}" != "1" ])
+[ .. ] BTS#1 simulated transceiver
+[ OK ] BTS#1 simulated transceiver
+[ .. ] Base station BTS#1 (side-car)
+[ OK ] Base station BTS#1 (side-car)
+[ .. ] Base station osmo-bts-trx
+[ OK ] Base station osmo-bts-trx
+[SKIP] gr-gsm demodulation bridge (disabled by { [ "${CALYPSO_DSP_SHUNT:-0}" = 1 ] || [ "${CALYPSO_FORCE_DEMOD_BRIDGE:-0}" = 1 ]; } && [ "${CALYPSO_SKIP_BTS:-0}" != 1 ] && { [ "${CALYPSO_SKIP_DEMOD_BRIDGE:-1}" != 1 ] || [ "${CALYPSO_FORCE_DEMOD_BRIDGE:-0}" = 1 ]; })
+[SKIP] I/Q drain to the disk ring (disabled by [ "${CALYPSO_PIPELINE:-full-grgsm}" = full-grgsm ] || [ "${CALYPSO_FORCE_DEMOD_BRIDGE:-0}" = 1 ])
+[SKIP] gr-gsm decoder (SI + SCH) (disabled by [ "${CALYPSO_PIPELINE:-full-grgsm}" = full-grgsm ] || [ "${CALYPSO_FORCE_DEMOD_BRIDGE:-0}" = 1 ])
+[ .. ] MS#2 layer 1 (trxcon)
+[ OK ] MS#2 layer 1 (trxcon)
+[ .. ] Second subscriber (MS#2)
+[FAIL] Second subscriber (MS#2) (started but never ready: VTY 4248 jamais en écoute)
+       log : /tmp/osmo-nitb/logs/mod/sidecar-mobile.log
+[ .. ] Layer 2 client
+[ OK ] Layer 2 client
+[ .. ] GSMTAP capture (pcap)
+[ OK ] GSMTAP capture (pcap)
+[ .. ] Supervision view (tmux)
+[ OK ] Supervision view (tmux)
+[SKIP] Documentation generation (pytest) (disabled by [ "${CALYPSO_AUTO_GEN_DOC:-0}" = 1 ])
+[SKIP] gdb console (QEMU stub) (disabled by [ "${CALYPSO_GDB_PANE:-0}" = 1 ])
+[ .. ] Build identity and summary
+[ OK ] Build identity and summary
+[SKIP] Attaching to the tmux session (disabled by [ "${CALYPSO_NO_ATTACH:-0}" != 1 ] && [ -t 1 ])
+
+39 ok · 20 skipped · 1 failed

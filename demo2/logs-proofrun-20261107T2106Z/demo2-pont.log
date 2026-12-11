@@ -1,0 +1,640 @@
+[pont] osmo-bts-trx parti a 3s puis revu a 21s - la pile est debout, on binde
+[pont] pont TRX démarré : base=5700 (CLCK/CTRL/DATA 5700/5701/5702) BSIC=7 ARFCN=514 UL_FN_ADVANCE=3
+[pont] slot-map (osmo-bsc.cfg) : {0: 'CCCH+SDCCH4', 1: 'SDCCH8', 2: 'TCH/F', 3: 'TCH/F', 4: 'TCH/F', 5: 'TCH/F', 6: 'TCH/F', 7: 'TCH/F'}
+[pont]   TS0 CCCH+SDCCH4  plan=CCCH+SDCCH4  4 sous-voies  DL fn%51=[22, 26, 32, 36]  UL fn%51=[37, 41, 47, 0]  SACCH=[42, 46]
+[pont]   TS1 SDCCH8       plan=SDCCH8  8 sous-voies  DL fn%51=[0, 4, 8, 12, 16, 20, 24, 28]  UL fn%51=[15, 19, 23, 27, 31, 35, 39, 43]  SACCH=[32, 36, 40, 44]
+[pont] tap GSMTAP ACTIF -> 127.0.0.1:4729 (descendant ET montant, drapeau uplink pose). Wireshark : udp port 4729. PONT_TAP=0 pour couper.
+[pont] SIGUSR1 arme : split AIRREC disponible (kill -USR1 5235)
+[pont] relais BSP ACTIF -> 127.0.0.1:6702 (bursts DL, TRXDv0 156 o). Sous DSP_SHUNT le BSP draine + publie l'I/Q + apprend son peer, il ne fait PAS demoduler le DSP. PONT_BSP_FEED=0 pour couper.
+[pont] airrec descendant -> /root/record.cfile (fichier UNIQUE et CONTINU pour tout le run ; plafond 512 Mo)
+[pont] airrec montant -> /root/record_ul.cfile (fichier UNIQUE et CONTINU pour tout le run ; plafond 512 Mo)
+[pont] airrec ACTIF -> /root/osmo-rec | descendant=oui montant=oui | UN fichier continu par sens, plafond 512 Mo, coupure sous 1024 Mo libres. ⚠️ I/Q RECONSTRUITE a partir des bits : ni bruit, ni ToA reelle, ni fading — rejeu fidele aux BITS, PAS une capture d'air.
+[pont] airrec descendant : fifo /tmp/iq_fft.fifo creee
+[pont] airrec montant : fifo /tmp/iq_fft_ms.fifo creee
+[pont] STATS dl_bursts=0 dl_dec=0 crc_fail=0 | ul_sent=0 hors_fenetre=0 rach=0 | FN=1084 | TCH dl=0 ul=0 crc=0 | A5 dl=0 ul=0 | FACCH dl=0 ul=0 gap=0 | BSP fed=0 err=0 | ul_court=0 | TAP dl=0 ul=0 | FIFO dl=0/0 ul=0/0 | AIRREC dl=1068tr/0bu ul=1068tr/0bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] dcch_cfg illisible ([Errno 2] No such file or directory: '/dev/shm/calypso_dcch_cfg') — dedie suppose SDCCH/4 SS0 TS0 jusqu'a nouvel ordre
+[pont] SOUS-VOIE ACTIVE (CCCH+SDCCH4 SS=0 TS=0 base DL=22, UL=37, filtre=sous-voie seule) : clair 0/0  chiffre 0/0
+[pont] horloge armee vers 127.0.0.1:5800 (apprise du CTRL)
+[pont] CTRL POWEROFF -> RSP POWEROFF 0
+[pont] CTRL RFMUTE -> RSP RFMUTE 0 1
+[pont] CTRL RFMUTE -> RSP RFMUTE 0 0
+[pont] CTRL SETFORMAT -> RSP SETFORMAT 0 2
+[pont] CTRL SETFORMAT -> RSP SETFORMAT 0 0
+[pont] CTRL RXTUNE -> RSP RXTUNE 0 1710600
+[pont] CTRL TXTUNE -> RSP TXTUNE 0 1805600
+[pont] CTRL SETTSC -> RSP SETTSC 0 7
+[pont] CTRL NOMTXPOWER -> RSP NOMTXPOWER 0
+[pont] CTRL POWERON -> RSP POWERON 0
+[pont] CTRL SETRXGAIN -> RSP SETRXGAIN 0 40
+[pont] CTRL SETSLOT -> RSP SETSLOT 0 0 5
+[pont] CTRL SETSLOT -> RSP SETSLOT 0 1 7
+[pont] CTRL SETSLOT -> RSP SETSLOT 0 2 1
+[pont] CTRL SETSLOT -> RSP SETSLOT 0 3 1
+[pont] CTRL SETSLOT -> RSP SETSLOT 0 4 1
+[pont] CTRL SETSLOT -> RSP SETSLOT 0 5 1
+[pont] CTRL SETSLOT -> RSP SETSLOT 0 6 1
+[pont] CTRL SETSLOT -> RSP SETSLOT 0 7 1
+[pont] CTRL NOHANDOVER -> RSP NOHANDOVER 0 0 4
+[pont] DEDIE-TRACE base=4 fn=1330 fn%51=4 A5=non decode=NON
+[pont] DEDIE-TRACE base=8 fn=1334 fn%51=8 A5=non decode=NON
+[pont] DEDIE-TRACE base=12 fn=1338 fn%51=12 A5=non decode=NON
+[pont] DEDIE-TRACE base=16 fn=1342 fn%51=16 A5=non decode=NON
+[pont] DEDIE-TRACE base=20 fn=1346 fn%51=20 A5=non decode=NON
+[pont] DEDIE-TRACE base=22 fn=1348 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=24 fn=1350 fn%51=24 A5=non decode=NON
+[pont] DEDIE-TRACE base=28 fn=1354 fn%51=28 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=1358 fn%51=32 A5=non decode=NON
+[pont] DEDIE-TRACE base=36 fn=1362 fn%51=36 A5=non decode=NON
+[pont] DEDIE-TRACE base=40 fn=1366 fn%51=40 A5=non decode=NON
+[pont] DEDIE-TRACE base=42 fn=1368 fn%51=42 A5=non decode=NON
+[pont] DEDIE-TRACE base=44 fn=1370 fn%51=44 A5=non decode=NON
+[pont] DEDIE-TRACE base=0 fn=1377 fn%51=0 A5=non decode=NON
+[pont] DEDIE-TRACE base=4 fn=1381 fn%51=4 A5=non decode=NON
+[pont] DEDIE-TRACE base=8 fn=1385 fn%51=8 A5=non decode=NON
+[pont] DEDIE-TRACE base=12 fn=1389 fn%51=12 A5=non decode=NON
+[pont] DEDIE-TRACE base=16 fn=1393 fn%51=16 A5=non decode=NON
+[pont] DEDIE-TRACE base=20 fn=1397 fn%51=20 A5=non decode=NON
+[pont] DEDIE-TRACE base=22 fn=1399 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=24 fn=1401 fn%51=24 A5=non decode=NON
+[pont] DEDIE-TRACE base=28 fn=1405 fn%51=28 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=1409 fn%51=32 A5=non decode=NON
+[pont] DEDIE-TRACE base=36 fn=1413 fn%51=36 A5=non decode=NON
+[pont] DEDIE-TRACE base=40 fn=1417 fn%51=40 A5=non decode=NON
+[pont] DEDIE-TRACE base=44 fn=1421 fn%51=44 A5=non decode=NON
+[pont] DEDIE-TRACE base=0 fn=1428 fn%51=0 A5=non decode=NON
+[pont] DEDIE-TRACE base=4 fn=1432 fn%51=4 A5=non decode=NON
+[pont] DEDIE-TRACE base=8 fn=1436 fn%51=8 A5=non decode=NON
+[pont] DEDIE-TRACE base=12 fn=1440 fn%51=12 A5=non decode=NON
+[pont] DEDIE-TRACE base=16 fn=1444 fn%51=16 A5=non decode=NON
+[pont] DEDIE-TRACE base=20 fn=1448 fn%51=20 A5=non decode=NON
+[pont] DEDIE-TRACE base=22 fn=1450 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=24 fn=1452 fn%51=24 A5=non decode=NON
+[pont] DEDIE-TRACE base=28 fn=1456 fn%51=28 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=1460 fn%51=32 A5=non decode=NON
+[pont] DEDIE-TRACE base=36 fn=1464 fn%51=36 A5=non decode=NON
+[pont] DEDIE-TRACE base=40 fn=1468 fn%51=40 A5=non decode=NON
+[pont] DEDIE-TRACE base=42 fn=1470 fn%51=42 A5=non decode=NON
+[pont] DEDIE-TRACE base=44 fn=1472 fn%51=44 A5=non decode=NON
+[pont] DEDIE-TRACE base=0 fn=1479 fn%51=0 A5=non decode=NON
+[pont] DEDIE-TRACE base=4 fn=1483 fn%51=4 A5=non decode=NON
+[pont] DEDIE-TRACE base=8 fn=1487 fn%51=8 A5=non decode=NON
+[pont] DEDIE-TRACE base=12 fn=1491 fn%51=12 A5=non decode=NON
+[pont] DEDIE-TRACE base=16 fn=1495 fn%51=16 A5=non decode=NON
+[pont] DEDIE-TRACE base=20 fn=1499 fn%51=20 A5=non decode=NON
+[pont] DEDIE-TRACE base=22 fn=1501 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=24 fn=1503 fn%51=24 A5=non decode=NON
+[pont] DEDIE-TRACE base=28 fn=1507 fn%51=28 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=1511 fn%51=32 A5=non decode=NON
+[pont] DEDIE-TRACE base=36 fn=1515 fn%51=36 A5=non decode=NON
+[pont] DEDIE-TRACE base=40 fn=1519 fn%51=40 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23234
+[pont] DEDIE-TRACE base=44 fn=1523 fn%51=44 A5=non decode=NON
+[pont] DEDIE-TRACE base=0 fn=1530 fn%51=0 A5=non decode=NON
+[pont] DEDIE-TRACE base=4 fn=1534 fn%51=4 A5=non decode=NON
+[pont] DEDIE-TRACE base=8 fn=1538 fn%51=8 A5=non decode=NON
+[pont] DEDIE-TRACE base=12 fn=1542 fn%51=12 A5=non decode=NON
+[pont] DEDIE-TRACE base=16 fn=1546 fn%51=16 A5=non decode=NON
+[pont] DEDIE-TRACE base=20 fn=1550 fn%51=20 A5=non decode=NON
+[pont] DEDIE-TRACE base=22 fn=1552 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=44 fn=1625 fn%51=44 A5=non decode=NON
+[pont] DEDIE-TRACE base=20 fn=1703 fn%51=20 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23232
+[pont] DEDIE-TRACE base=42 fn=1776 fn%51=42 A5=non decode=NON
+[pont] DEDIE-TRACE base=20 fn=1856 fn%51=20 A5=non decode=NON
+[pont] DEDIE-TRACE base=40 fn=1927 fn%51=40 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23230
+[pont] DEDIE-TRACE base=16 fn=2005 fn%51=16 A5=non decode=NON
+[pont] DEDIE-TRACE base=40 fn=2080 fn%51=40 A5=non decode=NON
+[pont] DEDIE-TRACE base=16 fn=2158 fn%51=16 A5=non decode=NON
+[pont] STATS dl_bursts=1165 dl_dec=66 crc_fail=224 | ul_sent=0 hors_fenetre=0 rach=0 | FN=2169 | TCH dl=0 ul=0 crc=0 | A5 dl=0 ul=0 | FACCH dl=0 ul=0 gap=0 | BSP fed=6744 err=0 | ul_court=0 | TAP dl=49 ul=0 | FIFO dl=0/0 ul=0/0 | AIRREC dl=2152tr/6703bu ul=2152tr/0bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:16/16 TS0/6:16/17 TS0/12:17/17 TS0/16:17/17 TS0/22:0/17 TS0/42:0/8 TS1/0:0/16 TS1/4:0/17 TS1/8:0/17 TS1/12:0/17 TS1/16:0/17 TS1/20:0/17 TS1/24:0/17 TS1/28:0/16 TS1/32:0/16 TS1/36:0/16 TS1/40:0/16 TS1/44:0/16
+[pont] SOUS-VOIE ACTIVE (CCCH+SDCCH4 SS=0 TS=0 base DL=22, UL=37, filtre=sous-voie seule) : clair 0/17  chiffre 0/0
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23228
+[pont] DEDIE-TRACE base=36 fn=2229 fn%51=36 A5=non decode=NON
+[pont] DEDIE-TRACE base=12 fn=2307 fn%51=12 A5=non decode=NON
+[pont] DEDIE-TRACE base=36 fn=2382 fn%51=36 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23226
+[pont] CTRL NOHANDOVER -> RSP NOHANDOVER 0 1 0
+[pont] DEDIE-TRACE base=12 fn=2460 fn%51=12 A5=non decode=NON
+[pont] SDCCH-UL -> SDCCH8 SS=0 TS=1 fenetre fn%51=15 (#0)
+[pont] DEDIE-TRACE base=32 fn=2582 fn%51=32 A5=non decode=OUI
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23224
+[pont] SDCCH-UL -> SDCCH8 SS=0 TS=1 fenetre fn%51=15 (#1)
+[pont] SDCCH-UL -> SDCCH8 SS=0 TS=1 fenetre fn%51=15 (#2)
+[pont] DEDIE-TRACE base=22 fn=2725 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23222
+[pont] DEDIE-TRACE base=46 fn=2851 fn%51=46 A5=non decode=NON
+[pont] SDCCH-UL -> SDCCH8 SS=0 TS=1 fenetre fn%51=15 (#3)
+[pont] SDCCH-UL -> SDCCH8 SS=0 TS=1 fenetre fn%51=15 (#4)
+[pont] DEDIE-TRACE base=32 fn=2990 fn%51=32 A5=non decode=OUI
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23220
+[pont] SDCCH-UL -> SDCCH8 SS=0 TS=1 fenetre fn%51=15 (#5)
+[pont] SDCCH-UL -> SDCCH8 SS=0 TS=1 fenetre fn%51=15 (#6)
+[pont] DEDIE-TRACE base=22 fn=3133 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] STATS dl_bursts=2283 dl_dec=171 crc_fail=398 | ul_sent=29 hors_fenetre=0 rach=1 | FN=3253 | TCH dl=0 ul=0 crc=0 | A5 dl=109 ul=8 | FACCH dl=0 ul=0 gap=0 | BSP fed=15408 err=0 | ul_court=0 | TAP dl=131 ul=7 | FIFO dl=0/0 ul=0/0 | AIRREC dl=3237tr/15376bu ul=3237tr/29bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:37/37 TS0/6:37/38 TS0/12:38/38 TS0/16:38/38 TS0/22:0/38 TS0/26:0/15 TS0/32:0/15 TS0/36:0/15 TS0/42:0/26 TS0/46:0/15 TS1/0:14/37 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:7/30 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 12/35  chiffre 1/3
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23218
+[pont] DEDIE-TRACE base=46 fn=3259 fn%51=46 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] SDCCH-UL -> SDCCH8 SS=0 TS=1 fenetre fn%51=15 (#7)
+[pont] SDCCH-UL -> SDCCH8 SS=0 TS=1 fenetre fn%51=15 (#8)
+[pont] CTRL NOHANDOVER -> RSP NOHANDOVER 0 1 0
+[pont] DEDIE-TRACE base=32 fn=3398 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] Kc LACHE (CHANNEL RELEASE (SDCCH)) -- le lien repart en clair (#1)
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23216
+[pont] SDCCH-UL -> SDCCH8 SS=0 TS=1 fenetre fn%51=15 (#9)
+[pont] DEDIE-TRACE base=22 fn=3541 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] DEDIE-TRACE base=46 fn=3667 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23214
+[pont] DEDIE-TRACE base=32 fn=3806 fn%51=32 A5=non decode=NON
+[pont] CTRL NOHANDOVER -> RSP NOHANDOVER 0 1 0
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23212
+[pont] DEDIE-TRACE base=22 fn=3949 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=46 fn=4075 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23210
+[pont] DEDIE-TRACE base=32 fn=4214 fn%51=32 A5=non decode=NON
+[pont] STATS dl_bursts=3266 dl_dec=265 crc_fail=550 | ul_sent=45 hors_fenetre=0 rach=1 | FN=4338 | TCH dl=0 ul=0 crc=0 | A5 dl=332 ul=24 | FACCH dl=0 ul=0 gap=0 | BSP fed=24088 err=0 | ul_court=0 | TAP dl=201 ul=11 | FIFO dl=0/0 ul=0/0 | AIRREC dl=4321tr/24048bu ul=4321tr/45bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:59/59 TS0/6:58/59 TS0/12:59/59 TS0/16:59/59 TS0/22:0/59 TS0/26:0/36 TS0/32:0/36 TS0/36:0/36 TS0/42:0/48 TS0/46:0/37 TS1/0:22/59 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:8/41 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 12/49  chiffre 9/11
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23208
+[pont] DEDIE-TRACE base=22 fn=4357 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=46 fn=4483 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23206
+[pont] DEDIE-TRACE base=32 fn=4622 fn%51=32 A5=non decode=NON
+[pont] DEDIE-TRACE base=22 fn=4765 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23204
+[pont] DEDIE-TRACE base=46 fn=4891 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23202
+[pont] DEDIE-TRACE base=32 fn=5030 fn%51=32 A5=non decode=NON
+[pont] DEDIE-TRACE base=22 fn=5173 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23200
+[pont] DEDIE-TRACE base=46 fn=5299 fn%51=46 A5=non decode=NON
+[pont] STATS dl_bursts=4241 dl_dec=351 crc_fail=707 | ul_sent=45 hors_fenetre=0 rach=1 | FN=5422 | TCH dl=0 ul=0 crc=0 | A5 dl=332 ul=24 | FACCH dl=0 ul=0 gap=0 | BSP fed=32760 err=0 | ul_court=0 | TAP dl=263 ul=11 | FIFO dl=0/0 ul=0/0 | AIRREC dl=5405tr/32720bu ul=5405tr/45bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:80/80 TS0/6:80/81 TS0/12:81/81 TS0/16:80/80 TS0/22:0/80 TS0/26:0/57 TS0/32:0/57 TS0/36:0/57 TS0/42:0/69 TS0/46:0/58 TS1/0:22/80 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:8/51 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 12/70  chiffre 9/11
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23198
+[pont] DEDIE-TRACE base=32 fn=5438 fn%51=32 A5=non decode=NON
+[pont] DEDIE-TRACE base=22 fn=5581 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23196
+[pont] DEDIE-TRACE base=46 fn=5707 fn%51=46 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=5846 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23194
+[pont] DEDIE-TRACE base=22 fn=5989 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23192
+[pont] DEDIE-TRACE base=46 fn=6115 fn%51=46 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=6254 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23190
+[pont] DEDIE-TRACE base=22 fn=6397 fn%51=22 A5=non decode=NON
+[pont] STATS dl_bursts=5219 dl_dec=436 crc_fail=867 | ul_sent=45 hors_fenetre=0 rach=1 | FN=6506 | TCH dl=0 ul=0 crc=0 | A5 dl=332 ul=24 | FACCH dl=0 ul=0 gap=0 | BSP fed=41440 err=0 | ul_court=0 | TAP dl=324 ul=11 | FIFO dl=0/0 ul=0/0 | AIRREC dl=6490tr/41400bu ul=6490tr/45bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:101/101 TS0/6:101/102 TS0/12:102/102 TS0/16:102/102 TS0/22:0/102 TS0/26:0/79 TS0/32:0/78 TS0/36:0/78 TS0/42:0/90 TS0/46:0/79 TS1/0:22/101 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:8/62 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 12/91  chiffre 9/11
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23188
+[pont] DEDIE-TRACE base=46 fn=6523 fn%51=46 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=6662 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23186
+[pont] DEDIE-TRACE base=22 fn=6805 fn%51=22 A5=non decode=NON
+[pont] CTRL NOHANDOVER -> RSP NOHANDOVER 0 1 0
+[pont] DEDIE-TRACE base=46 fn=6931 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23184
+[pont] Kc LACHE (IMMEDIATE ASSIGNMENT descendant) -- le lien repart en clair (#2)
+[pont] DEDIE-TRACE base=32 fn=7070 fn%51=32 A5=non decode=OUI
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23182
+[pont] DEDIE-TRACE base=22 fn=7213 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] DEDIE-TRACE base=46 fn=7339 fn%51=46 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23180
+[pont] DEDIE-TRACE base=32 fn=7478 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=OUI
+[pont] STATS dl_bursts=6198 dl_dec=537 crc_fail=1011 | ul_sent=70 hors_fenetre=0 rach=2 | FN=7591 | TCH dl=0 ul=0 crc=0 | A5 dl=596 ul=44 | FACCH dl=0 ul=0 gap=0 | BSP fed=50112 err=0 | ul_court=0 | TAP dl=402 ul=18 | FIFO dl=0/0 ul=0/0 | AIRREC dl=7574tr/50072bu ul=7574tr/70bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:122/122 TS0/6:122/123 TS0/12:123/123 TS0/16:123/123 TS0/22:0/123 TS0/26:0/100 TS0/32:0/100 TS0/36:0/100 TS0/42:0/112 TS0/46:0/100 TS1/0:33/122 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:14/73 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 17/104  chiffre 15/19
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23178
+[pont] DEDIE-TRACE base=22 fn=7621 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] DEDIE-TRACE base=46 fn=7747 fn%51=46 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23176
+[pont] DEDIE-TRACE base=32 fn=7886 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=OUI
+[pont] CTRL NOHANDOVER -> RSP NOHANDOVER 0 1 0
+[pont] Kc LACHE (CHANNEL RELEASE (SDCCH)) -- le lien repart en clair (#3)
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23174
+[pont] DEDIE-TRACE base=22 fn=8029 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] DEDIE-TRACE base=46 fn=8155 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23172
+[pont] DEDIE-TRACE base=32 fn=8294 fn%51=32 A5=non decode=NON
+[pont] CTRL NOHANDOVER -> RSP NOHANDOVER 0 1 0
+[pont] DEDIE-TRACE base=22 fn=8437 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23170
+[pont] DEDIE-TRACE base=46 fn=8563 fn%51=46 A5=non decode=NON
+[pont] STATS dl_bursts=7176 dl_dec=636 crc_fail=1156 | ul_sent=94 hors_fenetre=0 rach=2 | FN=8675 | TCH dl=0 ul=0 crc=0 | A5 dl=904 ul=68 | FACCH dl=0 ul=0 gap=0 | BSP fed=58784 err=0 | ul_court=0 | TAP dl=478 ul=23 | FIFO dl=0/0 ul=0/0 | AIRREC dl=8659tr/58752bu ul=8659tr/94bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:144/144 TS0/6:143/144 TS0/12:144/144 TS0/16:144/144 TS0/22:0/144 TS0/26:0/121 TS0/32:0/121 TS0/36:0/121 TS0/42:0/133 TS0/46:0/122 TS1/0:44/144 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:17/83 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 17/115  chiffre 26/30
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23168
+[pont] DEDIE-TRACE base=32 fn=8702 fn%51=32 A5=non decode=NON
+[pont] DEDIE-TRACE base=22 fn=8845 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23166
+[pont] DEDIE-TRACE base=46 fn=8971 fn%51=46 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=9110 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23164
+[pont] DEDIE-TRACE base=22 fn=9253 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23162
+[pont] DEDIE-TRACE base=46 fn=9379 fn%51=46 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=9518 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23160
+[pont] DEDIE-TRACE base=22 fn=9661 fn%51=22 A5=non decode=NON
+[pont] STATS dl_bursts=8154 dl_dec=723 crc_fail=1314 | ul_sent=94 hors_fenetre=0 rach=2 | FN=9760 | TCH dl=0 ul=0 crc=0 | A5 dl=904 ul=68 | FACCH dl=0 ul=0 gap=0 | BSP fed=67464 err=0 | ul_court=0 | TAP dl=540 ul=23 | FIFO dl=0/0 ul=0/0 | AIRREC dl=9743tr/67424bu ul=9743tr/94bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:165/165 TS0/6:165/166 TS0/12:166/166 TS0/16:166/166 TS0/22:0/165 TS0/26:0/142 TS0/32:0/142 TS0/36:0/142 TS0/42:0/154 TS0/46:0/143 TS1/0:44/165 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:17/94 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 17/136  chiffre 26/30
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23158
+[pont] DEDIE-TRACE base=46 fn=9787 fn%51=46 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=9926 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23156
+[pont] DEDIE-TRACE base=22 fn=10069 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23154
+[pont] DEDIE-TRACE base=46 fn=10195 fn%51=46 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=10334 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23152
+[pont] DEDIE-TRACE base=22 fn=10477 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=46 fn=10603 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23150
+[pont] DEDIE-TRACE base=32 fn=10742 fn%51=32 A5=non decode=NON
+[pont] STATS dl_bursts=9132 dl_dec=807 crc_fail=1473 | ul_sent=94 hors_fenetre=0 rach=2 | FN=10844 | TCH dl=0 ul=0 crc=0 | A5 dl=904 ul=68 | FACCH dl=0 ul=0 gap=0 | BSP fed=76136 err=0 | ul_court=0 | TAP dl=600 ul=23 | FIFO dl=0/0 ul=0/0 | AIRREC dl=10828tr/76104bu ul=10828tr/94bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:186/186 TS0/6:186/187 TS0/12:187/187 TS0/16:187/187 TS0/22:0/187 TS0/26:0/164 TS0/32:0/163 TS0/36:0/163 TS0/42:0/175 TS0/46:0/164 TS1/0:44/186 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:17/104 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 17/157  chiffre 26/30
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23148
+[pont] DEDIE-TRACE base=22 fn=10885 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=46 fn=11011 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23146
+[pont] DEDIE-TRACE base=32 fn=11150 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23144
+[pont] DEDIE-TRACE base=22 fn=11293 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=46 fn=11419 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23142
+[pont] DEDIE-TRACE base=32 fn=11558 fn%51=32 A5=non decode=NON
+[pont] DEDIE-TRACE base=22 fn=11701 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23140
+[pont] DEDIE-TRACE base=46 fn=11827 fn%51=46 A5=non decode=NON
+[pont] STATS dl_bursts=10108 dl_dec=891 crc_fail=1634 | ul_sent=94 hors_fenetre=0 rach=2 | FN=11929 | TCH dl=0 ul=0 crc=0 | A5 dl=904 ul=68 | FACCH dl=0 ul=0 gap=0 | BSP fed=84806 err=0 | ul_court=0 | TAP dl=661 ul=23 | FIFO dl=0/0 ul=0/0 | AIRREC dl=11912tr/84776bu ul=11912tr/94bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:207/207 TS0/6:207/208 TS0/12:208/208 TS0/16:208/208 TS0/22:0/208 TS0/26:0/185 TS0/32:0/185 TS0/36:0/185 TS0/42:0/197 TS0/46:0/185 TS1/0:44/207 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:17/115 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 17/178  chiffre 26/30
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23138
+[pont] DEDIE-TRACE base=32 fn=11966 fn%51=32 A5=non decode=NON
+[pont] DEDIE-TRACE base=22 fn=12109 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23136
+[pont] DEDIE-TRACE base=46 fn=12235 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23134
+[pont] DEDIE-TRACE base=32 fn=12374 fn%51=32 A5=non decode=NON
+[pont] DEDIE-TRACE base=22 fn=12517 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23132
+[pont] DEDIE-TRACE base=46 fn=12643 fn%51=46 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=12782 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23130
+[pont] DEDIE-TRACE base=22 fn=12925 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23128
+[pont] STATS dl_bursts=11090 dl_dec=977 crc_fail=1794 | ul_sent=94 hors_fenetre=0 rach=2 | FN=13013 | TCH dl=0 ul=0 crc=0 | A5 dl=904 ul=68 | FACCH dl=0 ul=0 gap=0 | BSP fed=93488 err=0 | ul_court=0 | TAP dl=722 ul=23 | FIFO dl=0/0 ul=0/0 | AIRREC dl=12996tr/93455bu ul=12996tr/94bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:229/229 TS0/6:229/230 TS0/12:229/229 TS0/16:229/229 TS0/22:0/229 TS0/26:0/206 TS0/32:0/206 TS0/36:0/206 TS0/42:0/218 TS0/46:0/207 TS1/0:44/229 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:17/126 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 17/200  chiffre 26/30
+[pont] DEDIE-TRACE base=46 fn=13051 fn%51=46 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=13190 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23126
+[pont] DEDIE-TRACE base=22 fn=13333 fn%51=22 A5=non decode=NON
+[pont] airrec descendant : plafond 512 Mo atteint — ARRET de l'ecriture, le fichier /root/record.cfile reste complet et decodable
+[pont] airrec montant : plafond 512 Mo atteint — ARRET de l'ecriture, le fichier /root/record_ul.cfile reste complet et decodable
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23124
+[pont] DEDIE-TRACE base=46 fn=13459 fn%51=46 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=13598 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23122
+[pont] DEDIE-TRACE base=22 fn=13741 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=46 fn=13867 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23120
+[pont] DEDIE-TRACE base=32 fn=14006 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23118
+[pont] STATS dl_bursts=12064 dl_dec=1063 crc_fail=1951 | ul_sent=94 hors_fenetre=0 rach=2 | FN=14097 | TCH dl=0 ul=0 crc=0 | A5 dl=904 ul=68 | FACCH dl=0 ul=0 gap=0 | BSP fed=102160 err=0 | ul_court=0 | TAP dl=784 ul=23 | FIFO dl=0/0 ul=0/0 | AIRREC dl=13422tr/96856bu ul=13422tr/94bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:250/250 TS0/6:250/251 TS0/12:251/251 TS0/16:251/251 TS0/22:0/250 TS0/26:0/227 TS0/32:0/227 TS0/36:0/227 TS0/42:0/239 TS0/46:0/228 TS1/0:44/250 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:17/136 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 17/221  chiffre 26/30
+[pont] DEDIE-TRACE base=22 fn=14149 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=46 fn=14275 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23116
+[pont] DEDIE-TRACE base=32 fn=14414 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23114
+[pont] DEDIE-TRACE base=22 fn=14557 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=46 fn=14683 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23112
+[pont] DEDIE-TRACE base=32 fn=14822 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23110
+[pont] DEDIE-TRACE base=22 fn=14965 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=46 fn=15091 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23108
+[pont] STATS dl_bursts=13044 dl_dec=1147 crc_fail=2112 | ul_sent=94 hors_fenetre=0 rach=2 | FN=15182 | TCH dl=0 ul=0 crc=0 | A5 dl=904 ul=68 | FACCH dl=0 ul=0 gap=0 | BSP fed=110840 err=0 | ul_court=0 | TAP dl=845 ul=23 | FIFO dl=0/0 ul=0/0 | AIRREC dl=13422tr/96856bu ul=13422tr/94bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:271/271 TS0/6:271/272 TS0/12:272/272 TS0/16:272/272 TS0/22:0/272 TS0/26:0/249 TS0/32:0/249 TS0/36:0/248 TS0/42:0/260 TS0/46:0/249 TS1/0:44/271 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:17/147 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 17/242  chiffre 26/30
+[pont] DEDIE-TRACE base=32 fn=15230 fn%51=32 A5=non decode=NON
+[pont] DEDIE-TRACE base=22 fn=15373 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23106
+[pont] DEDIE-TRACE base=46 fn=15499 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23104
+[pont] DEDIE-TRACE base=32 fn=15638 fn%51=32 A5=non decode=NON
+[pont] DEDIE-TRACE base=22 fn=15781 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23102
+[pont] DEDIE-TRACE base=46 fn=15907 fn%51=46 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=16046 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23100
+[pont] DEDIE-TRACE base=22 fn=16189 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23098
+[pont] STATS dl_bursts=14022 dl_dec=1231 crc_fail=2273 | ul_sent=94 hors_fenetre=0 rach=2 | FN=16266 | TCH dl=0 ul=0 crc=0 | A5 dl=904 ul=68 | FACCH dl=0 ul=0 gap=0 | BSP fed=119512 err=0 | ul_court=0 | TAP dl=905 ul=23 | FIFO dl=0/0 ul=0/0 | AIRREC dl=13422tr/96856bu ul=13422tr/94bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:292/292 TS0/6:292/293 TS0/12:293/293 TS0/16:293/293 TS0/22:0/293 TS0/26:0/270 TS0/32:0/270 TS0/36:0/270 TS0/42:0/282 TS0/46:0/271 TS1/0:44/292 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:17/158 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 17/263  chiffre 26/30
+[pont] DEDIE-TRACE base=46 fn=16315 fn%51=46 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=16454 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23096
+[pont] DEDIE-TRACE base=22 fn=16597 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23094
+[pont] DEDIE-TRACE base=46 fn=16723 fn%51=46 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=16862 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23092
+[pont] DEDIE-TRACE base=22 fn=17005 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=46 fn=17131 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23090
+[pont] DEDIE-TRACE base=32 fn=17270 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23088
+[pont] STATS dl_bursts=15000 dl_dec=1317 crc_fail=2431 | ul_sent=94 hors_fenetre=0 rach=2 | FN=17351 | TCH dl=0 ul=0 crc=0 | A5 dl=904 ul=68 | FACCH dl=0 ul=0 gap=0 | BSP fed=128192 err=0 | ul_court=0 | TAP dl=966 ul=23 | FIFO dl=0/0 ul=0/0 | AIRREC dl=13422tr/96856bu ul=13422tr/94bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:314/314 TS0/6:314/315 TS0/12:314/314 TS0/16:314/314 TS0/22:0/314 TS0/26:0/291 TS0/32:0/291 TS0/36:0/291 TS0/42:0/303 TS0/46:0/292 TS1/0:44/314 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:17/168 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 17/285  chiffre 26/30
+[pont] DEDIE-TRACE base=22 fn=17413 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=46 fn=17539 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23086
+[pont] DEDIE-TRACE base=32 fn=17678 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23084
+[pont] DEDIE-TRACE base=22 fn=17821 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=46 fn=17947 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23082
+[pont] DEDIE-TRACE base=32 fn=18086 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23080
+[pont] DEDIE-TRACE base=22 fn=18229 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=46 fn=18355 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23078
+[pont] STATS dl_bursts=15979 dl_dec=1403 crc_fail=2590 | ul_sent=94 hors_fenetre=0 rach=2 | FN=18435 | TCH dl=0 ul=0 crc=0 | A5 dl=904 ul=68 | FACCH dl=0 ul=0 gap=0 | BSP fed=136864 err=0 | ul_court=0 | TAP dl=1029 ul=23 | FIFO dl=0/0 ul=0/0 | AIRREC dl=13422tr/96856bu ul=13422tr/94bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:335/335 TS0/6:335/336 TS0/12:336/336 TS0/16:336/336 TS0/22:0/336 TS0/26:0/312 TS0/32:0/312 TS0/36:0/312 TS0/42:0/324 TS0/46:0/313 TS1/0:44/335 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:17/179 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 17/306  chiffre 26/30
+[pont] DEDIE-TRACE base=32 fn=18494 fn%51=32 A5=non decode=NON
+[pont] DEDIE-TRACE base=22 fn=18637 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23076
+[pont] DEDIE-TRACE base=46 fn=18763 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23074
+[pont] DEDIE-TRACE base=32 fn=18902 fn%51=32 A5=non decode=NON
+[pont] DEDIE-TRACE base=22 fn=19045 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23072
+[pont] DEDIE-TRACE base=46 fn=19171 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23070
+[pont] DEDIE-TRACE base=32 fn=19310 fn%51=32 A5=non decode=NON
+[pont] DEDIE-TRACE base=22 fn=19453 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23068
+[pont] STATS dl_bursts=16958 dl_dec=1487 crc_fail=2751 | ul_sent=94 hors_fenetre=0 rach=2 | FN=19519 | TCH dl=0 ul=0 crc=0 | A5 dl=904 ul=68 | FACCH dl=0 ul=0 gap=0 | BSP fed=145536 err=0 | ul_court=0 | TAP dl=1089 ul=23 | FIFO dl=0/0 ul=0/0 | AIRREC dl=13422tr/96856bu ul=13422tr/94bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:356/356 TS0/6:356/357 TS0/12:357/357 TS0/16:357/357 TS0/22:0/357 TS0/26:0/334 TS0/32:0/334 TS0/36:0/334 TS0/42:0/345 TS0/46:0/334 TS1/0:44/356 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:17/190 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 17/327  chiffre 26/30
+[pont] DEDIE-TRACE base=46 fn=19579 fn%51=46 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=19718 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23066
+[pont] DEDIE-TRACE base=22 fn=19861 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23064
+[pont] DEDIE-TRACE base=46 fn=19987 fn%51=46 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=20126 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23062
+[pont] DEDIE-TRACE base=22 fn=20269 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23060
+[pont] DEDIE-TRACE base=46 fn=20395 fn%51=46 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=20534 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23058
+[pont] STATS dl_bursts=17934 dl_dec=1571 crc_fail=2910 | ul_sent=94 hors_fenetre=0 rach=2 | FN=20604 | TCH dl=0 ul=0 crc=0 | A5 dl=904 ul=68 | FACCH dl=0 ul=0 gap=0 | BSP fed=154216 err=0 | ul_court=0 | TAP dl=1150 ul=23 | FIFO dl=0/0 ul=0/0 | AIRREC dl=13422tr/96856bu ul=13422tr/94bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:377/377 TS0/6:377/378 TS0/12:378/378 TS0/16:378/378 TS0/22:0/378 TS0/26:0/355 TS0/32:0/355 TS0/36:0/355 TS0/42:0/367 TS0/46:0/356 TS1/0:44/377 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:17/200 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 17/348  chiffre 26/30
+[pont] DEDIE-TRACE base=22 fn=20677 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=46 fn=20803 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23056
+[pont] DEDIE-TRACE base=32 fn=20942 fn%51=32 A5=non decode=NON
+[pont] CTRL NOHANDOVER -> RSP NOHANDOVER 0 1 0
+[pont] Kc LACHE (IMMEDIATE ASSIGNMENT descendant) -- le lien repart en clair (#4)
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23054
+[pont] DEDIE-TRACE base=22 fn=21085 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=46 fn=21211 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23052
+[pont] DEDIE-TRACE base=32 fn=21350 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=OUI
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23050
+[pont] DEDIE-TRACE base=22 fn=21493 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] DEDIE-TRACE base=46 fn=21619 fn%51=46 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23048
+[pont] STATS dl_bursts=18914 dl_dec=1676 crc_fail=3051 | ul_sent=117 hors_fenetre=0 rach=3 | FN=21688 | TCH dl=0 ul=0 crc=0 | A5 dl=1176 ul=86 | FACCH dl=0 ul=0 gap=0 | BSP fed=162888 err=0 | ul_court=0 | TAP dl=1231 ul=29 | FIFO dl=0/0 ul=0/0 | AIRREC dl=13422tr/96856bu ul=13422tr/94bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:399/399 TS0/6:399/400 TS0/12:400/400 TS0/16:399/399 TS0/22:0/399 TS0/26:0/376 TS0/32:0/376 TS0/36:0/376 TS0/42:0/388 TS0/46:0/377 TS1/0:56/399 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:23/211 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 22/361  chiffre 33/39
+[pont] DEDIE-TRACE base=32 fn=21758 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=OUI
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23046
+[pont] DEDIE-TRACE base=22 fn=21901 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL NOHANDOVER -> RSP NOHANDOVER 0 1 0
+[pont] Kc LACHE (CHANNEL RELEASE (SDCCH)) -- le lien repart en clair (#5)
+[pont] DEDIE-TRACE base=46 fn=22027 fn%51=46 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23044
+[pont] DEDIE-TRACE base=32 fn=22166 fn%51=32 A5=non decode=NON
+[pont] DEDIE-TRACE base=22 fn=22309 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23042
+[pont] CTRL NOHANDOVER -> RSP NOHANDOVER 0 1 0
+[pont] DEDIE-TRACE base=46 fn=22435 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23040
+[pont] DEDIE-TRACE base=32 fn=22574 fn%51=32 A5=non decode=NON
+[pont] DEDIE-TRACE base=22 fn=22717 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23038
+[pont] STATS dl_bursts=19890 dl_dec=1772 crc_fail=3199 | ul_sent=139 hors_fenetre=0 rach=3 | FN=22773 | TCH dl=0 ul=0 crc=0 | A5 dl=1444 ul=108 | FACCH dl=0 ul=0 gap=0 | BSP fed=171568 err=0 | ul_court=0 | TAP dl=1303 ul=34 | FIFO dl=0/0 ul=0/0 | AIRREC dl=13422tr/96856bu ul=13422tr/94bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:420/420 TS0/6:420/421 TS0/12:421/421 TS0/16:421/421 TS0/22:0/421 TS0/26:0/398 TS0/32:0/397 TS0/36:0/397 TS0/42:0/409 TS0/46:0/398 TS1/0:65/420 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:25/221 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 22/373  chiffre 42/48
+[pont] DEDIE-TRACE base=46 fn=22843 fn%51=46 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=22982 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23036
+[pont] DEDIE-TRACE base=22 fn=23125 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23034
+[pont] DEDIE-TRACE base=46 fn=23251 fn%51=46 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=23390 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23032
+[pont] DEDIE-TRACE base=22 fn=23533 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23030
+[pont] DEDIE-TRACE base=46 fn=23659 fn%51=46 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=23798 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23028
+[pont] STATS dl_bursts=20867 dl_dec=1856 crc_fail=3359 | ul_sent=139 hors_fenetre=0 rach=3 | FN=23857 | TCH dl=0 ul=0 crc=0 | A5 dl=1444 ul=108 | FACCH dl=0 ul=0 gap=0 | BSP fed=180240 err=0 | ul_court=0 | TAP dl=1364 ul=34 | FIFO dl=0/0 ul=0/0 | AIRREC dl=13422tr/96856bu ul=13422tr/94bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:441/441 TS0/6:441/442 TS0/12:442/442 TS0/16:442/442 TS0/22:0/442 TS0/26:0/419 TS0/32:0/419 TS0/36:0/419 TS0/42:0/430 TS0/46:0/419 TS1/0:65/441 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:25/232 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 22/394  chiffre 42/48
+[pont] DEDIE-TRACE base=22 fn=23941 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=46 fn=24067 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23026
+[pont] DEDIE-TRACE base=32 fn=24206 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23024
+[pont] DEDIE-TRACE base=22 fn=24349 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=46 fn=24475 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23022
+[pont] DEDIE-TRACE base=32 fn=24614 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23020
+[pont] CTRL NOHANDOVER -> RSP NOHANDOVER 0 1 0
+[pont] Kc LACHE (IMMEDIATE ASSIGNMENT descendant) -- le lien repart en clair (#6)
+[pont] DEDIE-TRACE base=22 fn=24757 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=46 fn=24883 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23018
+[pont] STATS dl_bursts=21850 dl_dec=1947 crc_fail=3513 | ul_sent=144 hors_fenetre=0 rach=4 | FN=24942 | TCH dl=0 ul=0 crc=0 | A5 dl=1444 ul=108 | FACCH dl=0 ul=0 gap=0 | BSP fed=188913 err=0 | ul_court=0 | TAP dl=1432 ul=35 | FIFO dl=0/0 ul=0/0 | AIRREC dl=13422tr/96856bu ul=13422tr/94bu | TCHUL bursts=0 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:463/463 TS0/6:462/463 TS0/12:463/463 TS0/16:463/463 TS0/22:0/463 TS0/26:0/440 TS0/32:0/440 TS0/36:0/440 TS0/42:0/452 TS0/46:0/441 TS1/0:70/463 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:27/243 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 27/416  chiffre 42/48
+[pont] DEDIE-TRACE base=32 fn=25022 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23016
+[pont] CTRL NOHANDOVER -> RSP NOHANDOVER 0 2 0
+[pont] DEDIE-TRACE base=22 fn=25165 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] ASSIGNMENT COMMAND -> TCH arme : TN=2 TSC=7 ARFCN=514 (seq=1) -- EN ATTENTE de l'ASSIGNMENT COMPLETE du mobile (aucun burst montant TCH d'ici la)
+[pont] TCH arme : TN=2 TSC=7 ARFCN=514 (seq=1)
+[pont] le mobile est sur le TCH TN=2 (preuve : bande laterale FACCH) -- ouverture du montant TCH
+[pont] DEDIE-TRACE base=46 fn=25291 fn%51=46 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL NOHANDOVER -> RSP NOHANDOVER 0 1 0
+[pont] anneau voix DL pret : /dev/shm/calypso_tch_dl (16 slots de 48 o)
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23014
+[pont] DEDIE-TRACE base=32 fn=25430 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] DEDIE-TRACE base=22 fn=25573 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23012
+[pont] DEDIE-TRACE base=46 fn=25699 fn%51=46 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL NOHANDOVER -> RSP NOHANDOVER 0 1 0
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23010
+[pont] DEDIE-TRACE base=32 fn=25838 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] DEDIE-TRACE base=22 fn=25981 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23008
+[pont] STATS dl_bursts=22825 dl_dec=2050 crc_fail=3654 | ul_sent=848 hors_fenetre=0 rach=4 | FN=26026 | TCH dl=104 ul=55 crc=65 | A5 dl=2793 ul=812 | FACCH dl=9 ul=7 gap=0 | BSP fed=197592 err=0 | ul_court=0 | TAP dl=1519 ul=45 | FIFO dl=0/0 ul=0/0 | AIRREC dl=13422tr/96856bu ul=13422tr/94bu | TCHUL bursts=692 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:484/484 TS0/6:484/485 TS0/12:485/485 TS0/16:484/484 TS0/22:0/484 TS0/26:0/461 TS0/32:0/461 TS0/36:0/461 TS0/42:0/473 TS0/46:0/462 TS1/0:84/484 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:29/253 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 27/416  chiffre 56/69
+[pont] DEDIE-TRACE base=46 fn=26107 fn%51=46 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23006
+[pont] DEDIE-TRACE base=32 fn=26246 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] DEDIE-TRACE base=22 fn=26389 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23004
+[pont] DEDIE-TRACE base=46 fn=26515 fn%51=46 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] DEDIE-TRACE base=32 fn=26654 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23002
+[pont] DEDIE-TRACE base=22 fn=26797 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 23000
+[pont] DEDIE-TRACE base=46 fn=26923 fn%51=46 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] DEDIE-TRACE base=32 fn=27062 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22998
+[pont] STATS dl_bursts=23802 dl_dec=2135 crc_fail=3814 | ul_sent=1849 hors_fenetre=0 rach=4 | FN=27110 | TCH dl=349 ul=300 crc=71 | A5 dl=4434 ul=1813 | FACCH dl=9 ul=7 gap=0 | BSP fed=206264 err=0 | ul_court=0 | TAP dl=1581 ul=45 | FIFO dl=0/0 ul=0/0 | AIRREC dl=13422tr/96856bu ul=13422tr/94bu | TCHUL bursts=1693 file_v=1 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:505/505 TS0/6:505/506 TS0/12:506/506 TS0/16:506/506 TS0/22:0/506 TS0/26:0/483 TS0/32:0/482 TS0/36:0/482 TS0/42:0/494 TS0/46:0/483 TS1/0:84/505 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:29/264 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 27/416  chiffre 56/90
+[pont] DEDIE-TRACE base=22 fn=27205 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22996
+[pont] DEDIE-TRACE base=46 fn=27331 fn%51=46 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] DEDIE-TRACE base=32 fn=27470 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22994
+[pont] DEDIE-TRACE base=22 fn=27613 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] DEDIE-TRACE base=46 fn=27739 fn%51=46 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22992
+[pont] DEDIE-TRACE base=32 fn=27878 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22990
+[pont] DEDIE-TRACE base=22 fn=28021 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] DEDIE-TRACE base=46 fn=28147 fn%51=46 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22988
+[pont] STATS dl_bursts=24782 dl_dec=2219 crc_fail=3975 | ul_sent=2850 hors_fenetre=0 rach=4 | FN=28195 | TCH dl=599 ul=550 crc=71 | A5 dl=6079 ul=2814 | FACCH dl=9 ul=7 gap=0 | BSP fed=214944 err=0 | ul_court=0 | TAP dl=1641 ul=45 | FIFO dl=0/0 ul=0/0 | AIRREC dl=13422tr/96856bu ul=13422tr/94bu | TCHUL bursts=2694 file_v=1 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:526/526 TS0/6:526/527 TS0/12:527/527 TS0/16:527/527 TS0/22:0/527 TS0/26:0/504 TS0/32:0/504 TS0/36:0/504 TS0/42:0/516 TS0/46:0/504 TS1/0:84/526 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:29/275 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 27/416  chiffre 56/111
+[pont] DEDIE-TRACE base=32 fn=28286 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22986
+[pont] DEDIE-TRACE base=22 fn=28429 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] DEDIE-TRACE base=46 fn=28555 fn%51=46 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22984
+[pont] DEDIE-TRACE base=32 fn=28694 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] DEDIE-TRACE base=22 fn=28837 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22982
+[pont] DEDIE-TRACE base=46 fn=28963 fn%51=46 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22980
+[pont] DEDIE-TRACE base=32 fn=29102 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] DEDIE-TRACE base=22 fn=29245 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22978
+[pont] STATS dl_bursts=25760 dl_dec=2304 crc_fail=4134 | ul_sent=3850 hors_fenetre=0 rach=4 | FN=29279 | TCH dl=849 ul=800 crc=71 | A5 dl=7716 ul=3814 | FACCH dl=9 ul=7 gap=0 | BSP fed=223616 err=0 | ul_court=0 | TAP dl=1702 ul=45 | FIFO dl=0/0 ul=0/0 | AIRREC dl=13422tr/96856bu ul=13422tr/94bu | TCHUL bursts=3694 file_v=1 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:548/548 TS0/6:547/548 TS0/12:548/548 TS0/16:548/548 TS0/22:0/548 TS0/26:0/525 TS0/32:0/525 TS0/36:0/525 TS0/42:0/537 TS0/46:0/526 TS1/0:84/548 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:29/285 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 27/416  chiffre 56/133
+[pont] DEDIE-TRACE base=46 fn=29371 fn%51=46 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22976
+[pont] DEDIE-TRACE base=32 fn=29510 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] DEDIE-TRACE base=22 fn=29653 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22974
+[pont] DEDIE-TRACE base=46 fn=29779 fn%51=46 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] DEDIE-TRACE base=32 fn=29918 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22972
+[pont] DEDIE-TRACE base=22 fn=30061 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22970
+[pont] DEDIE-TRACE base=46 fn=30187 fn%51=46 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] DEDIE-TRACE base=32 fn=30326 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22968
+[pont] STATS dl_bursts=26738 dl_dec=2391 crc_fail=4292 | ul_sent=4851 hors_fenetre=0 rach=4 | FN=30364 | TCH dl=1100 ul=1050 crc=71 | A5 dl=9350 ul=4815 | FACCH dl=9 ul=7 gap=0 | BSP fed=232294 err=0 | ul_court=0 | TAP dl=1765 ul=45 | FIFO dl=0/0 ul=0/0 | AIRREC dl=13422tr/96856bu ul=13422tr/94bu | TCHUL bursts=4695 file_v=1 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:569/569 TS0/6:569/570 TS0/12:570/570 TS0/16:570/570 TS0/22:0/569 TS0/26:0/546 TS0/32:0/546 TS0/36:0/546 TS0/42:0/558 TS0/46:0/547 TS1/0:84/569 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:29/296 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 27/416  chiffre 56/154
+[pont] DEDIE-TRACE base=22 fn=30469 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22966
+[pont] DEDIE-TRACE base=46 fn=30595 fn%51=46 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] DEDIE-TRACE base=32 fn=30734 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22964
+[pont] DEDIE-TRACE base=22 fn=30877 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] DEDIE-TRACE base=46 fn=31003 fn%51=46 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22962
+[pont] DEDIE-TRACE base=32 fn=31142 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22960
+[pont] DEDIE-TRACE base=22 fn=31285 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] DEDIE-TRACE base=46 fn=31411 fn%51=46 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22958
+[pont] STATS dl_bursts=27716 dl_dec=2475 crc_fail=4451 | ul_sent=5852 hors_fenetre=0 rach=4 | FN=31448 | TCH dl=1345 ul=1296 crc=76 | A5 dl=10992 ul=5816 | FACCH dl=9 ul=7 gap=0 | BSP fed=240968 err=0 | ul_court=0 | TAP dl=1825 ul=45 | FIFO dl=0/0 ul=0/0 | AIRREC dl=13422tr/96856bu ul=13422tr/94bu | TCHUL bursts=5696 file_v=0 file_f=0 drop=0 vol=0
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:590/590 TS0/6:590/591 TS0/12:591/591 TS0/16:591/591 TS0/22:0/591 TS0/26:0/568 TS0/32:0/567 TS0/36:0/567 TS0/42:0/579 TS0/46:0/568 TS1/0:84/590 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:29/306 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 27/416  chiffre 56/175
+[pont] DEDIE-TRACE base=32 fn=31550 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22956
+[pont] DEDIE-TRACE base=22 fn=31693 fn%51=22 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL NOHANDOVER -> RSP NOHANDOVER 0 2 0
+[pont] TCH TN=2 DESARME (CHANNEL RELEASE descendant sur la FACCH) -- montant rendu au SDCCH
+[pont] Kc LACHE (CHANNEL RELEASE (FACCH)) -- le lien repart en clair (#7)
+[pont] DEDIE-TRACE base=46 fn=31819 fn%51=46 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22954
+[pont] DEDIE-TRACE base=32 fn=31958 fn%51=32 A5=OUI(a5/1 kc=4b3bec5f) decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22952
+[pont] DEDIE-TRACE base=22 fn=32101 fn%51=22 A5=non decode=NON
+[pont] CTRL NOHANDOVER -> RSP NOHANDOVER 0 2 0
+[pont] DEDIE-TRACE base=46 fn=32227 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22950
+[pont] DEDIE-TRACE base=32 fn=32366 fn%51=32 A5=non decode=NON
+[pont] DEDIE-TRACE base=22 fn=32509 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22948
+[pont] STATS dl_bursts=28692 dl_dec=2559 crc_fail=4612 | ul_sent=6107 hors_fenetre=0 rach=4 | FN=32532 | TCH dl=1404 ul=1352 crc=77 | A5 dl=11616 ul=6071 | FACCH dl=13 ul=10 gap=0 | BSP fed=249640 err=0 | ul_court=0 | TAP dl=1889 ul=48 | FIFO dl=0/0 ul=0/0 | AIRREC dl=13422tr/96856bu ul=13422tr/94bu | TCHUL bursts=5951 file_v=0 file_f=0 drop=0 vol=1
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:611/611 TS0/6:611/612 TS0/12:612/612 TS0/16:612/612 TS0/22:0/612 TS0/26:0/589 TS0/32:0/589 TS0/36:0/589 TS0/42:0/601 TS0/46:0/589 TS1/0:84/611 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:29/317 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 27/425  chiffre 56/187
+[pont] DEDIE-TRACE base=46 fn=32635 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22946
+[pont] DEDIE-TRACE base=32 fn=32774 fn%51=32 A5=non decode=NON
+[pont] DEDIE-TRACE base=22 fn=32917 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22944
+[pont] DEDIE-TRACE base=46 fn=33043 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22942
+[pont] DEDIE-TRACE base=32 fn=33182 fn%51=32 A5=non decode=NON
+[pont] DEDIE-TRACE base=22 fn=33325 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22940
+[pont] DEDIE-TRACE base=46 fn=33451 fn%51=46 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=33590 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22938
+[pont] STATS dl_bursts=29674 dl_dec=2645 crc_fail=4772 | ul_sent=6107 hors_fenetre=0 rach=4 | FN=33617 | TCH dl=1404 ul=1352 crc=77 | A5 dl=11616 ul=6071 | FACCH dl=13 ul=10 gap=0 | BSP fed=258320 err=0 | ul_court=0 | TAP dl=1951 ul=48 | FIFO dl=0/0 ul=0/0 | AIRREC dl=13422tr/96856bu ul=13422tr/94bu | TCHUL bursts=5951 file_v=0 file_f=0 drop=0 vol=1
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:633/633 TS0/6:633/634 TS0/12:633/633 TS0/16:633/633 TS0/22:0/633 TS0/26:0/610 TS0/32:0/610 TS0/36:0/610 TS0/42:0/622 TS0/46:0/611 TS1/0:84/633 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:29/328 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 27/447  chiffre 56/187
+[pont] DEDIE-TRACE base=22 fn=33733 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22936
+[pont] DEDIE-TRACE base=46 fn=33859 fn%51=46 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=33998 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22934
+[pont] DEDIE-TRACE base=22 fn=34141 fn%51=22 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22932
+[pont] DEDIE-TRACE base=46 fn=34267 fn%51=46 A5=non decode=NON
+[pont] DEDIE-TRACE base=32 fn=34406 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22930
+[pont] DEDIE-TRACE base=22 fn=34549 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=46 fn=34675 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22928
+[pont] STATS dl_bursts=30649 dl_dec=2731 crc_fail=4929 | ul_sent=6107 hors_fenetre=0 rach=4 | FN=34701 | TCH dl=1404 ul=1352 crc=77 | A5 dl=11616 ul=6071 | FACCH dl=13 ul=10 gap=0 | BSP fed=267000 err=0 | ul_court=0 | TAP dl=2013 ul=48 | FIFO dl=0/0 ul=0/0 | AIRREC dl=13422tr/96856bu ul=13422tr/94bu | TCHUL bursts=5951 file_v=0 file_f=0 drop=0 vol=1
+[pont] DETAIL blocs (TS/base51 : decodes/tentes) TS0/2:654/654 TS0/6:654/655 TS0/12:655/655 TS0/16:655/655 TS0/22:0/654 TS0/26:0/631 TS0/32:0/631 TS0/36:0/631 TS0/42:0/643 TS0/46:0/632 TS1/0:84/654 TS1/4:0/23 TS1/8:0/23 TS1/12:0/23 TS1/16:0/23 TS1/20:0/23 TS1/24:0/23 TS1/28:0/23 TS1/32:29/338 TS1/36:0/22 TS1/40:0/22 TS1/44:0/22
+[pont] SOUS-VOIE ACTIVE (SDCCH8 SS=0 TS=1 base DL=0, UL=15, filtre=sous-voie seule) : clair 27/468  chiffre 56/187
+[pont] DEDIE-TRACE base=32 fn=34814 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22926
+[pont] DEDIE-TRACE base=22 fn=34957 fn%51=22 A5=non decode=NON
+[pont] DEDIE-TRACE base=46 fn=35083 fn%51=46 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22924
+[pont] DEDIE-TRACE base=32 fn=35222 fn%51=32 A5=non decode=NON
+[pont] CTRL SETPOWER -> RSP SETPOWER 0 22922
+[pont] DEDIE-TRACE base=22 fn=35365 fn%51=22 A5=non decode=NON

@@ -1,0 +1,142 @@
+
+### Démo shunt qemu-calypso (2026-08-28) rejouée sur Ubuntu 22.04 figée
+
+root@demo2-op1:/etc/osmocom# cat /etc/os-release | head -2
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+
+root@demo2-op1:/etc/osmocom# dpkg-query -W gnuradio gr-osmosdr gr-gsm
+gnuradio	3.10.1.1-2
+gr-gsm	1.0.0~20250607.git71e9630-c3
+gr-osmosdr	0.2.3-5build2
+
+root@demo2-op1:/etc/osmocom# qemu-system-arm --version | head -1; git -C /opt/GSM/qemu-src log -1 --format="qemu-src %h %ad" --date=short
+[calypso-manifest] BUILD-STAMP compile le Nov  7 2026 20:24:49
+[calypso-manifest] ===== CALYPSO_* effectives (post value-list) =====
+[calypso-manifest] =================================================
+QEMU emulator version 9.2.4
+qemu-src 5bce089 2026-08-28
+
+root@demo2-op1:/etc/osmocom# cd /opt/GSM/osmo_egprs
+
+root@demo2-op1:/opt/GSM/osmo_egprs# start_stack   # CALYPSO_NO_ATTACH=1 CALYPSO_BRIDGE=pont ENCRYPTION="a5 1" PONT_AIRREC=1 ./start-direct.sh
+[ OK ] Chargement de l'environnement (environment/load.env)
+[ OK ] Resolution de run.sh (/opt/GSM/qemu-src/run.sh)
+[ OK ] Validation des chemins
+  radio      MS#1 sur ARFCN 514 (BTS principale)   MS#2 sur ARFCN 614 (side-car, unit-id 6012)
+  MS#1       aussi ecrit dans /root/.osmocom/bb/mobile_group1.cfg (le fichier que run.sh ouvre)
+[ OK ] Generation mobile MS#1 (/root/.osmocom/bb/mobile.cfg)
+[ OK ] Generation mobile MS#2 (faketrx) (/root/.osmocom/bb/mobile_faketrx_bts1.cfg)
+  profil     hybrid (faketrx-qemu)
+  MS#1       /root/.osmocom/bb/mobile.cfg  IMSI 001010001000001  ARFCN 514  VTY 4247
+  chiffrement a5 1
+[ OK ] Arret de la pile avant demarrage
+[ OK ] Transmission a run.sh (profil=hybrid)
+[ OK ] Prerequisite checks
+[ OK ] Emulation profile and propagation
+[ OK ] Host tooling
+[ OK ] Resolving paths and ports
+[ OK ] Component preset
+[ OK ] Component coherence
+[ OK ] QEMU execution flags
+[ OK ] Core configuration templates
+[ OK ] Logs and working area
+[ OK ] Core — OsmoSTP (SS7/M3UA)
+[ OK ] Core — OsmoHLR (GSUP registry)
+[ OK ] Core — OsmoMGW (MGCP/RTP media)
+[ OK ] Core — OsmoMSC (CS switching)
+[ OK ] Core — OsmoBSC (BTS controller)
+[ OK ] Core — APN TUN interface
+[ OK ] DSP ROM (splitting and variants)
+[ OK ] Shunt I/Q pipe
+[ OK ] Firmware symbol addresses
+[ OK ] Core — OsmoGGSN (GTP data)
+[ OK ] Core — OsmoSGSN (packet attach)
+[ OK ] Core — OsmoPCU (packet scheduler)
+[ OK ] Core — Asterisk (SIP PBX)
+[ OK ] Legacy entry point hand-off
+[ OK ] Mobile configuration
+[ OK ] Core — MNCC↔SIP gateway
+[ OK ] Core — SMS gateway (proto-SMSC)
+[ OK ] Audio bridge (PulseAudio + GAPK)
+[ OK ] tmux observation session
+[ OK ] Calypso emulator (QEMU)
+[ OK ] Emulator serial PTY
+[ OK ] osmocon gateway
+[ OK ] BTS#1 simulated transceiver
+[ OK ] Base station BTS#1 (side-car)
+[ OK ] Base station osmo-bts-trx
+[ OK ] MS#2 layer 1 (trxcon)
+[ OK ] Second subscriber (MS#2)
+[ OK ] Layer 2 client
+[ OK ] GSMTAP capture (pcap)
+[ OK ] Supervision view (tmux)
+[ OK ] Build identity and summary
+
+root@demo2-op1:/opt/GSM/osmo_egprs# grep -a "calypso-manifest\] CALYPSO_SHUNT_LEGIT" /tmp/osmo-nitb/logs/qemu.log
+[calypso-manifest] CALYPSO_SHUNT_LEGIT=1
+
+### Camping et Location Update du mobile (firmware osmocom-bb dans QEMU Calypso)
+
+root@demo2-op1:/opt/GSM/osmo_egprs# mlog "New SYSTEM INFORMATION 3|LOCATION UPDATING ACCEPT|TMSI REALLOCATION COMPLETE|-> MM IDLE, normal service" 4
+21:06:09 2026 DMM <0005> gsm48_mm.c:2662 LOCATION UPDATING ACCEPT (lai=001-01-1)
+21:06:09 2026 DMM <0005> gsm48_mm.c:1745 TMSI REALLOCATION COMPLETE
+21:06:11 2026 DMM <0005> gsm48_mm.c:1061 new state wait for network command -> MM IDLE, normal service
+21:06:12 2026 DRR <0001> sysinfo.c:947 New SYSTEM INFORMATION 3 (lai=001-01-1)
+
+### SMS émis par le mobile (MO) vers le 10001
+
+root@demo2-op1:/opt/GSM/osmo_egprs# vty "sms 1 10001 Bonjour depuis qemu-calypso, demo2"
+OsmocomBB(mobile)# sms 1 10001 Bonjour depuis qemu-calypso, demo2
+OsmocomBB(mobile)# 
+
+root@demo2-op1:/opt/GSM/osmo_egprs# mlog "TX: SMS|RX SMS RP-ACK" 3
+21:06:26 2026 DLSMS <0024> gsm411_sms.c:717 TX: SMS DELIVER
+21:06:30 2026 DLSMS <0024> gsm0411_smr.c:314 SMR(0) RX SMS RP-ACK
+21:06:30 2026 DLSMS <0024> gsm411_sms.c:522 RX SMS RP-ACK (MT)
+
+### SMS reçu par le mobile (MT) depuis le SMSC
+
+root@demo2-op1:/opt/GSM/osmo_egprs# /etc/osmocom/send-mt-sms.sh 001010001000001 "Bonjour du reseau, demo2"
+MT SMS envoye → IMSI=001010001000001
+
+root@demo2-op1:/opt/GSM/osmo_egprs# /etc/osmocom/send-mt-sms.sh 001010001000001 "Bonjour du reseau, demo2"
+MT SMS envoye → IMSI=001010001000001
+
+root@demo2-op1:/opt/GSM/osmo_egprs# mlog "RX SMS: |TX: SMS RP ACK" 2
+21:07:34 2026 DLSMS <0024> gsm411_sms.c:306 RX SMS: MTI: 0x00, MR: 0x00 PID: 0x00, DCS: 0x00, OA: 19990011444, UserDataLength: 0x18, UserData: "Bonjo
+21:07:34 2026 DLSMS <0024> gsm411_sms.c:342 TX: SMS RP ACK
+
+### Appel vers le 600 (répondeur d écho Asterisk), audio enregistré depuis gsm_audio
+
+root@demo2-op1:/opt/GSM/osmo_egprs# vty "call 1 600"
+OsmocomBB(mobile)# call 1 600
+OsmocomBB(mobile)# 
+
+root@demo2-op1:/opt/GSM/osmo_egprs# mlog "received CONNECT|Call is answered" 2
+21:07:51 2026 DCC <0006> gsm48_cc.c:786 received CONNECT
+21:07:51 2026 DMNCC <000b> mnccms.c:735 Call is answered
+
+root@demo2-op1:/opt/GSM/osmo_egprs# vty "call 1 hangup"
+OsmocomBB(mobile)# call 1 hangup
+OsmocomBB(mobile)# 
+
+root@demo2-op1:/opt/GSM/osmo_egprs# mlog "sending DISCONNECT|new state ACTIVE" 2
+21:08:20 2026 DCC <0006> gsm48_cc.c:1596 sending DISCONNECT
+21:08:20 2026 DCC <0006> gsm48_cc.c:242 new state ACTIVE -> DISCONNECT_IND
+
+### gr-gsm (-c3) décode l air descendant enregistré par le pont
+
+root@demo2-op1:/opt/GSM/osmo_egprs# cp /root/record.cfile /tmp/snap.cfile && ls -la /tmp/snap.cfile
+-rw-r--r-- 1 root root 536880000 Nov  7 21:08 /tmp/snap.cfile
+
+root@demo2-op1:/opt/GSM/osmo_egprs# grgsm_decode -c /tmp/snap.cfile -s 1083333 -a 514 -m BCCH_SDCCH4 -t 0 -v 2>/dev/null > /tmp/grgsm.out; grep -c "^SCHBSIC 7 " /tmp/grgsm.out; grep -m3 "^SCHBSIC" /tmp/grgsm.out; grep -m3 " 06 1b \| 06 19 \| 06 1c " /tmp/grgsm.out
+1186
+SCHBSIC 7 1347 7
+SCHBSIC 7 1357 23
+SCHBSIC 7 1367 23
+1379 2113:  31 06 1c 00 f1 10 00 01 47 40 e5 04 00 29 2b 2b 2b 2b 2b 2b 2b 2b 2b
+1532 2136:  49 06 1b 17 71 00 f1 10 00 01 c9 03 05 27 47 40 e5 04 00 29 2b 2b 2b
+1583 2135:  31 06 1c 00 f1 10 00 01 47 40 e5 04 00 29 2b 2b 2b 2b 2b 2b 2b 2b 2b
+
+### Fin : camping, LU, SMS MO+MT, appel 600 et raccrochage, décodage gr-gsm

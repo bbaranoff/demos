@@ -1,0 +1,1 @@
+gsm-op           UNKNOWN        192.168.2.10/24 fe80::949a:daff:fed7:b95/64 

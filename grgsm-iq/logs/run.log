@@ -1,0 +1,8 @@
+date_utc: 2026-12-11T07:24:03Z  host: swift (Ubuntu 24.04.5 LTS)
+gr-gsm	1.0.0+git202612070406.71e9630~noble1
+osmo-banc-interface	0.1+git202612071531.41f9336~noble1
+osmo-bts-trx	1.12.0
+qosmo	0.1+git202612071531.90a9f93~noble1
+interface: cc662b8 (pont.py, radio.py)
+sound: unix:/run/user/1000/pulse/native, null sinks gsm_audio gsm_mic; screen: Xvfb :77 1920x1080, xterm DejaVu Sans Mono 17
+scene exit status: 0

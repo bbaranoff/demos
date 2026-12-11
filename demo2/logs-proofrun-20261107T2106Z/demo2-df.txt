@@ -1,0 +1,19 @@
+Filesystem      Size  Used Avail Use% Mounted on
+shm             8.0G  393M  7.7G   5% /dev/shm
+tmpfs           2.0G  524M  1.5G  26% /tmp
+overlay         466G  295G  148G  67% /
+total 401972
+-rw-r--r--  1 root root 411475968 Nov  7 21:08 dsp_iq_fn.cfile
+-rw-r--r--  1 root root     57580 Nov  7 21:08 pont.log
+-rw-r--r--  1 root root     41520 Nov  7 21:06 calypso_dsp_shunt
+drwxr-xr-x 17 root root      4760 Nov  7 21:04 ..
+-rw-r--r--  1 root root      1032 Nov  7 21:08 calypso_tch_ul
+-rw-r--r--  1 root root       776 Nov  7 21:08 calypso_tch_dl
+drwxrwxrwt  2 root root       300 Nov  7 21:07 .
+-rw-r--r--  1 root root        48 Nov  7 21:07 calypso_sdcch_ul
+-rw-r--r--  1 root root        48 Nov  7 21:08 calypso_tch_facch_ul
+-rw-r--r--  1 root root        48 Nov  7 21:08 calypso_tch_sacch_ul
+-rw-r--r--  1 root root        32 Nov  7 21:08 calypso_kc
+-rw-r--r--  1 root root        16 Nov  7 21:06 calypso_dcch_cfg
+-rw-r--r--  1 root root        16 Nov  7 21:07 calypso_rach
+-rw-r--r--  1 root root        16 Nov  7 21:07 calypso_tch_cfg

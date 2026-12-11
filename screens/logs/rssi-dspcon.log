@@ -1,0 +1,79 @@
+dspcon : le téléphone, côté DSP - c54x_exe sur la ROM masque, servi à QEMU (qosmocon)
+dspcon: perf: cpu 4
+dspcon: perf: SCHED_FIFO 2
+  PROM0  prog  0x07000   28672 words
+  PROM1  prog  0x18000   32768 words
+  PROM2  prog  0x28000   32768 words
+  PROM3  prog  0x38000    8192 words
+  DROM   data  0x09000   20480 words
+  PDROM  data  0x0e000    8192 words
+  PDROM  prog  0x0e000    8192 words
+  Regs   mmr                96 words
+7 sections loaded, reset...
+pont : waiting for the ARM on /tmp/calypso_dsp.sock (API RAM: /dev/shm/calypso_api_ram)
+       QEMU side: CALYPSO_DSP_EXTERN=1 qemu-system-arm -M calypso ...
+dspcon: DSP ready on /tmp/calypso_dsp.sock (c54x_exe pid 84398, ROM /root/.cache/dspcon/rom)
+pont : ARM connected, API RAM 32768 words, 1560184 insn/frame
+dspcon: synchronised on qosmocon (ARM connected)
+  [rom-ul] uplink xCCH bursts from the ROM (0x3f8a) -> /dev/shm/calypso_xcch_ul_rom: active
+  [rom-tx] final uplink burst from the ROM (TSP script 0x3cbb) -> /dev/shm/calypso_tx_rom: active
+  [a5-arm] tick=0 d_a5mode=30490 a_kc=fe00 0200 0200 fe00
+  [montant] dedicated channel (side-band seq=2): released TS0 SDCCH/4 SS=0
+  [montant] RACH published on the d_task_ra edge
+  [montant] back to clear (seq=1)
+  [a5-arm] tick=0 d_a5mode=0 a_kc=0000 0000 0000 0000
+pont : RESET #1 (DL_STATUS=0x0000) fn=0 pc=0xff80
+  [a5-arm] tick=0 d_a5mode=30490 a_kc=fe00 0200 0200 fe00
+  [vsp] voice port SP0 modelled (CALYPSO_VSP=1): DRR 0x20 <- /dev/shm/calypso_pcm_ul, DXR 0x21 -> /dev/shm/calypso_pcm_dl, IRQ 20
+  [a5-arm] tick=0 d_a5mode=0 a_kc=fe00 0200 0200 fe00
+pont : DSP booted (first IDLE) fn=0 insn=183503
+  fn=212     page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=217 irq=1 iq=0
+  fn=429     page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=434 irq=1 iq=0
+  fn=646     page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=651 irq=1 iq=0
+  fn=863     page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=868 irq=1 iq=0
+  fn=1080    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=1085 irq=1 iq=0
+  fn=1297    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=1302 irq=1 iq=0
+  fn=1514    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=1519 irq=1 iq=0
+  fn=1731    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=1736 irq=1 iq=0
+  fn=1948    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=1953 irq=1 iq=0
+  fn=2165    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=2170 irq=1 iq=0
+  fn=2382    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=2387 irq=1 iq=0
+  fn=2599    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=2604 irq=1 iq=0
+  fn=2816    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=2821 irq=1 iq=0
+  fn=3033    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=3038 irq=1 iq=0
+  fn=3250    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=3255 irq=1 iq=0
+  fn=3467    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=3472 irq=1 iq=0
+  fn=3684    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=3689 irq=1 iq=0
+  fn=3901    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=3906 irq=1 iq=0
+  fn=4118    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=4123 irq=1 iq=0
+  fn=4335    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=4340 irq=1 iq=0
+  fn=4552    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=4557 irq=1 iq=0
+  fn=4769    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=4774 irq=1 iq=0
+  fn=4986    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=4991 irq=1 iq=0
+  fn=5203    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=5208 irq=1 iq=0
+  fn=5420    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=5425 irq=1 iq=0
+  fn=5637    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=5642 irq=1 iq=0
+  fn=5854    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=5859 irq=1 iq=0
+  fn=6071    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=6076 irq=1 iq=0
+  fn=6288    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=6293 irq=1 iq=0
+  fn=6505    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=6510 irq=1 iq=0
+  fn=6722    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=6727 irq=1 iq=0
+  fn=6939    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=6944 irq=1 iq=0
+  fn=7156    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=7161 irq=1 iq=0
+  fn=7373    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=7378 irq=1 iq=0
+  fn=7590    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=7595 irq=1 iq=0
+  fn=7807    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=7812 irq=1 iq=0
+  fn=8024    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=8029 irq=1 iq=0
+  fn=8241    page=0 insn=1356    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=8246 irq=1 iq=0
+  fn=8458    page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=8463 irq=1 iq=0
+  fn=8675    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=8680 irq=1 iq=0
+  fn=8892    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=8897 irq=1 iq=0
+  fn=9109    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=9114 irq=1 iq=0
+  fn=9326    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=9331 irq=1 iq=0
+  fn=9543    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=9548 irq=1 iq=0
+  fn=9760    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=9765 irq=1 iq=0
+  fn=9977    page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=9982 irq=1 iq=0
+  fn=10194   page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=10199 irq=1 iq=0
+  fn=10411   page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=10416 irq=1 iq=0
+  fn=10628   page=0 insn=121     IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=10633 irq=1 iq=0
+  fn=10845   page=0 insn=1355    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0240 6ff8 0c42  | frames=10850 irq=1 iq=0

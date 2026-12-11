@@ -1,0 +1,24 @@
+image: osmo-minioperator:latest sha256:905528eb11993dc6b905eefdbb31056618434e61b2a5b4951e7efd56b8faf78a created 2026-11-08T17:44:23.44004119+01:00
+verif.sh exit status: 0
+/home/nirvana/talk/demos/dsp/audio:
+total 3292
+drwxr-xr-x 2 root root    4096 Nov  8 17:16 .
+drwxr-xr-x 6 root root    4096 Nov  7 23:03 ..
+-rw-r--r-- 1 root root  662880 Nov  8 17:15 appel1.raw
+-rw-r--r-- 1 root root  670560 Nov  8 17:16 appel2.raw
+-rw-r--r-- 1 root root 2023964 Nov  8 15:47 verdict-calls.wav
+
+/home/nirvana/talk/demos/dsp/logs:
+total 508
+drwxr-xr-x 2 root root   4096 Nov  8 17:16 .
+drwxr-xr-x 6 root root   4096 Nov  7 23:03 ..
+-rwxr-xr-x 1 root root    246 Nov  8 17:14 .main.sh
+-rw-r--r-- 1 root root     21 Nov  8 17:14 .t_rec0
+-rwxr-xr-x 1 root root    274 Nov  8 17:14 .tail.sh
+-rwxr-xr-x 1 root root    887 Nov  8 17:14 .tmux.sh
+-rw-r--r-- 1 root root 307195 Nov  8 17:16 dsp.log
+-rw-r--r-- 1 root root 132092 Nov  8 17:16 mobile.log
+-rw-r--r-- 1 root root  34550 Nov  8 17:16 osmocon.log
+-rw-r--r-- 1 root root   6352 Nov  8 17:16 qemu.log
+-rw-r--r-- 1 root root    171 Nov  8 17:16 run.log
+-rw-r--r-- 1 root root    107 Nov  7 23:08 verdict-times.env

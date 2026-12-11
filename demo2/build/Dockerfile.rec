@@ -1,0 +1,8 @@
+# Couche d'enregistrement : l'image d'époque (calypso-demo2:c3) + asciinema + le scénario.
+# L'image d'époque n'est pas modifiée ; apt reste figé sur l'archive datée.
+FROM calypso-demo2:c3
+RUN apt-get update && apt-get install -y --no-install-recommends asciinema \
+    && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /root/demo2-out
+COPY scenario.sh /root/scenario.sh
+RUN chmod +x /root/scenario.sh

@@ -1,0 +1,10 @@
+date_utc:          2026-11-08T18:43:11Z
+image:             calypso-install-cast:b2bace0 sha256:c64c2812b32d793c7d5ecf17a0a257f145a6297d269e3caebdd7938aa79bc46c
+base_image:        ubuntu@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852
+virt_calypso:      https://github.com/bbaranoff/virt_calypso @ b2bace056f1a2b03c1befc378ba934f0278d18af
+qemu:              https://github.com/qemu/qemu @ f71afb409a87c4ecd0f9d63a5963eb645dfab780
+qemu_version:      QEMU emulator version 11.1.50
+firmware sha256:   6385a696e13a26c68aad931b085be936cac84d86c69a72b6c217f6f86320f61f
+asciinema:         asciinema 2.4.0
+gcc:               gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+install.cast sha256: 966958d2aab43e024e10db58c4a30e34aaab70094cd635abac6f9b4cd29737f7

@@ -1,0 +1,1 @@
+OsmocomBB layer1, /opt/GSM/firmware (qosmo 0.1+git202612071531.90a9f93~noble1), TI ROM 3606 on c54x-exe 0.1+git202612071531.c12d541~noble1 · qosmocon -m romload -i 100 layer1.highram.bin; mobile -c ~/.osmocom/bb/mobile.cfg; osmo-gtk c123 --modele c123, screens/c123.sh layer1 · 2026-12-11

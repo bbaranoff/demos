@@ -1,0 +1,10 @@
+# raw screencasts (videos/raw.mkv: tens of MB each; the MP4 is made from it by commun/montage.py)
+*.mkv
+# runs and caches
+__pycache__/
+*.pyc
+worklog/
+fft-qc/iq/
+toa23/.src/
+*.bak
+*~

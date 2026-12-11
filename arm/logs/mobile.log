@@ -1,0 +1,156 @@
+Copyright (C) 2010-2015 Andreas Eversberg, Sylvain Munaut, Holger Freyther, Harald Welte
+Contributions by Alex Badea, Pablo Neira, Steve Markgraf and others
+
+License GPLv2+: GNU GPL version 2 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+
+[1;35m<0013> app_mobile.c:295 Mobile '1' initialized, please start phone now![0;m
+<001e> telnet_interface.c:88 Available via telnet 127.0.0.1 4247
+[1;32m<0005> subscriber.c:618 (ms 1) Inserting test card (IMSI=001010001000001, Test, Test)[0;m
+[1;32m<0005> subscriber.c:623 -> Test card registered to 001-01-65534 (Test, Test)[0;m
+[1;32m<0005> subscriber.c:638 -> Test card not GPRS registered[0;m
+[1;32m<0005> gsm48_mm.c:5129 (ms 1) Received 'MMR_REG_REQ' event[0;m
+[1;34m<0001> gsm322.c:2968 using DSC of 90[0;m
+[1;34m<0001> gsm48_rr.c:2787 New SYSTEM INFORMATION 2[0;m
+[1;34m<0001> sysinfo.c:947 New SYSTEM INFORMATION 3 (lai=001-01-1)[0;m
+[1;34m<0001> gsm48_rr.c:2878 Changing CCCH_MODE to 2[0;m
+[1;34m<0001> gsm48_rr.c:2910 New SYSTEM INFORMATION 4 (lai=001-01-1)[0;m
+[1;34m<0001> sysinfo.c:860 Now updating previously received SYSTEM INFORMATION 4[0;m
+[1;34m<0001> gsm48_rr.c:2758 New SYSTEM INFORMATION 1[0;m
+[1;32m<0005> gsm48_mm.c:5058 (ms 1) Received 'MM_EVENT_CELL_SELECTED' event in state MM IDLE, PLMN search[0;m
+[1;32m<0005> gsm48_mm.c:1051 new MM IDLE state PLMN search -> location updating needed[0;m
+[1;32m<0005> gsm48_mm.c:1051 new MM IDLE state location updating needed -> attempting to update[0;m
+[1;32m<0005> gsm48_mm.c:524 starting T3212 (periodic loc. upd. delay) with 1800 seconds[0;m
+[1;32m<0005> gsm48_mm.c:2500 Do normal Loc. upd.[0;m
+[1;32m<0005> gsm48_mm.c:2550 LOCATION UPDATING REQUEST[0;m
+[1;32m<0005> gsm48_mm.c:2571  using LAI=001-01-65534[0;m
+[1;32m<0005> gsm48_mm.c:2582  using IMSI 001010001000001[0;m
+[1;32m<0005> gsm48_mm.c:1056 new state MM IDLE, attempting to update -> wait for RR connection (location updating)[0;m
+[1;34m<0001> gsm48_rr.c:7026 (ms 1) Message 'RR_EST_REQ' received in state idle (sapi 0)[0;m
+[1;34m<0001> gsm48_rr.c:475 new state idle -> connection pending[0;m
+[1;34m<0001> gsm48_rr.c:2420 CHANNEL REQUEST: 00 (Location Update with NECI)[0;m
+[1;34m<0001> gsm322.c:2968 using DSC of 90[0;m
+[1;34m<0001> gsm48_rr.c:2557 RANDOM ACCESS (requests left 8)[0;m
+[1;34m<0001> gsm48_rr.c:2613 RANDOM ACCESS (Tx-integer 12 combined yes S(lots) 0 ra 0x0b)[0;m
+[1;34m<0001> gsm48_rr.c:2649 Use MS-TXPWR-MAX-CCH power value 14 (15 dBm)[0;m
+[1;34m<0001> gsm48_rr.c:2557 RANDOM ACCESS (requests left 7)[0;m
+[1;34m<0001> gsm48_rr.c:2613 RANDOM ACCESS (Tx-integer 12 combined yes S(lots) 115 ra 0x01)[0;m
+[1;34m<0001> gsm48_rr.c:2649 Use MS-TXPWR-MAX-CCH power value 14 (15 dBm)[0;m
+[1;34m<0001> gsm48_rr.c:3443 IMMEDIATE ASSIGNMENT:[0;m
+[1;34m<0001> gsm48_rr.c:3465  (ta 0/0m ra 0x0b chan_nr 0x41 ARFCN 1 TS 1 SS 0 TSC 7)[0;m
+[1;34m<0001> gsm48_rr.c:3377 request 0b matches (fn=6,15,28)[0;m
+[1;34m<0001> gsm48_rr.c:3495 resetting scheduler[0;m
+[1;34m<0001> gsm48_rr.c:4261 sending establish message[0;m
+[1;34m<0001> gsm48_rr.c:289 Using and incrementing V(SD) = 0 (pdisc 5)[0;m
+[1;34m<0001> gsm48_rr.c:3992 setting indicated TA 0 (actual TA 0)[0;m
+[1;34m<0001> gsm48_rr.c:4007 using last BCCH timeout 32[0;m
+[1;34m<0001> gsm48_rr.c:1050 stopping pending timer T_meas[0;m
+[1;34m<0001> gsm48_rr.c:3885 MEAS REP: pwr=14 TA=0 meas-invalid=1 rxlev-full=-110 rxlev-sub=-110 rxqual-full=0 rxqual-sub=0 dtx 0 ba 0 no-ncell-n 7[0;m
+[1;34m<0001> gsm48_rr.c:4026 establishing channel in dedicated/group mode[0;m
+[1;34m<0001> gsm48_rr.c:4035  Channel type 64, subch 0, ts 1, mode 0, audio-mode 0, flags 0x00, cipher 1[0;m
+[1;34m<0001> gsm48_rr.c:6317 DL SACCH indicates ta 0 (actual ta 0)[0;m
+[1;34m<0001> gsm48_rr.c:6321 DL SACCH indicates tx_power 14[0;m
+[1;34m<0001> gsm48_rr.c:3033 New SYSTEM INFORMATION 6 (lai=001-01-1 SACCH-timeout 32)[0;m
+[1;34m<0001> gsm48_rr.c:3037 using (new) SACCH timeout 32[0;m
+[1;34m<0001> gsm48_rr.c:475 new state connection pending -> dedicated[0;m
+[1;32m<0005> gsm48_mm.c:4605 (ms 1) Received 'RR_EST_CNF' from RR in state wait for RR connection (location updating) (sapi 0)[0;m
+[1;32m<0005> gsm48_mm.c:502 starting T3210 (loc. upd. timeout) with 20.0 seconds[0;m
+[1;32m<0005> gsm48_mm.c:1066 new state wait for RR connection (location updating) -> location updating initiated[0;m
+[1;34m<0001> gsm48_rr.c:6317 DL SACCH indicates ta 0 (actual ta 0)[0;m
+[1;34m<0001> gsm48_rr.c:6321 DL SACCH indicates tx_power 14[0;m
+[1;34m<0001> gsm48_rr.c:2940 New SYSTEM INFORMATION 5[0;m
+[1;34m<0001> gsm48_rr.c:2688 Complete set of SI5* for BA(1)[0;m
+[1;32m<0005> gsm48_mm.c:4605 (ms 1) Received 'RR_DATA_IND' from RR in state location updating initiated (sapi 0)[0;m
+[1;32m<0005> gsm48_mm.c:4818 (ms 1) Received 'MT_MM_ID_REQ' in MM state location updating initiated[0;m
+[1;32m<0005> gsm48_mm.c:588 stopping pending (periodic loc. upd. delay) timer T3212[0;m
+[1;32m<0005> gsm48_mm.c:1937 IDENTITY REQUEST (mi_type 3)[0;m
+[1;32m<0005> gsm48_mm.c:1962 IDENTITY RESPONSE[0;m
+[1;34m<0001> gsm48_rr.c:7026 (ms 1) Message 'RR_DATA_REQ' received in state dedicated (sapi 0)[0;m
+[1;34m<0001> gsm48_rr.c:289 Using and incrementing V(SD) = 1 (pdisc 5)[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr=70 ber= 11 CGI=001-01-1-6001 TA=0 pwr=14 TS=1/0[0;m
+[1;34m<0001> gsm48_rr.c:3885 MEAS REP: pwr=14 TA=0 meas-invalid=0 rxlev-full=-63 rxlev-sub=-63 rxqual-full=0 rxqual-sub=0 dtx 0 ba 1 no-ncell-n 0[0;m
+[1;34m<0001> gsm48_rr.c:6317 DL SACCH indicates ta 0 (actual ta 0)[0;m
+[1;34m<0001> gsm48_rr.c:6321 DL SACCH indicates tx_power 14[0;m
+[1;34m<0001> gsm48_rr.c:6317 DL SACCH indicates ta 0 (actual ta 0)[0;m
+[1;34m<0001> gsm48_rr.c:6321 DL SACCH indicates tx_power 14[0;m
+[1;32m<0005> gsm48_mm.c:4605 (ms 1) Received 'RR_DATA_IND' from RR in state location updating initiated (sapi 0)[0;m
+[1;32m<0005> gsm48_mm.c:4818 (ms 1) Received 'MT_MM_LOC_UPD_ACCEPT' in MM state location updating initiated[0;m
+[1;32m<0005> gsm48_mm.c:570 stopping pending (loc. upd. timeout) timer T3210[0;m
+[1;32m<0005> subscriber.c:234 (ms 1) new state U2_NOT_UPDATED -> U1_UPDATED[0;m
+[1;32m<0005> subscriber.c:317 Updating LOCI on SIM[0;m
+[1;32m<0005> subscriber.c:324 Updating LOCI on test SIM: not implemented![0;m
+[1;32m<0005> gsm48_mm.c:2662 LOCATION UPDATING ACCEPT (lai=001-01-1)[0;m
+[1;32m<0005> gsm48_mm.c:2685 got TMSI 0x235c5898 (593254552)[0;m
+[1;32m<0005> subscriber.c:317 Updating LOCI on SIM[0;m
+[1;32m<0005> subscriber.c:324 Updating LOCI on test SIM: not implemented![0;m
+[1;32m<0005> gsm48_mm.c:1745 TMSI REALLOCATION COMPLETE[0;m
+[1;34m<0001> gsm48_rr.c:7026 (ms 1) Message 'RR_DATA_REQ' received in state dedicated (sapi 0)[0;m
+[1;34m<0001> gsm48_rr.c:289 Using and incrementing V(SD) = 0 (pdisc 5)[0;m
+[1;32m<0005> gsm48_mm.c:560 starting T3240 (RR release timeout) with 10.0 seconds[0;m
+[1;32m<0005> gsm48_mm.c:1066 new state location updating initiated -> wait for network command[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr=41 ber=  0 CGI=001-01-1-6001 TA=0 pwr=14 TS=1/0[0;m
+[1;34m<0001> gsm48_rr.c:3885 MEAS REP: pwr=14 TA=0 meas-invalid=0 rxlev-full=-63 rxlev-sub=-63 rxqual-full=0 rxqual-sub=0 dtx 0 ba 1 no-ncell-n 0[0;m
+[1;34m<0001> gsm48_rr.c:6317 DL SACCH indicates ta 0 (actual ta 0)[0;m
+[1;34m<0001> gsm48_rr.c:6321 DL SACCH indicates tx_power 14[0;m
+[1;34m<0001> gsm48_rr.c:4432 channel release request with cause 0x00[0;m
+[1;34m<0001> gsm48_rr.c:475 new state dedicated -> release pending[0;m
+[1;34m<0001> gsm48_rr.c:995 starting T3110 with 1.500 seconds[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr=40 ber= 13 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:3885 MEAS REP: pwr=14 TA=0 meas-invalid=0 rxlev-full=-63 rxlev-sub=-63 rxqual-full=0 rxqual-sub=0 dtx 0 ba 1 no-ncell-n 0[0;m
+[1;34m<0001> gsm48_rr.c:1074 stopping pending timer T3110[0;m
+[1;34m<0001> gsm48_rr.c:475 new state release pending -> idle[0;m
+[1;34m<0001> gsm48_rr.c:498 Returning to IDLE mode.[0;m
+[1;32m<0005> gsm48_mm.c:4605 (ms 1) Received 'RR_REL_IND' from RR in state wait for network command (sapi 0)[0;m
+[1;32m<0005> gsm48_mm.c:624 stopping pending (RR release timeout) timer T3240[0;m
+[1;32m<0005> gsm48_mm.c:1293 We are in registered LAI as returning to MM IDLE[0;m
+[1;32m<0005> gsm48_mm.c:1061 new state wait for network command -> MM IDLE, normal service[0;m
+[1;32m<0005> gsm48_mm.c:524 starting T3212 (periodic loc. upd. delay) with 1800 seconds[0;m
+[1;32m<0005> gsm48_mm.c:5058 (ms 1) Received 'MM_EVENT_CELL_SELECTED' event in state MM IDLE, normal service[0;m
+[1;32m<0005> gsm48_mm.c:2466 Loc. upd. not required.[0;m
+[1;32m<0005> gsm48_mm.c:1051 new MM IDLE state normal service -> normal service[0;m
+[1;34m<0001> gsm322.c:2968 using DSC of 90[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr=12 ber= 75 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-62 snr=12 ber= 75 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-62 snr=12 ber= 75 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-62 snr=12 ber= 75 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-62 snr=12 ber= 74 CGI=001-01-1-6001[0;m
+[1;32m<0005> gsm48_mm.c:5058 (ms 1) Received 'MM_EVENT_LOST_COVERAGE' event in state MM IDLE, normal service[0;m
+[1;32m<0005> gsm48_mm.c:1216 Selecting PLMN SEARCH state, because no cell selected.[0;m
+[1;32m<0005> gsm48_mm.c:1051 new MM IDLE state normal service -> PLMN search[0;m
+[1;34m<0001> gsm322.c:2968 using DSC of 90[0;m
+[1;34m<0001> sysinfo.c:947 New SYSTEM INFORMATION 3 (lai=001-01-1)[0;m
+[1;34m<0001> gsm48_rr.c:2878 Changing CCCH_MODE to 2[0;m
+[1;34m<0001> gsm48_rr.c:2910 New SYSTEM INFORMATION 4 (lai=001-01-1)[0;m
+[1;34m<0001> gsm48_rr.c:2787 New SYSTEM INFORMATION 2[0;m
+[1;34m<0001> sysinfo.c:860 Now updating previously received SYSTEM INFORMATION 4[0;m
+[1;34m<0001> gsm48_rr.c:2758 New SYSTEM INFORMATION 1[0;m
+[1;32m<0005> gsm48_mm.c:5058 (ms 1) Received 'MM_EVENT_CELL_SELECTED' event in state MM IDLE, PLMN search[0;m
+[1;32m<0005> gsm48_mm.c:1385 Valid in location area.[0;m
+[1;32m<0005> gsm48_mm.c:1051 new MM IDLE state PLMN search -> normal service[0;m
+[1;34m<0001> gsm322.c:2968 using DSC of 90[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-77 snr=25 ber=  5 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-71 snr= 0 ber=  6 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+[1;34m<0001> gsm48_rr.c:835 MON: f=1 lev=-63 snr= 0 ber=  0 CGI=001-01-1-6001[0;m
+Layer2 socket failed

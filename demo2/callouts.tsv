@@ -1,0 +1,6 @@
+# TYPE<TAB>regex<TAB>text   (cast2mp4.sh CALLOUTS): key lines shown large
+K	LOCATION UPDATING ACCEPT \(lai=[0-9-]+\)	{0}
+K	RX SMS RP-ACK \(MT\)	SMS MO delivered: RX SMS RP-ACK
+K	RX SMS: MTI	SMS MT received by the phone: RX SMS
+K	Call is answered	{0}
+K	SCHBSIC 7	gr-gsm: SCH decoded, BSIC 7

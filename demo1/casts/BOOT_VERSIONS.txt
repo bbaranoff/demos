@@ -1,0 +1,10 @@
+date_utc:            2026-12-10T21:20:05Z
+host:                the bench host (Ubuntu 24.04.5 LTS), not a container
+virt_calypso:        https://github.com/bbaranoff/virt_calypso @ b2bace056f1a2b03c1befc378ba934f0278d18af
+qemu:                https://github.com/qemu/qemu @ 20c0565dea3cafee2ac9f1e9e28b4ee2b1df7746
+qemu_version:        QEMU emulator version 11.1.94 (v11.2.0-rc4-dirty)
+firmware:            virt_calypso/compal_e88/hello_world.highram.elf sha256=6385a696e13a26c68aad931b085be936cac84d86c69a72b6c217f6f86320f61f
+asciinema:           asciinema 2.4.0
+command:             ./boot.sh (record-host.sh: a pause of 5 s on each block)
+boot.cast sha256:    fc4682d90689d85a7b6117e2915bee5338687974e40e34c8070386dd19c97045
+boot.log sha256:     3ca0b00d478eb25ba1ae795f453972a7413a7109cabaf1f03c5f4f8126463206

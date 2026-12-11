@@ -1,0 +1,7 @@
+{"fichier": "demo2-call-20261107T203102Z.wav", "source": "gsm_audio.monitor (PulseAudio, sortie osmo-gapk du mobile)",
+ "format": "s16le 8000 Hz mono", "debut_utc_epoch": 1794083462.159726984, "fin_utc_epoch": 1794083498.540610611,
+ "appel_utc_epoch": 1794083464.317405894, "raccrochage_utc_epoch": 1794083496.527280038,
+ "cast_t0_utc_epoch": 1794083374.174076515,
+ "voix": {"fichier": "demo2-call-20261107T203102Z.voix.wav", "debut_dans_le_brut_s": 10.026, "fin_dans_le_brut_s": 31.943, "duree_s": 21.917,
+          "debut_utc_epoch": 1794083472.185727, "fin_utc_epoch": 1794083494.102727, "debut_dans_le_cast_s": 98.012,
+          "silencedetect": "-40 dB, 0.5 s, marge 0.2 s"}}

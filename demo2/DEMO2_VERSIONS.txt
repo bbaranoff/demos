@@ -1,0 +1,11 @@
+date_utc:      2026-11-08T18:47:49Z
+image:         calypso-demo2:rec sha256:651d7b4d0f8492078db9342f1691aec3bc86382106a4eaeb26fc585ed39f7061
+image_base:    sha256:282a34e503887ec359d00b50dd5a1d1ce91b203ceaa9cc48433a1a12c5e2e974 (calypso-demo2:c3)
+os:            Ubuntu 22.04.5 LTS
+packages:      asciinema=2.1.0-1 gnuradio=3.10.1.1-2 gr-gsm=1.0.0~20250607.git71e9630-c3 gr-osmosdr=0.2.3-5build2 
+qemu-src:      5bce089b16bcebd40a5cd0202065adf33e4c9a12 (bbaranoff/qemu, tree = archived main, c3 state)
+osmo_egprs:    8303f986bb6320529e80ba4ac522183bb11de493
+firmware:      c2943190c139e2d5bdfcd88b4c6ebdcbd53474b6
+osmocom-bb:    6fef14bc6dbdd0370ce1cfff856fc6b10827db50
+cast sha256:   614e8b5fb040f9d5fe69d731fb18c76d022ca41764c985cdd3a29a2d488c37ec
+audio sha256:  ccb605efceea503bfb0e329f97330f285f0d673ba84b6b6433527bd6cc899bad

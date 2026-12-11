@@ -1,0 +1,116 @@
+Copyright (C) 2010-2015 Andreas Eversberg, Sylvain Munaut, Holger Freyther, Harald Welte
+Contributions by Alex Badea, Pablo Neira, Steve Markgraf and others
+
+License GPLv2+: GNU GPL version 2 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+
+[1;35m<0013> app_mobile.c:295 Mobile '1' initialized, please start phone now![0;m
+<001e> telnet_interface.c:88 Available via telnet 127.0.0.1 4247
+[1;34m<0001> gsm48_rr.c:2878 Changing CCCH_MODE to 2[0;m
+[1;34m<0001> sysinfo.c:860 Now updating previously received SYSTEM INFORMATION 4[0;m
+[1;31m<000e> l1ctl.c:268 LOSS counter for ACCH 31[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 77 bit errors[0;m
+[1;34m<0001> gsm48_rr.c:2688 Complete set of SI5* for BA(1)[0;m
+[1;32m<0005> subscriber.c:324 Updating LOCI on test SIM: not implemented![0;m
+[1;32m<0005> subscriber.c:324 Updating LOCI on test SIM: not implemented![0;m
+[1;31m<000e> l1ctl.c:268 LOSS counter for ACCH 31[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 77 bit errors[0;m
+[1;31m<000e> l1ctl.c:268 LOSS counter for ACCH 30[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 78 bit errors[0;m
+[1;31m<000e> l1ctl.c:268 LOSS counter for ACCH 29[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 76 bit errors[0;m
+[32m<0002> gsm322.c:3822 Event EVENT_REG_SUCCESS unhandled in state A2 on PLMN.[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 64 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 61 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 89 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 62 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 61 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 89 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 50 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 61 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 89 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 50 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 61 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 89 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 64 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 61 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 87 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 62 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 61 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 87 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 50 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 61 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 87 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 50 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 61 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 87 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 64 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 61 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 87 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 62 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 61 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 87 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 50 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 61 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 87 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 50 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 61 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 87 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 64 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 61 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 87 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 62 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 61 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 87 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 50 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 61 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 87 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 50 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 61 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 87 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 64 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 61 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 87 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 62 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 61 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 87 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 50 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 61 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 87 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 50 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 61 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 87 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 64 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 61 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 87 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 62 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 61 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 87 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 50 bit errors[0;m
+[1;31m<000e> l1ctl.c:278 Dropping frame with 94 bit errors[0;m
+[1;34m<0001> gsm48_rr.c:2878 Changing CCCH_MODE to 2[0;m
+[1;34m<0001> sysinfo.c:860 Now updating previously received SYSTEM INFORMATION 4[0;m
+[32m<0002> gsm322.c:3822 Event EVENT_REG_SUCCESS unhandled in state A2 on PLMN.[0;m

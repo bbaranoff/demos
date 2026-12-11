@@ -1,0 +1,1 @@
+gsm-op           UNKNOWN        192.168.2.10/24 fe80::d88a:48ff:fe2e:57b3/64 

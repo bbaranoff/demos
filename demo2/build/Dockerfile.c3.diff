@@ -1,0 +1,237 @@
+--- /home/nirvana/talk/demos/demo2/build/Dockerfile.era	2026-11-08 16:50:39.155429547 +0000
++++ /home/nirvana/talk/demos/demo2/build/Dockerfile.demo2	2026-11-08 16:50:39.181429546 +0000
+@@ -14,7 +14,13 @@
+ # Cette image reste AUTONOME : elle a son propre ENTRYPOINT et start-nitb.sh la
+ # lance seule. Ne pas retirer ses COPY de configs/scripts sous pretexte que
+ # Dockerfile.run les refait : le recouvrement est voulu des deux cotes.
+-FROM ubuntu:22.04 AS osmocom-nitb
++# [c3] base épinglée : dernière image jammy publiée avant le build d'époque (2026-08-18).
++#      Étape certs : seulement le bundle CA, pour que apt parle HTTPS (vérifié) à l'archive datée.
++FROM ubuntu:jammy-20260810@sha256:2edbbc5dc405e9612ba3584ce95480277e3eb374407b5505fe26f17df77c7dbc AS certs
++RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
++
++FROM ubuntu:jammy-20260810@sha256:2edbbc5dc405e9612ba3584ce95480277e3eb374407b5505fe26f17df77c7dbc AS osmocom-nitb
++COPY --from=certs /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+ 
+ # ROOT : ou vivent les sources dans l'image. Chemin FIXE et assume — dans un
+ # conteneur, il n'y a rien a rendre portable.
+@@ -33,12 +39,15 @@
+ # Repli explicite : si le réseau ou GitHub manque à ce moment, on pose un
+ # apt-fast qui appelle apt-get. Le build continue, plus lentement, au lieu
+ # d'échouer sur un outil qui n'est qu'une optimisation.
++# [c3] apt figé : archive Ubuntu datée du build d'époque (osmo_egprs 8303f98, 2026-08-28 20:24 UTC)
++RUN sed -i -E 's#http://(archive|security).ubuntu.com/ubuntu/?#https://snapshot.ubuntu.com/ubuntu/20260828T202404Z/#' /etc/apt/sources.list \
++    && grep -v '^#' /etc/apt/sources.list | grep -q snapshot.ubuntu.com
+ RUN apt-get update && apt-get install -y --no-install-recommends \
+         aria2 curl ca-certificates \
+     && { curl -fsSL -o /usr/local/sbin/apt-fast \
+-            https://raw.githubusercontent.com/ilikenwf/apt-fast/master/apt-fast \
++            https://raw.githubusercontent.com/ilikenwf/apt-fast/1f55b476b568f8589df8c040c2c1afd4a2384c4f/apt-fast \
+          && curl -fsSL -o /etc/apt-fast.conf \
+-            https://raw.githubusercontent.com/ilikenwf/apt-fast/master/apt-fast.conf ; } \
++            https://raw.githubusercontent.com/ilikenwf/apt-fast/1f55b476b568f8589df8c040c2c1afd4a2384c4f/apt-fast.conf ; } \
+     || printf '#!/bin/sh\nexec apt-get "$@"\n' > /usr/local/sbin/apt-fast \
+     && chmod +x /usr/local/sbin/apt-fast \
+     && rm -rf /var/lib/apt/lists/*
+@@ -220,7 +229,7 @@
+ # COPY patches/gapk-pq-alsa-output-probe.patch /tmp/gapk-pq-alsa-output-probe.patch
+ RUN cd ${ROOT} && \
+     git clone https://gitea.osmocom.org/osmocom/gapk osmo-gapk && \
+-    cd osmo-gapk && \
++    cd osmo-gapk && git checkout beabd023aa5827c0e6428850f1f20ac5a7e5bfe5 && \
+     autoreconf -fi && \
+     ./configure --enable-alsa && \
+     make -j$(nproc) && \
+@@ -238,6 +247,7 @@
+ COPY patches/osmocom-bb-osmocon-kc-filter.patch /tmp/osmocom-bb-osmocon-kc-filter.patch
+ RUN cd ${ROOT} && \
+     git clone https://gitea.osmocom.org/phone-side/osmocom-bb && \
++    git -C ${ROOT}/osmocom-bb checkout 6fef14bc6dbdd0370ce1cfff856fc6b10827db50 && \
+     git -C ${ROOT}/osmocom-bb apply /tmp/osmocom-bb-osmocon-kc-filter.patch && \
+     cd osmocom-bb/src && \
+     # Build complet : firmware (layer1.bin/.elf pour Calypso) + outils host
+@@ -265,7 +275,7 @@
+ # cp et PHY_MODE=qemu partirait sans layer1.
+ # (Le `rm -rf /opt/GSM/firmware` qui precedait le clone dans Dockerfile.run est
+ #  supprime : ici le chemin n'existe pas encore, l'instruction etait morte.)
+-RUN git clone https://github.com/bbaranoff/firmware /opt/GSM/firmware
++RUN git clone https://github.com/bbaranoff/firmware /opt/GSM/firmware && git -C /opt/GSM/firmware checkout c2943190c139e2d5bdfcd88b4c6ebdcbd53474b6
+ # [2026-08-28] Les trois `cp` vers /opt/GSM/osmocom-bb/src/target/firmware qui
+ # suivaient sont SUPPRIMES. Ils entretenaient un deuxieme exemplaire du firmware
+ # que plus personne ne lit : depuis la normalisation, environnement/paths.env du
+@@ -282,7 +292,7 @@
+ # Dépendances build : libosmocore, libosmogsm, libosmo-gsup-client
+ RUN cd ${ROOT} && \
+     git clone https://gitea.osmocom.org/themwi/gsup-smsc-proto && \
+-    cd gsup-smsc-proto && \
++    cd gsup-smsc-proto && git checkout cc7933884535a2086774904358336857baf08ae9 && \
+     ./configure --with-osmo=/usr/local && \
+     make -j$(nproc) && \
+     make install && \
+@@ -291,8 +301,9 @@
+ # ── sms-coding-utils : encodage/décodage SMS PDU (GSM 03.40) ──────────────────
+ # sms-encode-text, gen-sms-deliver-pdu, sms-pdu-decode, etc.
+ RUN cd ${ROOT} && \
+-    wget -q https://www.freecalypso.org/pub/GSM/FreeCalypso/sms-coding-utils-latest.tar.bz2 && \
+-    tar xf sms-coding-utils-latest.tar.bz2 && \
++    wget -q https://www.freecalypso.org/pub/GSM/FreeCalypso/sms-coding-utils-r1.tar.bz2 && \
++    echo '008ca3b428f67ce385c5e124f71121534955aee025bd44bf94912f844f52ec53  sms-coding-utils-r1.tar.bz2' | sha256sum -c - && \
++    tar xf sms-coding-utils-r1.tar.bz2 && \
+     cd sms-coding-utils-r1 && \
+     ./configure && \
+     make -j$(nproc) && \
+@@ -329,6 +340,7 @@
+ RUN sed -i 's/^CPUScheduling/#CPUScheduling/g' /lib/systemd/system/osmo-*.service && \
+     sed -i 's/User=osmocom/User=root/g' /lib/systemd/system/osmo-ggsn.service && \
+     sed -i 's/User=osmocom/User=root/g' /lib/systemd/system/osmo-sgsn.service && \
++    sed -i 's/User=osmocom/User=root/g' /lib/systemd/system/osmo-pcu.service && \
+     chmod +x /etc/osmocom/*.sh
+ 
+ # Activation du service et nettoyage
+@@ -432,10 +444,10 @@
+ RUN cd /opt/GSM \
+     && git clone https://github.com/bbaranoff/qemu.git /opt/GSM/qemu-src \
+     && cd /opt/GSM/qemu-src \
+-    && git checkout RELEASE-0.1 \
++    && git checkout 5bce089b16bcebd40a5cd0202065adf33e4c9a12 \
+     && python3 -m venv /root/.venv-qemu \
+     && . /root/.venv-qemu/bin/activate \
+-    && pip install --no-cache-dir tomli \
++    && pip install --no-cache-dir tomli==2.0.1 \
+     && mkdir build && cd build \
+     && ../configure --target-list=arm-softmmu --prefix=/opt/GSM/qemu-install --disable-werror \
+     && make -j$(nproc) \
+@@ -465,42 +477,27 @@
+ # Deps GNU Radio via apt build-dep : on génère les lignes deb-src à partir des
+ # deb, avec TOUS les composants (main restricted universe multiverse — gnuradio
+ # est dans universe), pour chaque suite (jammy, -updates, -security, -backports).
+-RUN sed -nE 's|^deb (http\S+) (\S+) .*|deb-src \1 \2 main restricted universe multiverse|p' \
+-        /etc/apt/sources.list | sort -u > /etc/apt/sources.list.d/deb-src.list \
+-    && apt-get update \
+-    && apt-get build-dep -y gnuradio \
+-    && rm -rf /var/lib/apt/lists/*
+-
+-# On TÉLÉCHARGE et on exécute CE script (le gist, pinné au commit fcdb409).
+-RUN curl -fsSL https://gist.githubusercontent.com/bbaranoff/3683811057933af0954b661821e950d1/raw/fcdb4092483ec383440b67fc002db0c158384bab/build.sh | bash
++# [c3] GNU Radio : paquets natifs Ubuntu 22.04 figés + gr-gsm -c3 (bkerler 71e9630 + patch SCHBSIC)
++#      à la place du gist qui compilait gnuradio maint-3.10, gr-osmosdr et gr-gsm non épinglés.
++#      /root/.env reste le python attendu par qemu-src (run_modules, si_bridge) : venv système.
++COPY c3/gr-gsm_1.0.0~20250607.git71e9630-c3_amd64.deb /tmp/
++RUN apt-get update && apt-get install -y --no-install-recommends \
++        gnuradio=3.10.1.1-2 gr-osmosdr=0.2.3-5build2 python3-matplotlib \
++        /tmp/gr-gsm_1.0.0~20250607.git71e9630-c3_amd64.deb \
++    && apt-mark hold gnuradio gr-osmosdr gr-gsm \
++    && rm -rf /var/lib/apt/lists/* \
++    && python3 -m venv --system-site-packages /root/.env \
++    && for b in /usr/bin/grgsm_*; do ln -sf "$b" /root/.env/bin/; done \
++    && /root/.env/bin/python3 -c 'from gnuradio import gr, gsm; import osmosdr; print("gr-gsm OK", gr.version())'
+ 
+-# ── Patch gr-gsm : le receiver poste le BSIC/FN du SCH (decode_sch) sur le port
+-# `measurements` ET sur stdout ("SCHBSIC <bsic> <fn>"). Le shunt DSP le recoit
+-# (si_bridge.py parse le stdout de grgsm_decode -> UDP 4731 -> feed_sb) et encode
+-# le VRAI BSIC dans dispatch_sb (remplace SHUNT_CANNED_BSIC 63). Applique APRES le
+-# gist (qui clone+build gr-gsm propre), puis recompile/reinstalle dans le venv.
+-# Patch maintenu dans patches/ (regenere a chaque changement gr-gsm).
+-COPY patches/grgsm-receiver-publish-bsic-fn.patch /tmp/grgsm-receiver-publish-bsic-fn.patch
+-RUN git -C /opt/GSM/gr-gsm apply /tmp/grgsm-receiver-publish-bsic-fn.patch \
+-    && cd /opt/GSM/gr-gsm/build \
+-    && make -j"$(nproc)" \
+-    && make install
+-
+-# Dernier maillon de la chaine venv/gr-gsm (ex-Dockerfile.run). Le venv ~/.env
+-# est cree par le gist ci-dessus : ces deux lignes ne peuvent pas remonter plus
+-# haut. matplotlib est consomme par tools/fft_global.sh et tools/matrix.sh.
+ RUN echo 'source ~/.env/bin/activate' >> ~/.bashrc
+-RUN . ~/.env/bin/activate && pip install matplotlib
+ 
+-# ── scripts bridge camping -> /opt/GSM (sinon /opt/GSM/qemu-src/run.sh casse) :
+-# si_bridge.py (full SI set -> 4730 -> shunt feed_si), si_bridge_loop.sh,
+-# record_drain.py (iq_record.fifo -> record.cfile), grgsm_fft_live.py.
+ COPY opt-gsm/. /opt/GSM/
+ 
+ # ── libosmo-dsp (dépendance transceiver/burst_ind) ──────────────────────────
+ RUN cd /opt/GSM \
+     && git clone https://gitea.osmocom.org/sdr/libosmo-dsp.git \
+-    && cd libosmo-dsp \
++    && cd libosmo-dsp && git checkout f6f4d4a47a30cc50b5a27615ab9eec2c58ebbd29 \
+     && autoreconf -fi \
+     && ./configure \
+     && make -j$(nproc) \
+@@ -535,21 +532,23 @@
+ # et surtout PAS la ou Dockerfile.run va faire son `git pull`. Deux arbres, deux
+ # HEAD, un seul utilise. /opt/GSM/osmo_egprs est le chemin nominal, teste en
+ # premier par build-iso.sh l.964 et update.sh l.329.
+-RUN git clone https://github.com/bbaranoff/osmo_egprs /opt/GSM/osmo_egprs && cd /opt/GSM/osmo_egprs && git checkout RELEASE-0.1
++RUN git clone https://github.com/bbaranoff/osmo_egprs /opt/GSM/osmo_egprs && cd /opt/GSM/osmo_egprs && git checkout 8303f986bb6320529e80ba4ac522183bb11de493
+ 
+ # osmocom-bb jolly/testing → transceiver (BTS soft-SDR pour Calypso)
+-RUN git clone --branch jolly/testing --depth 1 \
++RUN git clone --branch jolly/testing \
+         https://gitea.osmocom.org/phone-side/osmocom-bb.git \
+         /opt/GSM/osmocom-bb-transceiver \
++    && git -C /opt/GSM/osmocom-bb-transceiver checkout 9516a0e55f0c1d4a2f3bd875e97f460d7cb8d71a \
+     && cd /opt/GSM/osmocom-bb-transceiver/src \
+     && make HOST_layer23_CONFARGS=--enable-transceiver nofirmware -j$(nproc) \
+     && cp /opt/GSM/osmocom-bb-transceiver/src/host/layer23/src/transceiver/transceiver \
+        /usr/local/bin/transceiver
+ 
+ # osmocom-bb fixeria/burst_ind → ccch_scan / bcch_scan / cell_log
+-RUN git clone --branch fixeria/burst_ind --depth 1 \
++RUN git clone --branch fixeria/burst_ind \
+         https://gitea.osmocom.org/phone-side/osmocom-bb.git \
+         /opt/GSM/osmocom-bb-burst_ind \
++    && git -C /opt/GSM/osmocom-bb-burst_ind checkout 967f71b7d14d74f8558f575f5a00cc7aada38fa2 \
+     && cd /opt/GSM/osmocom-bb-burst_ind/src \
+     && make nofirmware -j$(nproc) \
+     && cp /opt/GSM/osmocom-bb-burst_ind/src/host/layer23/src/misc/ccch_scan \
+@@ -567,7 +566,7 @@
+ # Place EN FIN DE FICHIER a dessein : aucune etape du build ne depend de Node,
+ # et la fin de fichier preserve le cache des couches longues de compilation.
+ # L'ORDRE INTERNE DE CETTE CHAINE EST CONTRAINT — voir les ⚠️ ci-dessous.
+-RUN if [ ! -d "/opt/osmo-egprs-web/" ]; then git clone https://github.com/bbaranoff/osmo-egprs-web /opt/osmo-egprs-web; fi
++RUN if [ ! -d "/opt/osmo-egprs-web/" ]; then git clone https://github.com/bbaranoff/osmo-egprs-web /opt/osmo-egprs-web && git -C /opt/osmo-egprs-web checkout 0884b14e76fc86cc77379bd9a3b30d1c810483c6; fi
+ 
+ # ── Runtime Node.js + service web osmo-egprs-web ──────────────────────────────
+ # Le dashboard /opt/osmo-egprs-web/server.js tourne en mode NATIF (telnet VTY
+@@ -597,7 +596,7 @@
+ RUN ln -sf /etc/systemd/system/osmo-egprs-web.service \
+         /etc/systemd/system/multi-user.target.wants/osmo-egprs-web.service
+ 
+-RUN cd /opt/osmo-egprs-web && git pull
++# [c3] git pull retiré : osmo-egprs-web reste épinglé sur 0884b14
+ 
+ # ── Dashboard web : install-web-service.sh joue AU BOOT ───────────────────────
+ # [2026-08-12] Remplace le geste manuel `bash /opt/osmo-egprs-web/install-web-service.sh`
+@@ -642,6 +641,30 @@
+ # --- Metadonnees de l'image ---------------------------------------------------
+ # Regroupees a la fin : elles decrivent le conteneur qui tournera, pas une etape
+ # de construction. SIGRTMIN+3 est le signal d'arret propre de systemd.
++# [c3] ex-Dockerfile.run (osmocom-run), git pull retirés : tout est épinglé plus haut
++COPY scripts/* /etc/osmocom/
++COPY scripts/entrypoint.sh /scripts/
++COPY configs/*.conf /etc/asterisk/
++COPY configs/*.cfg configs/sms-routing.conf /etc/osmocom/
++COPY configs/mobile.cfg /root/.osmocom/bb/mobile.cfg
++COPY configs/asound.conf /etc/
++ENV PONT_PY=/opt/GSM/osmo_egprs/pont/pont.py
++RUN chmod +x /etc/osmocom/*.sh
++# [c3] 600 : Playback(silence/5) entre Answer() et Playback(demo-echotest). Mesuré : la voie
++#      descendante n'est établie que 2,3 à 3,9 s après le décroché ; sans attente, les deux
++#      premières secondes du message sont perdues avant gsm_audio. Pas de Wait() : il n'émet aucune
++#      trame RTP, et le pont désarme la TCH après 3 s sans bloc descendant (TCH_DL_SILENCE_S).
++#      Le silence joué fait circuler des trames. Gabarit + copie active.
++RUN for f in /opt/GSM/osmo_egprs/configs/extensions.conf /etc/asterisk/extensions.conf; do \
++      sed -i '/^exten => 600,1,NoOp(=== GSM -> ECHO TEST/{n;s/^ same => n,Answer()$/ same => n,Answer()\n same => n,Playback(silence\/5)/}' "$f" \
++      && grep -A2 '^exten => 600,1,NoOp(=== GSM -> ECHO TEST' "$f" | grep -q 'Playback(silence/5)' || exit 1; done
++RUN ln -sf /etc/osmocom/osmo-disclaimer.sh /etc/osmo-disclaimer.sh && \
++    { grep -q '### osmo-disclaimer ###' /root/.bashrc || \
++      printf '%s\n' '' \
++        '### osmo-disclaimer ###' \
++        '[ -z "${OSMO_DISCLAIMER_SHOWN:-}" ] && [ -t 1 ] && . /etc/osmo-disclaimer.sh' \
++        '### end osmo-disclaimer ###' >> /root/.bashrc; }
++
+ STOPSIGNAL SIGRTMIN+3
+-ENTRYPOINT ["/etc/osmocom/entrypoint.sh"]
+-CMD ["/bin/bash"]
++ENTRYPOINT ["/scripts/entrypoint.sh"]
++CMD ["bash"]
