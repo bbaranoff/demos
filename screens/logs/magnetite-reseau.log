@@ -1,0 +1,11 @@
+IMMEDIATE ASSIGNMENT 12 s after QEMU started; MSC:
+    MSISDN: 100102
+    LAC / cell ID: 1 / 6001
+    RAN type: GERAN-A
+    IMSI: 001010001000002
+    TMSI: 1AB10F8F
+    IMEI: 49015420323751
+air : IMMEDIATE ASSIGNMENT (fn=75639) : SDCCH/8 TS1 SS0 pour RA 0x06 -> instance 2
+air : instance 2 : canal dedie libere (plus de burst montant)
+air : IMMEDIATE ASSIGNMENT (fn=86298) : SDCCH/8 TS1 SS0 pour RA 0x0b -> instance 2
+air : instance 2 : canal dedie libere (plus de burst montant)

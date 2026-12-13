@@ -90,7 +90,7 @@ for s in $STEPS; do
     rec-dsp-onoff) say "record: dsp-onoff (the DSP on, off, on: harvard.sh)"; "$D/ti/run.sh" dsp-onoff ;;
     rec-dsp-dump) say "record: dsp-dump (the DSP dumps its ROM, diff with a real phone)"; SANS_RESEAU=1 "$D/ti/run.sh" dsp-dump ;;
     rec-grgsm-iq)  say "record: grgsm-iq (gr-gsm mode, live I/Q)"; "$D/grgsm-iq/run.sh" ;;
-    rec-screens)   say "screens: the phone in its skin"; "$D/screens/c123.sh" rssi ;;
+    rec-screens)   say "screens: the phone in its skin"; "$D/screens/c123.sh" rssi; "$D/screens/c123.sh" magnetite ;;
     rec-uplink)
       # The uplink bonus with no one at the microphone: osmo/hello40c3.wav (the speaker's own "hello 40c3", 1.8 s,
       # from the first live take) is played into the phone's microphone when Asterisk enters Echo()

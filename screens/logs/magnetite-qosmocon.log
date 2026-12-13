@@ -1,0 +1,7 @@
+interface : instance 2 : qosmocon -s /tmp/osmocom_l2_2 -N 0 -D /tmp/calypso_dsp2.sock -n -- -cpu ti925t -drive if=pflash,file=/var/tmp/c123-magnetite.TO768l/flash.img,format=raw
+qosmocon : le téléphone, côté ARM - QEMU Calypso + chargement du firmware, L1CTL sur les sockets osmocom_l2
+qosmocon: perf: SCHED_RR 2 (osmo-banc-perf; BANC_RT=0 for none)
+qosmocon : DSP pris à chaud sur /tmp/calypso_dsp2.sock (dspcon avant ou après ; il vient, part, revient : le firmware redémarre)
+qosmocon : cadencement LOCKSTEP=1 STREAM=1
+qosmocon: QEMU pid 72543 (/usr/local/bin/qemu-system-arm), log qemu.log
+qosmocon: modem pty /dev/pts/35
