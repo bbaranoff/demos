@@ -15,6 +15,7 @@ TALK_DEMOS=${TALK_DEMOS:-$(cd "$HERE/.." && pwd)}
 : "${QOSMO_REF:=5b7e0a2b25ba90c3121cb1a9113cbb9e13d33775}"
 : "${OSMOCOM_BB_REF:=231aca94a2c10e11618408f3a00d11d590d11708}"
 : "${OSMO_PPA_REF:=d5cf34fdbde30ae0b0da809c481eb9301fa4a87c}"      # the published SHA256SUMS of the free ROM
+export C54X_EXE_REF QOSMO_REF OSMOCOM_BB_REF OSMO_PPA_REF
 mp4() { (cd "$HERE" && "$TALK_DEMOS/cast2mp4.sh" casts/rom-libre.cast videos/rom-libre.mp4); }
 [ "${1:-}" = --mp4-only ] && { mp4; exit; }
 need_docker
@@ -29,7 +30,7 @@ docker run --rm -e C54X_EXE_REF -e QOSMO_REF -e OSMOCOM_BB_REF -e OSMO_PPA_REF \
   set -e
   export DEBIAN_FRONTEND=noninteractive TERM=xterm-256color COLUMNS=80 LINES=24
   apt-get update -qq && apt-get install -y -qq --no-install-recommends \
-    build-essential git ca-certificates python3 asciinema binutils-source xz-utils pkg-config \
+    build-essential git ca-certificates python3 asciinema flex bison binutils-source xz-utils pkg-config \
     libosmocore-dev libgsm1-dev >/dev/null
   mkdir -p /w
   asciinema rec -q --cols 80 --rows 24 -c "bash /src/scene.sh; echo exit status \$?" /out/rom-libre.cast </dev/null
