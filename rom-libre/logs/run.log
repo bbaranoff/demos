@@ -1,0 +1,3 @@
+image: ubuntu@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+c54x_exe 4bee001b942c9ca248025fdac59ad151fd3acd2f qosmo 5b7e0a2b25ba90c3121cb1a9113cbb9e13d33775 osmocom-bb 231aca94a2c10e11618408f3a00d11d590d11708 osmo-ppa d5cf34fdbde30ae0b0da809c481eb9301fa4a87c
+debconf: delaying package configuration, since apt-utils is not installed
