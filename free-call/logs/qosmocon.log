@@ -1,0 +1,847 @@
+[1;33mqosmocon : le téléphone, côté ARM - QEMU Calypso + chargement du firmware, L1CTL sur les sockets osmocom_l2[0m
+qosmocon: perf: SCHED_RR 2 (osmo-banc-perf; BANC_RT=0 for none)
+[1;33mqosmocon : commande par défaut - qosmocon -m romload -i 100 /opt/GSM/firmware/board/compal_e88/layer1.highram.bin[0m
+[1;33mqosmocon : DSP pris à chaud sur /tmp/calypso_dsp.sock (dspcon avant ou après ; il vient, part, revient : le firmware redémarre)[0m
+[1;33mqosmocon : cadencement LOCKSTEP=1 STREAM=1[0m
+qosmocon: QEMU pid 22413 (/usr/local/bin/qemu-system-arm), log qemu.log
+qosmocon: modem pty /dev/pts/38
+got 2 bytes from modem, data looks like: 7e 0a  ~.
+got 1 bytes from modem, data looks like: 03  .
+got 1 bytes from modem, data looks like: 53  S
+got 1 bytes from modem, data looks like: 65  e
+got 1 bytes from modem, data looks like: 74  t
+got 1 bytes from modem, data looks like: 74  t
+got 1 bytes from modem, data looks like: 69  i
+got 1 bytes from modem, data looks like: 6e  n
+got 1 bytes from modem, data looks like: 67  g
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 73  s
+got 1 bytes from modem, data looks like: 6f  o
+got 1 bytes from modem, data looks like: 6d  m
+got 1 bytes from modem, data looks like: 65  e
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 64  d
+got 1 bytes from modem, data looks like: 73  s
+got 1 bytes from modem, data looks like: 70  p
+got 1 bytes from modem, data looks like: 5f  _
+got 1 bytes from modem, data looks like: 61  a
+got 1 bytes from modem, data looks like: 70  p
+got 1 bytes from modem, data looks like: 69  i
+got 1 bytes from modem, data looks like: 2e  .
+got 1 bytes from modem, data looks like: 6e  n
+got 1 bytes from modem, data looks like: 64  d
+got 1 bytes from modem, data looks like: 62  b
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 76  v
+got 1 bytes from modem, data looks like: 61  a
+got 1 bytes from modem, data looks like: 6c  l
+got 1 bytes from modem, data looks like: 75  u
+got 1 bytes from modem, data looks like: 65  e
+got 1 bytes from modem, data looks like: 73  s
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 03  .
+got 1 bytes from modem, data looks like: 53  S
+got 1 bytes from modem, data looks like: 65  e
+got 1 bytes from modem, data looks like: 74  t
+got 1 bytes from modem, data looks like: 74  t
+got 1 bytes from modem, data looks like: 69  i
+got 1 bytes from modem, data looks like: 6e  n
+got 1 bytes from modem, data looks like: 67  g
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 41  A
+got 1 bytes from modem, data looks like: 50  P
+got 1 bytes from modem, data looks like: 49  I
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 4e  N
+got 1 bytes from modem, data looks like: 44  D
+got 1 bytes from modem, data looks like: 42  B
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 70  p
+got 1 bytes from modem, data looks like: 61  a
+got 1 bytes from modem, data looks like: 72  r
+got 1 bytes from modem, data looks like: 61  a
+got 1 bytes from modem, data looks like: 6d  m
+got 1 bytes from modem, data looks like: 65  e
+got 1 bytes from modem, data looks like: 74  t
+got 1 bytes from modem, data looks like: 65  e
+got 1 bytes from modem, data looks like: 72  r
+got 1 bytes from modem, data looks like: 73  s
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 03  .
+got 1 bytes from modem, data looks like: 44  D
+got 1 bytes from modem, data looks like: 53  S
+got 1 bytes from modem, data looks like: 50  P
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 44  D
+got 1 bytes from modem, data looks like: 6f  o
+got 1 bytes from modem, data looks like: 77  w
+got 1 bytes from modem, data looks like: 6e  n
+got 1 bytes from modem, data looks like: 6c  l
+got 1 bytes from modem, data looks like: 6f  o
+got 1 bytes from modem, data looks like: 61  a
+got 1 bytes from modem, data looks like: 64  d
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 53  S
+got 1 bytes from modem, data looks like: 74  t
+got 1 bytes from modem, data looks like: 61  a
+got 1 bytes from modem, data looks like: 74  t
+got 1 bytes from modem, data looks like: 75  u
+got 1 bytes from modem, data looks like: 73  s
+got 1 bytes from modem, data looks like: 3a  :
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 78  x
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 31  1
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 03  .
+got 1 bytes from modem, data looks like: 44  D
+got 1 bytes from modem, data looks like: 53  S
+got 1 bytes from modem, data looks like: 50  P
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 41  A
+got 1 bytes from modem, data looks like: 50  P
+got 1 bytes from modem, data looks like: 49  I
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 56  V
+got 1 bytes from modem, data looks like: 65  e
+got 1 bytes from modem, data looks like: 72  r
+got 1 bytes from modem, data looks like: 73  s
+got 1 bytes from modem, data looks like: 69  i
+got 1 bytes from modem, data looks like: 6f  o
+got 1 bytes from modem, data looks like: 6e  n
+got 1 bytes from modem, data looks like: 3a  :
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 78  x
+got 1 bytes from modem, data looks like: 32  2
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 34  4
+got 1 bytes from modem, data looks like: 32  2
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 78  x
+got 1 bytes from modem, data looks like: 31  1
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 66  f
+got 1 bytes from modem, data looks like: 38  8
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 03  .
+got 1 bytes from modem, data looks like: 46  F
+got 1 bytes from modem, data looks like: 69  i
+got 1 bytes from modem, data looks like: 6e  n
+got 1 bytes from modem, data looks like: 69  i
+got 1 bytes from modem, data looks like: 73  s
+got 1 bytes from modem, data looks like: 68  h
+got 1 bytes from modem, data looks like: 69  i
+got 1 bytes from modem, data looks like: 6e  n
+got 1 bytes from modem, data looks like: 67  g
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 64  d
+got 1 bytes from modem, data looks like: 6f  o
+got 1 bytes from modem, data looks like: 77  w
+got 1 bytes from modem, data looks like: 6e  n
+got 1 bytes from modem, data looks like: 6c  l
+got 1 bytes from modem, data looks like: 6f  o
+got 1 bytes from modem, data looks like: 61  a
+got 1 bytes from modem, data looks like: 64  d
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 70  p
+got 1 bytes from modem, data looks like: 68  h
+got 1 bytes from modem, data looks like: 61  a
+got 1 bytes from modem, data looks like: 73  s
+got 1 bytes from modem, data looks like: 65  e
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 03  .
+got 1 bytes from modem, data looks like: 44  D
+got 1 bytes from modem, data looks like: 53  S
+got 1 bytes from modem, data looks like: 50  P
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 44  D
+got 1 bytes from modem, data looks like: 6f  o
+got 1 bytes from modem, data looks like: 77  w
+got 1 bytes from modem, data looks like: 6e  n
+got 1 bytes from modem, data looks like: 6c  l
+got 1 bytes from modem, data looks like: 6f  o
+got 1 bytes from modem, data looks like: 61  a
+got 1 bytes from modem, data looks like: 64  d
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 53  S
+got 1 bytes from modem, data looks like: 74  t
+got 1 bytes from modem, data looks like: 61  a
+got 1 bytes from modem, data looks like: 74  t
+got 1 bytes from modem, data looks like: 75  u
+got 1 bytes from modem, data looks like: 73  s
+got 1 bytes from modem, data looks like: 3a  :
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 78  x
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 32  2
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 03  .
+got 1 bytes from modem, data looks like: 44  D
+got 1 bytes from modem, data looks like: 53  S
+got 1 bytes from modem, data looks like: 50  P
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 41  A
+got 1 bytes from modem, data looks like: 50  P
+got 1 bytes from modem, data looks like: 49  I
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 56  V
+got 1 bytes from modem, data looks like: 65  e
+got 1 bytes from modem, data looks like: 72  r
+got 1 bytes from modem, data looks like: 73  s
+got 1 bytes from modem, data looks like: 69  i
+got 1 bytes from modem, data looks like: 6f  o
+got 1 bytes from modem, data looks like: 6e  n
+got 1 bytes from modem, data looks like: 3a  :
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 78  x
+got 1 bytes from modem, data looks like: 33  3
+got 1 bytes from modem, data looks like: 36  6
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 36  6
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 78  x
+got 1 bytes from modem, data looks like: 66  f
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 30  0
+got 1 bytes from modem, data looks like: 31  1
+got 1 bytes from modem, data looks like: 0a  .
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 05  .
+got 1 bytes from modem, data looks like: 03  .
+got 1 bytes from modem, data looks like: 07  .
+got 1 bytes from modem, data looks like: 7d  }
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 7d  }
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 7d  }
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 7d  }
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 7d  }
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 7d  }
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 7d  }
+got 1 bytes from modem, data looks like: 20   
+got 1 bytes from modem, data looks like: 7e  ~
+got 1 bytes from modem, data looks like: 3e  >
+got 1 bytes from modem, data looks like: 69  i
+Received ident ack from phone, sending parameter sequence
+read_file(/opt/GSM/firmware/board/compal_e88/layer1.highram.bin): file_size=65128, hdr_len=0, dnload_len=65131
+Received parameter ack from phone, starting download
+Block size 1024
+Progress: 1%Progress: 3%Progress: 4%Progress: 6%Progress: 7%Progress: 9%Progress: 11%Progress: 12%Progress: 14%Progress: 15%Progress: 17%Progress: 18%Progress: 20%Progress: 22%Progress: 23%Progress: 25%Progress: 26%Progress: 28%Progress: 29%Progress: 31%Progress: 33%Progress: 34%Progress: 36%Progress: 37%Progress: 39%Progress: 40%Progress: 42%Progress: 44%Progress: 45%Progress: 47%Progress: 48%Progress: 50%Progress: 51%Progress: 53%Progress: 55%Progress: 56%Progress: 58%Progress: 59%Progress: 61%Progress: 62%Progress: 64%Progress: 66%Progress: 67%Progress: 69%Progress: 70%Progress: 72%Progress: 73%Progress: 75%Progress: 77%Progress: 78%Progress: 80%Progress: 81%Progress: 83%Progress: 84%Progress: 86%Progress: 88%Progress: 89%Progress: 91%Progress: 92%Progress: 94%Progress: 95%Progress: 97%Progress: 99%Progress: 100%Finished, sent 64 blocks in total
+Received branch ack, your code is running now!
+L1CTL_RESET_REQ: FULL!L1CTL_RESET_REQ: FULL!L1CTL_PM_REQ start=1 end=1
+PM MEAS: ARFCN=1, 0    dBm at baseband, -138 dBm at RF
+L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
+Starting FCCH RecognitionFB0 (265:7): TOA= 7505, Power= -67dBm, Angle=   -1Hz
+FB1 (275:8): TOA= 8755, Power= -67dBm, Angle=   -1Hz
+  fn_offset=273 (fn=275 + attempt=8 + ntdma = 6)
+  delay=8 (fn_offset=273 + 11 - fn=275 - 1
+  scheduling next FB/SB detection task with delay 8
+=>FB @ FNR 273 fn_offset=273 qbits=4836
+Synchronize_TDMA
+SB2 (554:2): TOA=   23, Power=-138dBm, Angle=    0Hz
+=> SB 0x0059021c: BSIC=7 fn=6600(4/22/21) qbits=0
+Synchronize_TDMA
+=>FB @ FNR 552 fn_offset=6599 qbits=4908
+L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
+Starting FCCH RecognitionFB0 (6947:2): TOA= 1255, Power= -67dBm, Angle=   -1Hz
+FB1 (6957:8): TOA= 8755, Power= -67dBm, Angle=   -1Hz
+  fn_offset=6955 (fn=6957 + attempt=8 + ntdma = 6)
+  delay=8 (fn_offset=6955 + 11 - fn=6957 - 1
+  scheduling next FB/SB detection task with delay 8
+=>FB @ FNR 6955 fn_offset=6955 qbits=4836
+Synchronize_TDMA
+SB1 (13917:1): TOA=   23, Power=-138dBm, Angle=    0Hz
+=> SB 0x01e5021c: BSIC=7 fn=6967(5/25/31) qbits=0
+Synchronize_TDMA
+=>FB @ FNR 13916 fn_offset=6967 qbits=4908
+nb_cmd(0) and rxnb.msg != NULLL1CTL_PARAM_REQ (ta=0, tx_power=14)
+L1CTL_RACH_REQ (ra=0x09, offset=0, combined=1, uic=0xff)
+EMPTY
+L1CTL_PARAM_REQ (ta=0, tx_power=14)
+L1CTL_RACH_REQ (ra=0x01, offset=126, combined=1, uic=0xff)
+L1CTL_RESET_REQ: SCHED!L1CTL_PARAM_REQ (ta=0, tx_power=14)
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DM_EST_REQ (chan_nr=0x41, tsc=7)
+L1CTL_DM_EST_REQ indicates H0 (ARFCN=1)
+L1CTL_DATA_REQ (link_id=0x00)
+ul=008336b4, ul->payload=008336b8, data_ind=008336b8, data_ind->data=008336b8 l3h=008336b8
+L1CTL_DATA_REQ (link_id=0x00)
+ul=00833184, ul->payload=00833188, data_ind=00833188, data_ind->data=00833188 l3h=00833188
+L1CTL_DATA_REQ (link_id=0x00)
+ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportBAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0
+L1CTL_DATA_REQ (link_id=0x00)
+ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
+L1CTL_DATA_REQ (link_id=0x00)
+ul=0083341c, ul->payload=00833420, data_ind=00833420, data_ind->data=00833420 l3h=00833420
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_PARAM_REQ (ta=0, tx_power=15)
+[osmocon] CRYPTO_REQ FILTRE: len=18 algo=1 key_len=8 key=0f63bfcf93b7c800
+[osmocon] Kc ecrit (seq=1 algo=1 cksn=0xff)
+L1CTL_DATA_REQ (link_id=0x00)
+ul=00833184, ul->payload=00833188, data_ind=00833188, data_ind->data=00833188 l3h=00833188
+L1CTL_CRYPTO_REQ (algo=A5/1, len=8)
+L1CTL_DATA_REQ (link_id=0x00)
+ul=00833568, ul->payload=0083356c, data_ind=0083356c, data_ind->data=0083356c l3h=0083356c
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x00)
+ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
+L1CTL_DATA_REQ (link_id=0x00)
+ul=00833568, ul->payload=0083356c, data_ind=0083356c, data_ind->data=0083356c l3h=0083356c
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x00)
+ul=00833184, ul->payload=00833188, data_ind=00833188, data_ind->data=00833188 l3h=00833188
+L1CTL_DATA_REQ (link_id=0x00)
+ul=00833568, ul->payload=0083356c, data_ind=0083356c, data_ind->data=0083356c l3h=0083356c
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DM_REL_REQL1CTL_RESET_REQ: FULL!L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
+Starting FCCH RecognitionFB0 (8273:4): TOA= 3755, Power= -67dBm, Angle=   -1Hz
+FB1 (8283:8): TOA= 8755, Power= -67dBm, Angle=   -1Hz
+  fn_offset=8281 (fn=8283 + attempt=8 + ntdma = 6)
+  delay=8 (fn_offset=8281 + 11 - fn=8283 - 1
+  scheduling next FB/SB detection task with delay 8
+=>FB @ FNR 8281 fn_offset=8281 qbits=4836
+Synchronize_TDMA
+SB1 (16569:1): TOA=   23, Power=-138dBm, Angle=    0Hz
+=> SB 0x0165031c: BSIC=7 fn=8293(6/25/31) qbits=0
+Synchronize_TDMA
+=>FB @ FNR 16568 fn_offset=8293 qbits=4908
+L1CTL_NEIGH_PM_REQ new list with 0 entries
+BAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0
+BAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0
+BAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0
+L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
+Starting FCCH RecognitionEMPTY
+FB0 (11649:10): TOA=11255, Power= -67dBm, Angle=   -1Hz
+FB1 (11659:8): TOA= 8755, Power= -67dBm, Angle=   -1Hz
+  fn_offset=11657 (fn=11659 + attempt=8 + ntdma = 6)
+  delay=8 (fn_offset=11657 + 11 - fn=11659 - 1
+  scheduling next FB/SB detection task with delay 8
+=>FB @ FNR 11657 fn_offset=11657 qbits=4836
+Synchronize_TDMA
+SB1 (23321:1): TOA=   24, Power=-138dBm, Angle=    0Hz
+=> SB 0x0056041c: BSIC=7 fn=11669(8/21/41) qbits=4
+Synchronize_TDMA
+=>FB @ FNR 23320 fn_offset=11669 qbits=4912
+nb_cmd(0) and rxnb.msg != NULLL1CTL_PARAM_REQ (ta=0, tx_power=14)
+L1CTL_RACH_REQ (ra=0xfb, offset=10, combined=1, uic=0xff)
+L1CTL_PARAM_REQ (ta=0, tx_power=14)
+L1CTL_RACH_REQ (ra=0xe4, offset=121, combined=1, uic=0xff)
+L1CTL_RESET_REQ: SCHED!L1CTL_PARAM_REQ (ta=0, tx_power=14)
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DM_EST_REQ (chan_nr=0x41, tsc=7)
+L1CTL_DM_EST_REQ indicates H0 (ARFCN=1)
+L1CTL_DATA_REQ (link_id=0x00)
+ul=00833800, ul->payload=00833804, data_ind=00833804, data_ind->data=00833804 l3h=00833804
+BAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0
+[osmocon] CRYPTO_REQ FILTRE: len=18 algo=1 key_len=8 key=0f63bfcf93b7c800
+[osmocon] Kc ecrit (seq=2 algo=1 cksn=0xff)
+L1CTL_DATA_REQ (link_id=0x00)
+ul=00833184, ul->payload=00833188, data_ind=00833188, data_ind->data=00833188 l3h=00833188
+L1CTL_CRYPTO_REQ (algo=A5/1, len=8)
+L1CTL_DATA_REQ (link_id=0x00)
+ul=0083341c, ul->payload=00833420, data_ind=00833420, data_ind->data=00833420 l3h=00833420
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x00)
+ul=0083341c, ul->payload=00833420, data_ind=00833420, data_ind->data=00833420 l3h=00833420
+L1CTL_DATA_REQ (link_id=0x40)
+[osmocon] CRYPTO_REQ FILTRE: len=18 algo=1 key_len=8 key=0f63bfcf93b7c800
+[osmocon] Kc ecrit (seq=3 algo=1 cksn=0xff)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x00)
+ul=00833184, ul->payload=00833188, data_ind=00833188, data_ind->data=00833188 l3h=00833188
+L1CTL_DM_REL_REQL1CTL_RESET_REQ: SCHED!L1CTL_PARAM_REQ (ta=0, tx_power=14)
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DM_EST_REQ (chan_nr=0x0a, tsc=7)
+L1CTL_DM_EST_REQ indicates H0 (ARFCN=1)
+L1CTL_CRYPTO_REQ (algo=A5/1, len=8)
+L1CTL_DATA_REQ (link_id=0x00)
+ul=00833d30, ul->payload=00833d34, data_ind=00833d34, data_ind->data=00833d34 l3h=00833d34
+L1CTL_DATA_REQ (link_id=0x00)
+ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
+L1CTL_DATA_REQ (link_id=0x00)
+ul=00833184, ul->payload=00833188, data_ind=00833188, data_ind->data=00833188 l3h=00833188
+L1CTL_DATA_REQ (link_id=0x00)
+ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
+L1CTL_TCH_MODE_REQ (tch_mode=0x01 audio_mode=0x05)
+L1CTL_DATA_REQ (link_id=0x00)
+ul=00833568, ul->payload=0083356c, data_ind=0083356c, data_ind->data=0083356c l3h=0083356c
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x00)
+ul=00833184, ul->payload=00833188, data_ind=00833188, data_ind->data=00833188 l3h=00833188
+L1CTL_PARAM_REQ (ta=0, tx_power=15)
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportBAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0
+L1CTL_PARAM_REQ (ta=0, tx_power=16)
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_PARAM_REQ (ta=0, tx_power=17)
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_PARAM_REQ (ta=0, tx_power=18)
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportBAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_PARAM_REQ (ta=0, tx_power=19)
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportBAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportBAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportBAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportBAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x00)
+ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
+L1CTL_DATA_REQ (link_id=0x00)
+ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
+L1CTL_DATA_REQ (link_id=0x00)
+ul=0083341c, ul->payload=00833420, data_ind=00833420, data_ind->data=00833420 l3h=00833420
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportBAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0
+L1CTL_DATA_REQ (link_id=0x00)
+ul=0083341c, ul->payload=00833420, data_ind=00833420, data_ind->data=00833420 l3h=00833420
+L1CTL_DATA_REQ (link_id=0x00)
+ul=00833568, ul->payload=0083356c, data_ind=0083356c, data_ind->data=0083356c l3h=0083356c
+L1CTL_DM_REL_REQL1CTL_RESET_REQ: FULL!L1CTL_RESET_REQ: FULL!L1CTL_PM_REQ start=1 end=1
+PM MEAS: ARFCN=1, 0    dBm at baseband, -138 dBm at RF
+L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
+Starting FCCH RecognitionFB0 (19738:6): TOA= 6255, Power= -67dBm, Angle=   -1Hz
+FB1 (19748:8): TOA= 8755, Power= -67dBm, Angle=   -1Hz
+  fn_offset=19746 (fn=19748 + attempt=8 + ntdma = 6)
+  delay=8 (fn_offset=19746 + 11 - fn=19748 - 1
+  scheduling next FB/SB detection task with delay 8
+=>FB @ FNR 19746 fn_offset=19746 qbits=4836
+Synchronize_TDMA
+SB1 (39499:1): TOA=   24, Power=-138dBm, Angle=    0Hz
+=> SB 0x0061071c: BSIC=7 fn=19758(14/24/21) qbits=4
+Synchronize_TDMA
+=>FB @ FNR 39498 fn_offset=19758 qbits=4912
+L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
+Starting FCCH RecognitionFB0 (20003:2): TOA= 1255, Power= -67dBm, Angle=   -1Hz
+FB1 (20013:8): TOA= 8755, Power= -67dBm, Angle=   -1Hz
+  fn_offset=20011 (fn=20013 + attempt=8 + ntdma = 6)
+  delay=8 (fn_offset=20011 + 11 - fn=20013 - 1
+  scheduling next FB/SB detection task with delay 8
+=>FB @ FNR 20011 fn_offset=20011 qbits=4836
+Synchronize_TDMA
+SB1 (40029:1): TOA=   24, Power=-138dBm, Angle=    0Hz
+=> SB 0x018d071c: BSIC=7 fn=20023(15/ 3/31) qbits=4
+Synchronize_TDMA
+=>FB @ FNR 40028 fn_offset=20023 qbits=4912
+L1CTL_NEIGH_PM_REQ new list with 0 entries
+nb_cmd(0) and rxnb.msg != NULLBAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0
+L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
+Starting FCCH RecognitionFB0 (21727:1): TOA=    5, Power= -67dBm, Angle=   -1Hz
+FB1 (21737:8): TOA= 8755, Power= -67dBm, Angle=   -1Hz
+  fn_offset=21735 (fn=21737 + attempt=8 + ntdma = 6)
+  delay=8 (fn_offset=21735 + 11 - fn=21737 - 1
+  scheduling next FB/SB detection task with delay 8
+=>FB @ FNR 21735 fn_offset=21735 qbits=4836
+Synchronize_TDMA
+SB1 (43477:1): TOA=   24, Power=-138dBm, Angle=    0Hz
+=> SB 0x002d081c: BSIC=7 fn=21747(16/11/21) qbits=4
+Synchronize_TDMA
+=>FB @ FNR 43476 fn_offset=21747 qbits=4912
+L1CTL_PARAM_REQ (ta=0, tx_power=14)
+L1CTL_RACH_REQ (ra=0xf3, offset=4, combined=1, uic=0xff)
+L1CTL_PARAM_REQ (ta=0, tx_power=14)
+L1CTL_RACH_REQ (ra=0xee, offset=123, combined=1, uic=0xff)
+L1CTL_RESET_REQ: SCHED!L1CTL_PARAM_REQ (ta=0, tx_power=14)
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DM_EST_REQ (chan_nr=0x41, tsc=7)
+L1CTL_DM_EST_REQ indicates H0 (ARFCN=1)
+L1CTL_DATA_REQ (link_id=0x00)
+ul=00833800, ul->payload=00833804, data_ind=00833804, data_ind->data=00833804 l3h=00833804
+BAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0
+[osmocon] CRYPTO_REQ FILTRE: len=18 algo=1 key_len=8 key=0f63bfcf93b7c800
+[osmocon] Kc ecrit (seq=4 algo=1 cksn=0xff)
+L1CTL_DATA_REQ (link_id=0x00)
+ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
+L1CTL_CRYPTO_REQ (algo=A5/1, len=8)
+L1CTL_DATA_REQ (link_id=0x00)
+ul=008336b4, ul->payload=008336b8, data_ind=008336b8, data_ind->data=008336b8 l3h=008336b8
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x00)
+ul=00833568, ul->payload=0083356c, data_ind=0083356c, data_ind->data=0083356c l3h=0083356c
+L1CTL_DATA_REQ (link_id=0x40)
+[osmocon] CRYPTO_REQ FILTRE: len=18 algo=1 key_len=8 key=0f63bfcf93b7c800
+[osmocon] Kc ecrit (seq=5 algo=1 cksn=0xff)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x00)
+ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
+L1CTL_DM_REL_REQL1CTL_RESET_REQ: SCHED!L1CTL_PARAM_REQ (ta=0, tx_power=14)
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DM_EST_REQ (chan_nr=0x0a, tsc=7)
+L1CTL_DM_EST_REQ indicates H0 (ARFCN=1)
+L1CTL_CRYPTO_REQ (algo=A5/1, len=8)
+L1CTL_DATA_REQ (link_id=0x00)
+ul=00833e7c, ul->payload=00833e80, data_ind=00833e80, data_ind->data=00833e80 l3h=00833e80
+L1CTL_DATA_REQ (link_id=0x00)
+ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
+L1CTL_DATA_REQ (link_id=0x00)
+ul=00833184, ul->payload=00833188, data_ind=00833188, data_ind->data=00833188 l3h=00833188
+L1CTL_DATA_REQ (link_id=0x00)
+ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
+L1CTL_TCH_MODE_REQ (tch_mode=0x01 audio_mode=0x05)
+L1CTL_DATA_REQ (link_id=0x00)
+ul=00833568, ul->payload=0083356c, data_ind=0083356c, data_ind->data=0083356c l3h=0083356c
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x00)
+ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
+L1CTL_PARAM_REQ (ta=0, tx_power=15)
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportBAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_PARAM_REQ (ta=0, tx_power=16)
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_PARAM_REQ (ta=0, tx_power=17)
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_PARAM_REQ (ta=0, tx_power=18)
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportBAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_PARAM_REQ (ta=0, tx_power=19)
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportBAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportBAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportBAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportBAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x00)
+ul=00833568, ul->payload=0083356c, data_ind=0083356c, data_ind->data=0083356c l3h=0083356c
+BAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0
+L1CTL_DATA_REQ (link_id=0x00)
+ul=0083341c, ul->payload=00833420, data_ind=00833420, data_ind->data=00833420 l3h=00833420
+L1CTL_DATA_REQ (link_id=0x00)
+ul=00833568, ul->payload=0083356c, data_ind=0083356c, data_ind->data=0083356c l3h=0083356c
+L1CTL_DATA_REQ (link_id=0x40)
+updating measurement reportL1CTL_DATA_REQ (link_id=0x00)
+ul=008332d0, ul->payload=008332d4, data_ind=008332d4, data_ind->data=008332d4 l3h=008332d4
+L1CTL_DATA_REQ (link_id=0x00)
+ul=008336b4, ul->payload=008336b8, data_ind=008336b8, data_ind->data=008336b8 l3h=008336b8
+L1CTL_DM_REL_REQL1CTL_RESET_REQ: FULL!L1CTL_RESET_REQ: FULL!L1CTL_PM_REQ start=1 end=1
+PM MEAS: ARFCN=1, 0    dBm at baseband, -138 dBm at RF
+L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
+Starting FCCH RecognitionFB0 (29825:5): TOA= 5005, Power= -67dBm, Angle=   -1Hz
+FB1 (29836:9): TOA=10005, Power= -67dBm, Angle=   -1Hz
+  fn_offset=29834 (fn=29836 + attempt=9 + ntdma = 7)
+  delay=8 (fn_offset=29834 + 11 - fn=29836 - 1
+  scheduling next FB/SB detection task with delay 8
+=>FB @ FNR 29834 fn_offset=29834 qbits=4836
+Synchronize_TDMA
+SB1 (59674:1): TOA=   23, Power=-138dBm, Angle=    0Hz
+=> SB 0x01600b1c: BSIC=7 fn=29846(22/24/11) qbits=0
+Synchronize_TDMA
+=>FB @ FNR 59673 fn_offset=29846 qbits=4908
+L1CTL_RESET_REQ: FULL!L1CTL_FBSB_REQ (arfcn=1, flags=0x7)
+Starting FCCH RecognitionFB0 (30203:2): TOA= 1255, Power= -67dBm, Angle=   -1Hz
+FB1 (30213:8): TOA= 8755, Power= -67dBm, Angle=   -1Hz
+  fn_offset=30211 (fn=30213 + attempt=8 + ntdma = 6)
+  delay=8 (fn_offset=30211 + 11 - fn=30213 - 1
+  scheduling next FB/SB detection task with delay 8
+=>FB @ FNR 30211 fn_offset=30211 qbits=4836
+Synchronize_TDMA
+SB1 (60429:1): TOA=   23, Power=-138dBm, Angle=    0Hz
+=> SB 0x012d0b1c: BSIC=7 fn=30223(22/11/31) qbits=0
+Synchronize_TDMA
+=>FB @ FNR 60428 fn_offset=30223 qbits=4908
+L1CTL_NEIGH_PM_REQ new list with 0 entries
+nb_cmd(0) and rxnb.msg != NULLBAT-ADC:   0   0   0   0   0   0   0   0  
+	Charger at 0 mV.
+	Battery at 0 mV.
+	Charging at 0 mA.
+	Battery capacity is 0%.
+	Battery range is 3199..3999 mV.
+	Battery full at 468 LSB .. full at 585 LSB
+	Charging at 239 LSB (204 mA).
+	BCICTL2=0x000
+	battery-info.flags=0x00000000
+	bat_compal_e88_chg_state=0

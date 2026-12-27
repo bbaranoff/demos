@@ -1,0 +1,8 @@
+[vsp-audio] gsm_mic.monitor -> /dev/shm/calypso_pcm_ul ; /dev/shm/calypso_pcm_dl -> gsm_audio ; gigue 480 echantillons
+[vsp-audio] micro reel : alsa_input.pci-0000_03_00.6.HiFi__hw_acp__source -> gsm_mic (sourdine levee, volume 25% si a 0)
+[vsp-audio] haut-parleur : [vsp-audio] pacat --playback --device=gsm_audio --format=s16le --rate=8000 --channels=1 --raw --latency-msec=60micro :
+ parec --device=gsm_mic.monitor --format=s16le --rate=8000 --channels=1 --raw --latency-msec=20
+[vsp-audio] DL : 9304 echantillons du DSP, 231229 de silence, 0 jetes (retard), tuyau vers pacat <= 53 ms (cible 150 ms) en 30 s
+[vsp-audio] DL : 240037 echantillons du DSP, 27 de silence, 0 jetes (retard), tuyau vers pacat <= 57 ms (cible 150 ms) en 30 s
+[vsp-audio] DL : 240074 echantillons du DSP, 2 de silence, 0 jetes (retard), tuyau vers pacat <= 57 ms (cible 150 ms) en 30 s
+[vsp-audio] DL : 240037 echantillons du DSP, 3 de silence, 0 jetes (retard), tuyau vers pacat <= 57 ms (cible 150 ms) en 30 s

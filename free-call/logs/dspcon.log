@@ -1,0 +1,1027 @@
+  PROM0  prog  0x07000   28672 words
+  PROM1  prog  0x18000       0 words
+  PROM2  prog  0x28000       0 words
+  PROM3  prog  0x38000       0 words
+  DROM   data  0x09000       0 words
+  PDROM  data  0x0e000    8192 words
+  PDROM  prog  0x0e000    8192 words
+  Regs   mmr                -1 words
+7 sections loaded, reset...
+pont : waiting for the ARM on /tmp/calypso_dsp.sock (API RAM: /dev/shm/calypso_api_ram)
+       QEMU side: CALYPSO_DSP_EXTERN=1 qemu-system-arm -M calypso ...
+dspcon: DSP ready on /tmp/calypso_dsp.sock (c54x_exe pid 22346, ROM /opt/GSM/c54x_exe/rom-libre/images)
+pont : ARM connected, API RAM 32768 words, 1560184 insn/frame
+[1;33mdspcon: synchronised on qosmocon (ARM connected)[0m
+  [rom-ul] uplink xCCH bursts from the ROM (0x3f8a) -> /dev/shm/calypso_xcch_ul_rom: active
+  [rom-tx] final uplink burst from the ROM (TSP script 0x3cbb) -> /dev/shm/calypso_tx_rom: active
+  [a5-arm] tick=0 d_a5mode=8256 a_kc=10f8 32e1 f000 0065
+  [montant] dedicated channel (side-band seq=8): released TS0 SDCCH/4 SS=0
+  [a_cd-idle] tick=0 fn_bts=0 p51=0 FIRE KO L2=80 33 3f ec | ok=0 ko=1
+  [montant] RACH published on the d_task_ra edge
+  [montant] back to clear (seq=1)
+  [a5-arm] tick=0 d_a5mode=0 a_kc=0000 0000 0000 0000
+pont : RESET #1 (DL_STATUS=0x0000) fn=0 pc=0xff80
+  [a5-arm] tick=0 d_a5mode=8256 a_kc=10f8 32e1 f000 0065
+  [a_cd] fn=0 p51=0 p102=0 state=f074 FIRE KO L2=80 33 3f ec | ok=0 ko=1
+  [voc] vocodeur FR natif (libgsm)
+  [vsp] voice port SP0 modelled (CALYPSO_VSP=1): DRR 0x20 <- /dev/shm/calypso_pcm_ul, DXR 0x21 -> /dev/shm/calypso_pcm_dl, IRQ 20
+  [a5-arm] tick=0 d_a5mode=0 a_kc=10f8 32e1 f000 0065
+pont : DSP booted (first IDLE) fn=0 insn=236966
+  fn=212     page=0 insn=1147    IDLE   d_fb_det=0     a_sch=0000 0000 0000 0000 sync=10f8 2039 f000  | frames=217 irq=1 iq=0
+  [sch-ctl] SCH fn=6600 (T1=4 T2=22 T3=21) flux fn=6600 ecart=0 (#1)
+  [ul-dedie] first ALLC task (tick 317): probing the uplink over 300 frames
+  [ul-dedie] tick=317 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=0 u=0 a_cu[0]=0002
+  [ul-dedie] tick=318 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=319 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=320 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=321 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=322 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=323 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=324 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=325 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=326 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=327 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=328 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=329 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=330 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=331 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=332 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=333 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=334 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=335 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=336 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=337 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=338 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=339 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=340 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=341 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=342 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=343 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=344 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=345 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=346 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=347 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=348 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=349 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=350 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=351 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=352 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=353 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=354 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=355 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=356 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=357 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=358 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=359 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=360 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=361 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=362 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=363 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=364 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=365 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=366 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=367 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=368 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=369 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=370 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=371 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=372 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=373 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=374 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=375 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=376 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=377 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=378 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=379 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=380 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=381 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=382 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=383 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=384 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=385 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=386 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=387 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=388 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=389 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=390 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=391 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=392 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=393 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=394 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=395 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=396 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=397 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=398 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=399 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=400 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=401 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=402 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=403 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=404 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=405 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=406 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=407 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=408 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=409 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=410 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=411 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=412 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=413 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=414 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=415 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=416 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=417 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=418 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=419 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=420 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=421 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=422 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=423 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=424 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=425 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=426 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=427 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=428 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=429 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  fn=429     page=1 insn=1118    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=434 irq=1 iq=0
+  [ul-dedie] tick=430 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=431 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=432 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=433 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=434 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=435 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=436 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=437 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=438 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=439 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=440 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=441 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=442 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=443 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=444 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=445 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=446 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=447 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=448 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=449 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=450 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=451 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=452 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=453 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=454 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=455 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=456 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=457 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=458 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=459 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=460 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=461 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=462 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=463 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=464 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=465 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=466 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=467 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=468 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=469 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=470 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=471 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=472 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=473 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=474 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=475 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=476 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=477 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=478 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=479 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=480 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=481 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=482 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=483 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=484 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=485 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=486 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=487 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=488 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=489 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=490 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=491 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=492 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=493 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=494 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=495 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=496 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=497 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=498 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=499 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=500 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=501 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=502 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=503 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=504 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=505 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=506 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=507 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=508 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=509 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=510 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=511 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=512 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=513 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=514 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=515 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=516 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=517 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=518 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=519 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=520 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=521 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=522 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=523 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=524 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=525 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=526 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=527 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=528 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=529 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=530 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=531 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=532 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=533 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=534 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=535 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=536 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=537 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=538 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=539 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=540 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=541 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=542 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=543 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=544 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=545 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=546 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=547 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=548 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=549 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=550 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=551 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=552 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=553 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=554 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=555 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=556 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=557 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=558 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=559 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=560 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=561 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=562 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=563 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=564 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=565 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=566 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=567 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=568 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=569 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=570 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=571 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=572 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=573 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=574 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=575 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=576 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=577 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=578 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=579 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=580 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=581 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=582 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=583 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=584 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=585 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=586 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=587 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=588 dsp_page=0002 pg=0 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=589 dsp_page=0003 pg=1 W0 d=24 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=590 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=591 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=592 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=593 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=594 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=595 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=596 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=597 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=598 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=599 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=600 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=601 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=602 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=603 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=604 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=605 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=606 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=607 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=608 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=609 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=610 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=611 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=612 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=613 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=614 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=615 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  [ul-dedie] tick=616 dsp_page=0003 pg=1 W0 d=0 u=0 W1 d=24 u=0 a_cu[0]=0002
+  fn=646     page=0 insn=1147    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=651 irq=1 iq=0
+  [sch-ctl] SCH fn=6967 (T1=5 T2=25 T3=31) flux fn=6966 ecart=1 (#2)
+  [bsp-off] tick=654 stream offset 6314 -> 6315
+  [montant] RACH ra=0x09 bsic=7 fn=688 -> /dev/shm/calypso_rach
+  [montant]   trigger: d_task_ra=RACH_DSP_TASK (task_ra=0x000a d_rach=0x091c)
+  [montant] d_task_ra left to the ROM: it encodes the access burst (MONTANT_EFFACE_TASK_RA=1 for the old behaviour)
+  [rom-tx] #1 tick=689 fn=7004 (a_a5fn) RACH offset=8 @3cc1: 00111010...
+  [a_cd-idle] tick=828 fn_bts=7143 p51=3 FIRE KO L2=5c 62 ca 9e | ok=27 ko=2
+pont : dedicated channel armed: TS1 SDCCH/8 SS=0
+  [montant] dedicated channel (side-band seq=1): armed TS1 SDCCH/8 SS=0
+  [a_cd+] tick=830 fn_bts=7145 p51=5 FIRE KO L2=5c 62 ca 9e 70 3b
+  [a_cd] fn=830 p51=14 p102=14 state=8040 FIRE KO L2=5c 62 ca 9e | ok=0 ko=2
+  [montant] SDCCH UL fn=839 task=0x000c L2=01 3f 49 05 08 70 00 f1 10 ff fe 33 08 09 10 10 00 10 00 00 10 2b 2b
+  [rom-tx] #2 tick=840 fn=7155 (a_a5fn) NB TSC7 offset=8 @3cc1: 00010000...
+  [rom-tx] #3 tick=841 fn=7156 (a_a5fn) NB TSC7 offset=8 @3cc1: 00010001...
+  [rom-tx] #4 tick=842 fn=7157 (a_a5fn) NB TSC7 offset=8 @3cc1: 00000110...
+  [rom-ul] block 1 published (fn burst0=840, L2=01 3f 49..)
+  [rom-tx] #5 tick=843 fn=7158 (a_a5fn) NB TSC7 offset=8 @3cc1: 00001110...
+  [a_cd+] tick=860 fn_bts=7175 p51=35 ok L2=0e 00 03 03 2d 06
+  [a_cd] fn=860 p51=44 p102=44 state=8000 ok L2=0e 00 03 03 | ok=1 ko=2
+  fn=863     page=0 insn=1073    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=868 irq=1 iq=0
+  [montant] SDCCH UL fn=871 task=0x000c L2=0e 00 01 03 49 06 15 00 40 01 c0 00 00 00 00 00 00 00 00 00 00 00 00
+  [rom-tx] #6 tick=872 fn=7187 (a_a5fn) NB TSC7 offset=8 @3cc1: 00000100...
+  [rom-ul] block 2 published (fn burst0=872, L2=0e 00 01..)
+  [a_cd+] tick=879 fn_bts=7194 p51=3 ok L2=03 03 01 2b 2b 2b
+  [a_cd] fn=879 p51=12 p102=63 state=8000 ok L2=03 03 01 2b | ok=2 ko=2
+  [rom-ul] block 3 published (fn burst0=891, L2=01 03 01..)
+  [a_cd+] tick=930 fn_bts=7245 p51=3 ok L2=01 73 49 05 08 70
+  [a_cd] fn=930 p51=12 p102=12 state=8000 ok L2=01 73 49 05 | ok=3 ko=2
+  [rom-ul] block 4 published (fn burst0=942, L2=01 03 01..)
+  [a_cd+] tick=962 fn_bts=7277 p51=35 ok L2=0e 00 03 03 49 06
+  [a_cd] fn=962 p51=44 p102=44 state=8000 ok L2=0e 00 03 03 | ok=4 ko=2
+  [montant] SDCCH UL fn=973 task=0x000c L2=0e 00 01 03 49 06 15 00 40 01 c0 00 00 00 00 00 00 00 00 00 00 00 00
+  [a_cd+] tick=981 fn_bts=7296 p51=3 ok L2=03 00 0d 05 18 03
+  [a_cd] fn=981 p51=12 p102=63 state=8000 ok L2=03 00 0d 05 | ok=5 ko=2
+  [montant] SDCCH UL fn=992 task=0x000c L2=03 21 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
+  [a_cd+] tick=1032 fn_bts=7347 p51=3 ok L2=03 03 01 2b 2b 2b
+  [a_cd] fn=1032 p51=12 p102=12 state=8000 ok L2=03 03 01 2b | ok=6 ko=2
+  [montant] SDCCH UL fn=1043 task=0x000c L2=01 20 31 05 59 09 33 85 29 05 40 49 82 89 f0 2b 2b 2b 2b 2b 2b 2b 2b
+  [a_cd+] tick=1064 fn_bts=7379 p51=35 ok L2=0e 00 03 03 2d 06
+  [a_cd] fn=1064 p51=44 p102=44 state=8000 ok L2=0e 00 03 03 | ok=7 ko=2
+  [montant] SDCCH UL fn=1075 task=0x000c L2=0e 00 01 03 49 06 15 80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  fn=1080    page=1 insn=38319   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=1085 irq=1 iq=0
+  [a_cd+] tick=1083 fn_bts=7398 p51=3 ok L2=03 03 01 2b 2b 2b
+  [a_cd] fn=1083 p51=12 p102=63 state=8000 ok L2=03 03 01 2b | ok=8 ko=2
+  [a_cd+] tick=1134 fn_bts=7449 p51=3 ok L2=01 21 01 2b 2b 2b
+  [a_cd] fn=1134 p51=12 p102=12 state=8000 ok L2=01 21 01 2b | ok=9 ko=2
+  [a_cd+] tick=1166 fn_bts=7481 p51=35 ok L2=0e 00 03 03 49 06
+  [a_cd] fn=1166 p51=44 p102=44 state=8000 ok L2=0e 00 03 03 | ok=10 ko=2
+  [montant] SDCCH UL fn=1177 task=0x000c L2=0e 00 01 03 49 06 15 80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  [a_cd+] tick=1185 fn_bts=7500 p51=3 ok L2=03 22 4d 05 12 00
+  [a_cd] fn=1185 p51=12 p102=63 state=8000 ok L2=03 22 4d 05 | ok=11 ko=2
+  [montant] SDCCH UL fn=1196 task=0x000c L2=03 41 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
+  [a_cd+] tick=1236 fn_bts=7551 p51=3 ok L2=03 03 01 2b 2b 2b
+  [a_cd] fn=1236 p51=12 p102=12 state=8000 ok L2=03 03 01 2b | ok=12 ko=2
+  [montant] SDCCH UL fn=1247 task=0x000c L2=01 42 19 05 14 0e 8f 7a 13 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
+  [a_cd+] tick=1268 fn_bts=7583 p51=35 ok L2=0e 00 03 03 2d 06
+  [a_cd] fn=1268 p51=44 p102=44 state=8000 ok L2=0e 00 03 03 | ok=13 ko=2
+  [montant] SDCCH UL fn=1279 task=0x000c L2=0e 00 01 03 49 06 15 80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  [a_cd+] tick=1287 fn_bts=7602 p51=3 ok L2=03 03 01 2b 2b 2b
+  [a_cd] fn=1287 p51=12 p102=63 state=8000 ok L2=03 03 01 2b | ok=14 ko=2
+  fn=1297    page=0 insn=1073    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=1302 irq=1 iq=0
+  [a_cd+] tick=1338 fn_bts=7653 p51=3 ok L2=01 41 01 2b 2b 2b
+  [a_cd] fn=1338 p51=12 p102=12 state=8000 ok L2=01 41 01 2b | ok=15 ko=2
+  [a_cd+] tick=1370 fn_bts=7685 p51=35 ok L2=0f 00 03 03 49 06
+  [a_cd] fn=1370 p51=44 p102=44 state=8000 ok L2=0f 00 03 03 | ok=16 ko=2
+  [montant] SDCCH UL fn=1381 task=0x000c L2=0e 00 01 03 49 06 15 80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  [a_cd+] tick=1389 fn_bts=7704 p51=3 ok L2=03 44 0d 06 35 11
+  [a_cd] fn=1389 p51=12 p102=63 state=8000 ok L2=03 44 0d 06 | ok=17 ko=2
+  [a5-arm] tick=1391 d_a5mode=1 a_kc=c800 93b7 bfcf 0f63
+  [cle-tchf] A5/1 key 0f63bfcf93b7c800
+  [montant] ciphering A5/1: Kc published to /dev/shm/calypso_kc_l1 (seq=2)
+  [montant] SDCCH UL fn=1400 task=0x000c L2=03 61 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
+  [a5-trace] new Kc 0f63bfcf93b7c800 A5/1 COUNT fn=7716 bts=7716 d=0 (calc 0)
+  [a5-ul] 1 NB : fn-COUNT -3:0 -2:0 -1:0 0:1 +1:0 +2:0 +3:0 hors:0 | datation hors a_a5fn:0 (derniere src=1 e=0)
+  [a5] flux a 7751 trames du COUNT du firmware : keystream descendant pris sur fn 7751
+  [a_cd+] tick=1440 fn_bts=7755 p51=3 FIRE KO L2=a5 30 90 d6 8b 25
+  [a_cd] fn=1440 p51=12 p102=12 state=8040 FIRE KO L2=a5 30 90 d6 | ok=17 ko=3
+  [montant] SDCCH UL fn=1451 task=0x000c L2=01 64 35 06 32 17 09 33 85 29 05 40 49 82 89 f0 2b 2b 2b 2b 2b 2b 2b
+  [a_cd+] tick=1472 fn_bts=7787 p51=35 FIRE KO L2=f3 f2 fd d5 aa 33
+  [a_cd] fn=1472 p51=44 p102=44 state=8040 FIRE KO L2=f3 f2 fd d5 | ok=17 ko=4
+  [montant] SDCCH UL fn=1483 task=0x000c L2=0f 00 01 03 49 06 15 80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  [a_cd+] tick=1491 fn_bts=7806 p51=3 ok L2=03 03 01 2b 2b 2b
+  [a_cd] fn=1491 p51=12 p102=63 state=8000 ok L2=03 03 01 2b | ok=18 ko=4
+  fn=1514    page=0 insn=1073    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=1519 irq=1 iq=0
+  [a5] flux a 7853 trames du COUNT du firmware : keystream descendant pris sur fn 7853
+  [a_cd+] tick=1542 fn_bts=7857 p51=3 ok L2=01 61 01 2b 2b 2b
+  [a_cd] fn=1542 p51=12 p102=12 state=8000 ok L2=01 61 01 2b | ok=19 ko=4
+  [a_cd+] tick=1574 fn_bts=7889 p51=35 ok L2=0f 00 03 03 49 06
+  [a_cd] fn=1574 p51=44 p102=44 state=8000 ok L2=0f 00 03 03 | ok=20 ko=4
+  [montant] SDCCH UL fn=1585 task=0x000c L2=0f 00 01 03 49 06 15 80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  [a_cd+] tick=1593 fn_bts=7908 p51=3 ok L2=03 66 39 05 02 00
+  [a_cd] fn=1593 p51=12 p102=63 state=8000 ok L2=03 66 39 05 | ok=21 ko=4
+  [montant] SDCCH UL fn=1604 task=0x000c L2=03 81 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
+  [a5] flux a 7955 trames du COUNT du firmware : keystream descendant pris sur fn 7955
+  [a_cd+] tick=1644 fn_bts=7959 p51=3 ok L2=03 03 01 2b 2b 2b
+  [a_cd] fn=1644 p51=12 p102=12 state=8000 ok L2=03 03 01 2b | ok=22 ko=4
+  [montant] SDCCH UL fn=1655 task=0x000c L2=01 86 09 05 5b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
+  [a_cd+] tick=1676 fn_bts=7991 p51=35 ok L2=0f 00 03 03 2d 06
+  [a_cd] fn=1676 p51=44 p102=44 state=8000 ok L2=0f 00 03 03 | ok=23 ko=4
+  [montant] SDCCH UL fn=1687 task=0x000c L2=0f 00 01 03 49 06 15 80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  [a_cd+] tick=1695 fn_bts=8010 p51=3 ok L2=03 03 01 2b 2b 2b
+  [a_cd] fn=1695 p51=12 p102=63 state=8000 ok L2=03 03 01 2b | ok=24 ko=4
+  fn=1731    page=0 insn=1073    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=1736 irq=1 iq=0
+  [a5] flux a 8057 trames du COUNT du firmware : keystream descendant pris sur fn 8057
+  [a_cd+] tick=1746 fn_bts=8061 p51=3 ok L2=01 81 01 2b 2b 2b
+  [a_cd] fn=1746 p51=12 p102=12 state=8000 ok L2=01 81 01 2b | ok=25 ko=4
+  [a_cd+] tick=1778 fn_bts=8093 p51=35 FIRE KO L2=86 e4 88 0c 41 98
+  [a_cd] fn=1778 p51=44 p102=44 state=8040 FIRE KO L2=86 e4 88 0c | ok=25 ko=5
+  [montant] SDCCH UL fn=1789 task=0x000c L2=0f 00 01 03 49 06 15 80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  [a_cd+] tick=1797 fn_bts=8112 p51=3 ok L2=03 88 0d 06 0d 00
+  [a_cd] fn=1797 p51=12 p102=63 state=8000 ok L2=03 88 0d 06 | ok=26 ko=5
+  [montant] SDCCH UL fn=1808 task=0x000c L2=03 a1 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
+  [a5] flux a 8159 trames du COUNT du firmware : keystream descendant pris sur fn 8159
+  [a_cd+] tick=1848 fn_bts=8163 p51=3 ok L2=03 03 01 2b 2b 2b
+  [a_cd] fn=1848 p51=12 p102=12 state=8000 ok L2=03 03 01 2b | ok=27 ko=5
+  [a_cd+] tick=1880 fn_bts=8195 p51=35 FIRE KO L2=bd 83 cf 7b 90 cb
+  [a_cd] fn=1880 p51=44 p102=44 state=8040 FIRE KO L2=bd 83 cf 7b | ok=27 ko=6
+  [a_cd+] tick=1899 fn_bts=8214 p51=3 ok L2=03 03 01 2b 2b 2b
+  [a_cd] fn=1899 p51=12 p102=63 state=8000 ok L2=03 03 01 2b | ok=28 ko=6
+  [a5] flux a 8261 trames du COUNT du firmware : keystream descendant pris sur fn 8261
+  fn=1948    page=1 insn=40447   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=1953 irq=1 iq=0
+  [a_cd+] tick=1950 fn_bts=8265 p51=3 ok L2=01 73 01 2b 2b 2b
+  [a_cd] fn=1950 p51=12 p102=12 state=8000 ok L2=01 73 01 2b | ok=29 ko=6
+  [a5-arm] tick=1952 d_a5mode=0 a_kc=c800 93b7 bfcf 0f63
+  [montant] FB task posted: the mobile is searching for sync, dedicated channel released (TS0 returned to FCCH/SCH)
+  [montant] back to clear (seq=3)
+  [sch-ctl] SCH fn=8293 (T1=6 T2=25 T3=31) flux fn=8292 ecart=1 (#3)
+  [bsp-off] tick=1979 stream offset 6315 -> 6316
+  [bsp-off] tick=1988 stream offset 6316 -> 6317
+  [bsp-cale] tick=1998 firmware reads fn=8315, stream was at 8316: moved by -1 (#1)
+  [bsp-off] tick=1999 stream offset 6317 -> 6316
+  [a_cd+] tick=2002 fn_bts=8318 p51=5 ok L2=31 06 1c 00 f1 10
+  [a_cd] fn=2002 p51=13 p102=64 state=8000 ok L2=31 06 1c 00 | ok=30 ko=6
+  [a_cd+] tick=2006 fn_bts=8322 p51=9 ok L2=03 03 01 2b 2b 2b
+  [a_cd] fn=2006 p51=17 p102=68 state=8000 ok L2=03 03 01 2b | ok=31 ko=6
+  [a_cd+] tick=2012 fn_bts=8328 p51=15 ok L2=15 06 21 00 01 f0
+  [a_cd] fn=2012 p51=23 p102=74 state=8000 ok L2=15 06 21 00 | ok=32 ko=6
+  [montant] dedicated channel (side-band seq=2): released TS0 SDCCH/4 SS=0
+pont : dedicated channel released: TS0 SDCCH/8 SS=0
+  fn=2165    page=1 insn=92009   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=2170 irq=1 iq=0
+  fn=2382    page=0 insn=1147    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=2387 irq=1 iq=0
+  fn=2599    page=0 insn=1147    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=2604 irq=1 iq=0
+  fn=2816    page=1 insn=38631   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=2821 irq=1 iq=0
+  fn=3033    page=1 insn=38367   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=3038 irq=1 iq=0
+  fn=3250    page=1 insn=1118    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=3255 irq=1 iq=0
+  fn=3467    page=1 insn=1147    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=3472 irq=1 iq=0
+  fn=3684    page=1 insn=38415   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=3689 irq=1 iq=0
+  fn=3901    page=1 insn=38871   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=3906 irq=1 iq=0
+  fn=4118    page=1 insn=1271    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=4123 irq=1 iq=0
+  fn=4335    page=0 insn=1147    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=4340 irq=1 iq=0
+  fn=4552    page=1 insn=90151   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=4557 irq=1 iq=0
+  fn=4769    page=1 insn=38367   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=4774 irq=1 iq=0
+  [a_cd-idle] tick=4913 fn_bts=11229 p51=9 ok L2=03 03 01 2b | ok=198 ko=2
+  fn=4986    page=0 insn=1147    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=4991 irq=1 iq=0
+  fn=5203    page=1 insn=1147    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=5208 irq=1 iq=0
+  [bsp-off] tick=5354 stream offset 6316 -> 6317
+  [montant] RACH ra=0xfb bsic=7 fn=5388 -> /dev/shm/calypso_rach
+  [montant]   trigger: d_task_ra=RACH_DSP_TASK (task_ra=0x000a d_rach=0xfb1c)
+  [rom-tx] #134 tick=5389 fn=11706 (tick+dec) RACH offset=8 @3cc1: 00111010...
+  fn=5420    page=0 insn=38869   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=5425 irq=1 iq=0
+  [a_cd-idle] tick=5448 fn_bts=11765 p51=35 FIRE KO L2=ac 0b 36 4e | ok=229 ko=3
+pont : dedicated channel armed: TS1 SDCCH/8 SS=0
+  [montant] dedicated channel (side-band seq=3): armed TS1 SDCCH/8 SS=0
+  [a_cd+] tick=5450 fn_bts=11767 p51=37 FIRE KO L2=ac 0b 36 4e d5 3c
+  [a_cd] fn=5450 p51=44 p102=44 state=8040 FIRE KO L2=ac 0b 36 4e | ok=32 ko=7
+  [a_cd+] tick=5467 fn_bts=11784 p51=3 ok L2=03 03 01 2b 2b 2b
+  [a_cd] fn=5467 p51=10 p102=61 state=8000 ok L2=03 03 01 2b | ok=33 ko=7
+  [a_cd] fn=5550 p51=42 p102=42 state=8000 ok L2=0e 00 03 03 | ok=34 ko=7
+  [a_cd] fn=5569 p51=10 p102=61 state=8000 ok L2=01 73 35 05 | ok=35 ko=7
+  [a_cd] fn=5620 p51=10 p102=10 state=8000 ok L2=03 00 0d 06 | ok=36 ko=7
+  [a5-arm] tick=5622 d_a5mode=1 a_kc=c800 93b7 bfcf 0f63
+  [cle-tchf] A5/1 key 0f63bfcf93b7c800
+  [montant] ciphering A5/1: Kc published to /dev/shm/calypso_kc_l1 (seq=4)
+  fn=5637    page=0 insn=1073    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=5642 irq=1 iq=0
+  [a_cd] fn=5652 p51=42 p102=42 state=8040 FIRE KO L2=02 ab 33 00 | ok=36 ko=8
+  [a_cd] fn=5671 p51=10 p102=61 state=8040 FIRE KO L2=ce 67 67 0a | ok=36 ko=9
+  [a5] flux a 12035 trames du COUNT du firmware : keystream descendant pris sur fn 12035
+  [a_cd] fn=5722 p51=10 p102=10 state=8000 ok L2=03 03 01 2b | ok=37 ko=9
+  [a_cd] fn=5754 p51=42 p102=42 state=8000 ok L2=0e 00 03 03 | ok=38 ko=9
+  [a_cd] fn=5773 p51=10 p102=61 state=8000 ok L2=01 21 01 2b | ok=39 ko=9
+  [a5] flux a 12137 trames du COUNT du firmware : keystream descendant pris sur fn 12137
+  [a_cd] fn=5824 p51=10 p102=10 state=8000 ok L2=03 03 01 2b | ok=40 ko=9
+  fn=5854    page=0 insn=40517   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=5859 irq=1 iq=0
+  [a_cd] fn=5856 p51=42 p102=42 state=8000 ok L2=0e 00 03 03 | ok=41 ko=9
+  [a_cd] fn=5875 p51=10 p102=61 state=8000 ok L2=01 41 01 2b | ok=42 ko=9
+  [montant] TCH (seq=1): TS2 TSC=7 announced by the bridge, BSP switches at the firmware's first TCH task
+  [a5] flux a 12239 trames du COUNT du firmware : keystream descendant pris sur fn 12239
+  [a_cd] fn=5926 p51=10 p102=10 state=8000 ok L2=03 42 21 06 | ok=43 ko=9
+  [a5-arm] tick=5928 d_a5mode=0 a_kc=c800 93b7 bfcf 0f63
+  [a5-arm] tick=5929 d_a5mode=1 a_kc=c800 93b7 bfcf 0f63
+  [montant] TCH: the firmware posts task 13 at fn=5930, BSP switches to TS2 (TSC=7)
+  [ctrl-tch] tick=5930 pg=0 taches=1 tch=1 W0: task_d=000d ctrl=0311 | W1: task_d=0018 ctrl=0030
+  [ctrl-tch] tick=5931 pg=1 taches=1 tch=1 W0: task_d=000d ctrl=0311 | W1: task_d=000d ctrl=0011
+  [sync-dl] tick=5931 page W1: d_ctrl_tch |= B_SYNC_TCH_DL -> 0211 (setting 1)
+  [ctrl-tch] tick=5932 pg=0 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0211
+  [a_dd] fn=5932 state=8040 FIRE=1 BFI=0 err=0 (gap 5932 frames) | seen=1 ko=1 bfi=0
+  [ctrl-tch] tick=5933 pg=1 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0011
+  [ctrl-tch] tick=5934 pg=0 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0011
+  [ctrl-tch] tick=5935 pg=1 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0011
+  [ctrl-tch] tick=5936 pg=0 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0011
+  [a_dd] fn=5936 state=8040 FIRE=1 BFI=0 err=0 (gap 4 frames) | seen=2 ko=2 bfi=0
+  [ctrl-tch] tick=5937 pg=1 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0011
+  [ctrl-tch] tick=5938 pg=0 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0011
+  [ctrl-tch] tick=5939 pg=1 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0011
+  [d_fn] tick=5940 task=14 fn_report=64 fn%104=90
+  [ctrl-tch] tick=5940 pg=0 taches=1 tch=1 W0: task_d=000e ctrl=0011 | W1: task_d=000d ctrl=0011
+  [a_dd] fn=5940 state=8040 FIRE=1 BFI=0 err=0 (gap 4 frames) | seen=3 ko=3 bfi=0
+  [ctrl-tch] tick=5941 pg=1 taches=1 tch=1 W0: task_d=000e ctrl=0011 | W1: task_d=000d ctrl=0011
+  [ctrl-tch] tick=5942 pg=0 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0011
+  [ctrl-tch] tick=5943 pg=1 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0011
+  [a_dd] fn=5945 state=8040 FIRE=1 BFI=0 err=0 (gap 5 frames) | seen=4 ko=4 bfi=0
+  [a_dd] fn=5949 state=8040 FIRE=1 BFI=0 err=0 (gap 4 frames) | seen=5 ko=5 bfi=0
+  [a_dd] fn=5953 state=8040 FIRE=1 BFI=0 err=0 (gap 4 frames) | seen=6 ko=6 bfi=0
+  [a_dd] fn=5958 state=8040 FIRE=1 BFI=0 err=0 (gap 5 frames) | seen=7 ko=7 bfi=0
+  [montant] FACCH UL fn=5961 (at GO)
+  [a_dd] fn=5962 state=8040 FIRE=1 BFI=0 err=0 (gap 4 frames) | seen=8 ko=8 bfi=0
+  [d_fn] tick=5966 task=14 fn_report=90 fn%104=12
+  [a_dd] fn=5966 state=8040 FIRE=1 BFI=0 err=0 (gap 4 frames) | seen=9 ko=9 bfi=0
+  [a_cd] fn=5967 p51=0 p102=51 state=8040 FIRE KO L2=47 06 93 8b | ok=43 ko=10
+  [a_dd] fn=5971 state=8040 FIRE=1 BFI=0 err=0 (gap 5 frames) | seen=10 ko=10 bfi=0
+  [a_dd] fn=5975 state=8040 FIRE=1 BFI=0 err=0 (gap 4 frames) | seen=11 ko=11 bfi=0
+  [a_dd] fn=5979 state=8040 FIRE=1 BFI=0 err=0 (gap 4 frames) | seen=12 ko=12 bfi=0
+  [a_dd] fn=5984 state=8040 FIRE=1 BFI=0 err=0 (gap 5 frames) | seen=13 ko=13 bfi=0
+  [a_dd] fn=5988 state=8040 FIRE=1 BFI=0 err=0 (gap 4 frames) | seen=14 ko=14 bfi=0
+  [d_fn] tick=5992 task=14 fn_report=12 fn%104=38
+  [a_dd] fn=5992 state=8040 FIRE=1 BFI=0 err=0 (gap 4 frames) | seen=15 ko=15 bfi=0
+  [montant] SACCH UL fn=5992 task=0x000e
+  [a_dd] fn=5997 state=8040 FIRE=1 BFI=0 err=0 (gap 5 frames) | seen=16 ko=16 bfi=0
+  [a_dd] fn=6001 state=8040 FIRE=1 BFI=0 err=0 (gap 4 frames) | seen=17 ko=17 bfi=0
+  [a_dd] fn=6005 state=8040 FIRE=1 BFI=0 err=0 (gap 4 frames) | seen=18 ko=18 bfi=0
+  [a_dd] fn=6010 state=8040 FIRE=1 BFI=0 err=0 (gap 5 frames) | seen=19 ko=19 bfi=0
+  [facch-dl] fn=12331: BTS FACCH placed in a_fd (01 73 01 2b, 0 err) [1]
+  [a_fd] fn=6014 fn%13=8 state=8000 BLUD=1 FIRE=0 d_tch_mode=ca00 L2=01 73 01 2b | ok=1 ko=0
+  [montant] dedicated channel (side-band seq=4): TCH/F TS2 SS=0, firmware on the TCH (BSP already on the TCH, SDCCH remembered)
+  [montant] FACCH UL fn=6017 (at GO)
+  [d_fn] tick=6018 task=14 fn_report=38 fn%104=64
+  [a_dd] fn=6018 state=8040 FIRE=1 BFI=0 err=0 (gap 8 frames) | seen=20 ko=20 bfi=0
+  [d_fn] tick=6044 task=14 fn_report=64 fn%104=90
+  [d_fn] tick=6070 task=14 fn_report=90 fn%104=12
+  [facch-dl] fn=12387: BTS FACCH placed in a_fd (01 21 01 2b, 0 err) [2]
+  [a_fd] fn=6070 fn%13=12 state=8000 BLUD=1 FIRE=0 d_tch_mode=ca00 L2=01 21 01 2b | ok=2 ko=0
+  [a_cd] fn=6071 p51=2 p102=53 state=8000 ok L2=0e 00 03 03 | ok=44 ko=10
+  fn=6071    page=0 insn=100331  IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=6076 irq=1 iq=0
+  [facch-dl] fn=12392: BTS FACCH placed in a_fd (03 20 09 83, 0 err) [3]
+  [a_fd] fn=6075 fn%13=4 state=8000 BLUD=1 FIRE=0 d_tch_mode=ca00 L2=03 20 09 83 | ok=3 ko=0
+  [montant] FACCH UL fn=6078 (at GO)
+  [d_fn] tick=6096 task=14 fn_report=12 fn%104=38
+  [d_fn] tick=6122 task=14 fn_report=38 fn%104=64
+  [facch-dl] fn=12448: BTS FACCH placed in a_fd (03 22 09 83, 0 err) [4]
+  [a_fd] fn=6131 fn%13=8 state=8000 BLUD=1 FIRE=0 d_tch_mode=ca00 L2=03 22 09 83 | ok=4 ko=0
+  [ctrl-tch] tick=6133 pg=1 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0311
+  [ctrl-tch] tick=6134 pg=0 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0311
+  [voc] natif : 1 trames decodees, 0 codees
+  [voc] natif : 1 trames decodees, 1 codees
+  [d_fn] tick=6148 task=14 fn_report=64 fn%104=90
+  [montant] FACCH UL fn=6165 (at GO)
+  [montant] FACCH UL fn=6169 (at GO)
+  [d_fn] tick=6174 task=14 fn_report=90 fn%104=12
+  [a_cd] fn=6175 p51=4 p102=55 state=8000 ok L2=0e 00 03 03 | ok=45 ko=10
+  [facch-dl] fn=12513: BTS FACCH placed in a_fd (03 32 09 83, 0 err) [5]
+  [a_fd] fn=6196 fn%13=8 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=03 32 09 83 | ok=5 ko=0
+  [montant] FACCH UL fn=6199 (at GO)
+  [d_fn] tick=6200 task=14 fn_report=12 fn%104=38
+  [montant] SACCH UL fn=6200 task=0x000e
+  [a5-trace] fn=12538 d: -3:0 -2:0 -1:0 0:480 +1:0 +2:0 +3:0 hors:20 sans:0
+  [a5-ul] 400 NB : fn-COUNT -3:0 -2:0 -1:0 0:380 +1:0 +2:0 +3:0 hors:20 | datation hors a_a5fn:0 (derniere src=1 e=0)
+  [facch-dl] fn=12539: BTS FACCH placed in a_fd (01 41 01 2b, 0 err) [6]
+  [a_fd] fn=6222 fn%13=8 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=01 41 01 2b | ok=6 ko=0
+  [d_fn] tick=6226 task=14 fn_report=38 fn%104=64
+  [d_fn] tick=6252 task=14 fn_report=64 fn%104=90
+  [d_fn] tick=6278 task=14 fn_report=90 fn%104=12
+  [a_cd] fn=6279 p51=6 p102=57 state=8000 ok L2=0f 00 03 03 | ok=46 ko=10
+  fn=6288    page=1 insn=79638   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=6293 irq=1 iq=0
+  [d_fn] tick=6304 task=14 fn_report=12 fn%104=38
+  [d_fn] tick=6330 task=14 fn_report=38 fn%104=64
+  [d_fn] tick=6356 task=14 fn_report=64 fn%104=90
+  [d_fn] tick=6382 task=14 fn_report=90 fn%104=12
+  [a_cd] fn=6383 p51=8 p102=59 state=8000 ok L2=0f 00 03 03 | ok=47 ko=10
+  [a_dd] fn=6387 state=8000 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=100 ko=36 bfi=0
+  [d_fn] tick=6408 task=14 fn_report=12 fn%104=38
+  [montant] SACCH UL fn=6408 task=0x000e
+  [d_fn] tick=6434 task=14 fn_report=38 fn%104=64
+  [d_fn] tick=6460 task=14 fn_report=64 fn%104=90
+  [d_fn] tick=6486 task=14 fn_report=90 fn%104=12
+  [a_cd] fn=6487 p51=10 p102=61 state=8000 ok L2=0f 00 03 03 | ok=48 ko=10
+  fn=6505    page=0 insn=79832   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=6510 irq=1 iq=0
+  [d_fn] tick=6512 task=14 fn_report=12 fn%104=38
+  [d_fn] tick=6538 task=14 fn_report=38 fn%104=64
+  [a_cd] fn=6591 p51=12 p102=63 state=8000 ok L2=0f 00 03 03 | ok=49 ko=10
+  [montant] SACCH UL fn=6616 task=0x000e
+  [a5-ul] 800 NB : fn-COUNT -3:0 -2:0 -1:0 0:780 +1:0 +2:0 +3:0 hors:20 | datation hors a_a5fn:0 (derniere src=1 e=0)
+  [a_cd] fn=6695 p51=14 p102=65 state=8000 ok L2=10 00 03 03 | ok=50 ko=10
+  [a5-trace] fn=13038 d: -3:0 -2:0 -1:0 0:961 +1:0 +2:0 +3:0 hors:39 sans:0
+  fn=6722    page=1 insn=79766   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=6727 irq=1 iq=0
+  [tchf-dl] 200 blocks: 6 FACCH, 160 speech (A5/1)
+  [a_dd] fn=6820 state=8000 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=200 ko=36 bfi=0
+  [montant] SACCH UL fn=6824 task=0x000e
+  [a5] flux a 13155 trames du COUNT du firmware : keystream descendant pris sur fn 13155
+  [a5] flux a 13207 trames du COUNT du firmware : keystream descendant pris sur fn 13207
+  fn=6939    page=0 insn=44984   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=6944 irq=1 iq=0
+  [a5] flux a 13259 trames du COUNT du firmware : keystream descendant pris sur fn 13259
+  [a5] flux a 13311 trames du COUNT du firmware : keystream descendant pris sur fn 13311
+  [a5] flux a 13363 trames du COUNT du firmware : keystream descendant pris sur fn 13363
+  [a5-ul] 1200 NB : fn-COUNT -3:0 -2:0 -1:0 0:1180 +1:0 +2:0 +3:0 hors:20 | datation hors a_a5fn:0 (derniere src=1 e=0)
+  [a5] flux a 13415 trames du COUNT du firmware : keystream descendant pris sur fn 13415
+  [a5] flux a 13467 trames du COUNT du firmware : keystream descendant pris sur fn 13467
+  fn=7156    page=1 insn=45014   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=7161 irq=1 iq=0
+  [a5-trace] fn=13538 d: -3:0 -2:0 -1:0 0:1442 +1:0 +2:0 +3:0 hors:58 sans:0
+  [montant] SACCH UL fn=7240 task=0x000e
+  [a_dd] fn=7253 state=8000 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=300 ko=36 bfi=0
+  fn=7373    page=0 insn=44872   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=7378 irq=1 iq=0
+  [a5-ul] 1600 NB : fn-COUNT -3:0 -2:0 -1:0 0:1580 +1:0 +2:0 +3:0 hors:20 | datation hors a_a5fn:0 (derniere src=1 e=0)
+  fn=7590    page=1 insn=45114   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=7595 irq=1 iq=0
+  [tchf-dl] 400 blocks: 6 FACCH, 360 speech (A5/1)
+  [a_dd] fn=7687 state=8000 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=400 ko=36 bfi=0
+  [a5-trace] fn=14038 d: -3:0 -2:0 -1:0 0:1923 +1:0 +2:0 +3:0 hors:77 sans:0
+  [montant] SACCH UL fn=7760 task=0x000e
+  fn=7807    page=0 insn=45116   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=7812 irq=1 iq=0
+  [rom-tx] 2000 bursts published: RACH 2, NB 1998, SB 0, DUMMY 0, FB 0, unknown 0
+  [a5-ul] 2000 NB : fn-COUNT -3:0 -2:0 -1:0 0:1980 +1:0 +2:0 +3:0 hors:20 | datation hors a_a5fn:0 (derniere src=1 e=0)
+  fn=8024    page=1 insn=45074   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=8029 irq=1 iq=0
+  [a_dd] fn=8120 state=8000 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=500 ko=36 bfi=0
+  [a5] flux a 14481 trames du COUNT du firmware : keystream descendant pris sur fn 14481
+  [a5] flux a 14533 trames du COUNT du firmware : keystream descendant pris sur fn 14533
+  [a5-trace] fn=14538 d: -3:0 -2:0 -1:0 0:2403 +1:0 +2:0 +3:0 hors:97 sans:0
+  fn=8241    page=0 insn=99514   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=8246 irq=1 iq=0
+  [a5] flux a 14585 trames du COUNT du firmware : keystream descendant pris sur fn 14585
+  [a5-ul] 2400 NB : fn-COUNT -3:0 -2:0 -1:0 0:2380 +1:0 +2:0 +3:0 hors:20 | datation hors a_a5fn:0 (derniere src=1 e=0)
+  [a5] flux a 14637 trames du COUNT du firmware : keystream descendant pris sur fn 14637
+  [a5] flux a 14689 trames du COUNT du firmware : keystream descendant pris sur fn 14689
+  [a5] flux a 14741 trames du COUNT du firmware : keystream descendant pris sur fn 14741
+  fn=8458    page=1 insn=99419   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=8463 irq=1 iq=0
+  [a5] flux a 14793 trames du COUNT du firmware : keystream descendant pris sur fn 14793
+  [tchf-dl] 600 blocks: 6 FACCH, 560 speech (A5/1)
+  [a_dd] fn=8553 state=8000 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=600 ko=36 bfi=0
+  [montant] SACCH UL fn=8592 task=0x000e
+  fn=8675    page=0 insn=99371   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=8680 irq=1 iq=0
+  [a5-ul] 2800 NB : fn-COUNT -3:0 -2:0 -1:0 0:2780 +1:0 +2:0 +3:0 hors:20 | datation hors a_a5fn:0 (derniere src=1 e=0)
+  [a5-trace] fn=15038 d: -3:0 -2:0 -1:0 0:2884 +1:0 +2:0 +3:0 hors:116 sans:0
+  fn=8892    page=1 insn=1531    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=8897 irq=1 iq=0
+  [a_dd] fn=8987 state=8000 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=700 ko=36 bfi=0
+  fn=9109    page=0 insn=79760   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=9114 irq=1 iq=0
+  [a5-ul] 3200 NB : fn-COUNT -3:0 -2:0 -1:0 0:3180 +1:0 +2:0 +3:0 hors:20 | datation hors a_a5fn:0 (derniere src=1 e=0)
+  [a5-trace] fn=15538 d: -3:0 -2:0 -1:0 0:3365 +1:0 +2:0 +3:0 hors:135 sans:0
+  fn=9326    page=1 insn=79814   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=9331 irq=1 iq=0
+  [tchf-dl] 800 blocks: 6 FACCH, 760 speech (A5/1)
+  [a_dd] fn=9420 state=8000 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=800 ko=36 bfi=0
+  [a5] flux a 15807 trames du COUNT du firmware : keystream descendant pris sur fn 15807
+  [a5] flux a 15859 trames du COUNT du firmware : keystream descendant pris sur fn 15859
+  fn=9543    page=0 insn=79672   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=9548 irq=1 iq=0
+  [a5-ul] 3600 NB : fn-COUNT -3:0 -2:0 -1:0 0:3580 +1:0 +2:0 +3:0 hors:20 | datation hors a_a5fn:0 (derniere src=1 e=0)
+  [a5] flux a 15911 trames du COUNT du firmware : keystream descendant pris sur fn 15911
+  [a5] flux a 15963 trames du COUNT du firmware : keystream descendant pris sur fn 15963
+  [a5] flux a 16015 trames du COUNT du firmware : keystream descendant pris sur fn 16015
+  [a5-trace] fn=16038 d: -3:0 -2:0 -1:0 0:3846 +1:0 +2:0 +3:0 hors:154 sans:0
+  [a5] flux a 16067 trames du COUNT du firmware : keystream descendant pris sur fn 16067
+  fn=9760    page=1 insn=45062   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=9765 irq=1 iq=0
+  [a5] flux a 16119 trames du COUNT du firmware : keystream descendant pris sur fn 16119
+  [a_dd] fn=9853 state=8000 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=900 ko=36 bfi=0
+  [rom-tx] 4000 bursts published: RACH 2, NB 3998, SB 0, DUMMY 0, FB 0, unknown 0
+  [a5-ul] 4000 NB : fn-COUNT -3:0 -2:0 -1:0 0:3980 +1:0 +2:0 +3:0 hors:20 | datation hors a_a5fn:0 (derniere src=1 e=0)
+  fn=9977    page=0 insn=45088   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=9982 irq=1 iq=0
+  fn=10194   page=1 insn=45094   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=10199 irq=1 iq=0
+  [a5-trace] fn=16538 d: -3:0 -2:0 -1:0 0:4326 +1:0 +2:0 +3:0 hors:174 sans:0
+  [tchf-dl] 1000 blocks: 6 FACCH, 960 speech (A5/1)
+  [a_dd] fn=10287 state=8000 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=1000 ko=36 bfi=0
+  [a5-ul] 4400 NB : fn-COUNT -3:0 -2:0 -1:0 0:4380 +1:0 +2:0 +3:0 hors:20 | datation hors a_a5fn:0 (derniere src=1 e=0)
+  fn=10411   page=0 insn=45164   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=10416 irq=1 iq=0
+  fn=10628   page=1 insn=45218   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=10633 irq=1 iq=0
+  [a_dd] fn=10720 state=8000 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=1100 ko=36 bfi=0
+  [a5-trace] fn=17038 d: -3:0 -2:0 -1:0 0:4807 +1:0 +2:0 +3:0 hors:193 sans:0
+  [a5-ul] 4800 NB : fn-COUNT -3:0 -2:0 -1:0 0:4780 +1:0 +2:0 +3:0 hors:20 | datation hors a_a5fn:0 (derniere src=1 e=0)
+  [a5] flux a 17133 trames du COUNT du firmware : keystream descendant pris sur fn 17133
+  fn=10845   page=0 insn=44876   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=10850 irq=1 iq=0
+  [a_cd] fn=10855 p51=43 p102=43 state=8000 ok L2=13 00 03 03 | ok=90 ko=10
+  [a5] flux a 17185 trames du COUNT du firmware : keystream descendant pris sur fn 17185
+  [a5] flux a 17237 trames du COUNT du firmware : keystream descendant pris sur fn 17237
+  [a5] flux a 17289 trames du COUNT du firmware : keystream descendant pris sur fn 17289
+  [a5] flux a 17341 trames du COUNT du firmware : keystream descendant pris sur fn 17341
+  fn=11062   page=1 insn=98217   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=11067 irq=1 iq=0
+  [a5] flux a 17393 trames du COUNT du firmware : keystream descendant pris sur fn 17393
+  [a5] flux a 17445 trames du COUNT du firmware : keystream descendant pris sur fn 17445
+  [tchf-dl] 1200 blocks: 6 FACCH, 1155 speech (A5/1)
+  [a_dd] fn=11153 state=8000 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=1200 ko=41 bfi=0
+  [a5-ul] 5200 NB : fn-COUNT -3:0 -2:0 -1:0 0:5180 +1:0 +2:0 +3:0 hors:20 | datation hors a_a5fn:0 (derniere src=1 e=0)
+  [a5-trace] fn=17538 d: -3:0 -2:0 -1:0 0:5288 +1:0 +2:0 +3:0 hors:212 sans:0
+  fn=11279   page=0 insn=98363   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=11284 irq=1 iq=0
+  fn=11496   page=1 insn=99074   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=11501 irq=1 iq=0
+  [a_dd] fn=11587 state=8000 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=1300 ko=41 bfi=0
+  [a5-ul] 5600 NB : fn-COUNT -3:0 -2:0 -1:0 0:5580 +1:0 +2:0 +3:0 hors:20 | datation hors a_a5fn:0 (derniere src=1 e=0)
+  fn=11713   page=0 insn=63565   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=11718 irq=1 iq=0
+  [a5-trace] fn=18038 d: -3:0 -2:0 -1:0 0:5769 +1:0 +2:0 +3:0 hors:231 sans:0
+  fn=11930   page=1 insn=79907   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=11935 irq=1 iq=0
+  [rom-tx] 6000 bursts published: RACH 2, NB 5998, SB 0, DUMMY 0, FB 0, unknown 0
+  [tchf-dl] 1400 blocks: 6 FACCH, 1355 speech (A5/1)
+  [a_dd] fn=12020 state=8000 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=1400 ko=41 bfi=0
+  [a5-ul] 6000 NB : fn-COUNT -3:0 -2:0 -1:0 0:5980 +1:0 +2:0 +3:0 hors:20 | datation hors a_a5fn:0 (derniere src=1 e=0)
+  [a5] flux a 18459 trames du COUNT du firmware : keystream descendant pris sur fn 18459
+  fn=12147   page=0 insn=79708   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=12152 irq=1 iq=0
+  [a5] flux a 18511 trames du COUNT du firmware : keystream descendant pris sur fn 18511
+  [a5-trace] fn=18538 d: -3:0 -2:0 -1:0 0:6249 +1:0 +2:0 +3:0 hors:251 sans:0
+  [a5] flux a 18563 trames du COUNT du firmware : keystream descendant pris sur fn 18563
+  [a5] flux a 18615 trames du COUNT du firmware : keystream descendant pris sur fn 18615
+  [a5] flux a 18667 trames du COUNT du firmware : keystream descendant pris sur fn 18667
+  fn=12364   page=1 insn=79870   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=12369 irq=1 iq=0
+  [a5] flux a 18719 trames du COUNT du firmware : keystream descendant pris sur fn 18719
+  [a_dd] fn=12453 state=8000 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=1500 ko=41 bfi=0
+  [a5] flux a 18771 trames du COUNT du firmware : keystream descendant pris sur fn 18771
+  [a5-ul] 6400 NB : fn-COUNT -3:0 -2:0 -1:0 0:6380 +1:0 +2:0 +3:0 hors:20 | datation hors a_a5fn:0 (derniere src=1 e=0)
+  fn=12581   page=0 insn=44968   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=12586 irq=1 iq=0
+  [a5-trace] fn=19038 d: -3:0 -2:0 -1:0 0:6730 +1:0 +2:0 +3:0 hors:270 sans:0
+  fn=12798   page=1 insn=45286   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=12803 irq=1 iq=0
+  [tchf-dl] 1600 blocks: 6 FACCH, 1555 speech (A5/1)
+  [a5-ul] 6800 NB : fn-COUNT -3:0 -2:0 -1:0 0:6780 +1:0 +2:0 +3:0 hors:20 | datation hors a_a5fn:0 (derniere src=1 e=0)
+  [a_dd] fn=12887 state=8000 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=1600 ko=41 bfi=0
+  fn=13015   page=0 insn=44952   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=13020 irq=1 iq=0
+  [a5-trace] fn=19538 d: -3:0 -2:0 -1:0 0:7211 +1:0 +2:0 +3:0 hors:289 sans:0
+  [montant] FACCH UL fn=13224 (at GO)
+  fn=13232   page=1 insn=44930   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=13237 irq=1 iq=0
+  [facch-dl] fn=19594: BTS FACCH placed in a_fd (01 61 01 2b, 0 err) [7]
+  [a_fd] fn=13277 fn%13=4 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=01 61 01 2b | ok=7 ko=0
+  [facch-dl] fn=19598: BTS FACCH placed in a_fd (03 64 19 83, 0 err) [8]
+  [a_fd] fn=13281 fn%13=8 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=03 64 19 83 | ok=8 ko=0
+  [montant] FACCH UL fn=13284 (at GO)
+  [montant] FACCH UL fn=13289 (at GO)
+  [a5-ul] 7200 NB : fn-COUNT -3:0 -2:0 -1:0 0:7180 +1:0 +2:0 +3:0 hors:20 | datation hors a_a5fn:0 (derniere src=1 e=0)
+  [a_dd] fn=13329 state=8040 FIRE=1 BFI=0 err=0 (gap 5 frames) | seen=1700 ko=47 bfi=0
+  [facch-dl] fn=19659: BTS FACCH placed in a_fd (01 81 01 2b, 0 err) [9]
+  [a_fd] fn=13342 fn%13=4 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=01 81 01 2b | ok=9 ko=0
+  [facch-dl] fn=19663: BTS FACCH placed in a_fd (03 86 0d 06, 0 err) [10]
+  [a_fd] fn=13346 fn%13=8 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=03 86 0d 06 | ok=10 ko=0
+  [montant] FACCH UL fn=13349 (at GO)
+  [montant] FACCH UL fn=13354 (at GO)
+  [montant] SACCH UL fn=13376 task=0x000e
+  [facch-dl] fn=19724: BTS FACCH placed in a_fd (01 73 01 2b, 0 err) [11]
+  [a_fd] fn=13407 fn%13=4 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=01 73 01 2b | ok=11 ko=0
+  [a5-arm] tick=13408 d_a5mode=0 a_kc=c800 93b7 bfcf 0f63  (BSP on the TCH)
+  [montant] back to clear (seq=5)
+  [montant] FB task posted: the mobile is searching for sync, dedicated channel released (TS0 returned to FCCH/SCH)
+  [bsp-off] tick=13442 stream offset 6317 -> 6318
+  fn=13449   page=0 insn=79585   IDLE   d_fb_det=0     a_sch=8000 0000 0000 071c sync=0000 1198 ffff  | frames=13454 irq=1 iq=0
+  [bsp-off] tick=13451 stream offset 6318 -> 6319
+  [bsp-cale] tick=13471 firmware reads fn=19790, stream was at 19791: moved by -1 (#2)
+  [bsp-off] tick=13472 stream offset 6319 -> 6318
+pont : dedicated channel released: TS0 SDCCH/8 SS=0
+  [montant] dedicated channel (side-band seq=5): released TS0 SDCCH/4 SS=0
+  [montant] TCH (seq=0): announcement TS2 withdrawn (the firmware was not there)
+  fn=13666   page=1 insn=1147    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=13671 irq=1 iq=0
+  [bsp-off] tick=13706 stream offset 6318 -> 6319
+  fn=13883   page=1 insn=38319   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=13888 irq=1 iq=0
+  fn=14100   page=1 insn=92009   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=14105 irq=1 iq=0
+  fn=14317   page=1 insn=1147    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=14322 irq=1 iq=0
+  fn=14534   page=0 insn=1118    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=14539 irq=1 iq=0
+  fn=14751   page=1 insn=38871   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=14756 irq=1 iq=0
+  fn=14968   page=1 insn=1271    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=14973 irq=1 iq=0
+  fn=15185   page=0 insn=1147    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=15190 irq=1 iq=0
+  fn=15402   page=1 insn=1147    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=15407 irq=1 iq=0
+  [bsp-off] tick=15429 stream offset 6319 -> 6320
+  [montant] RACH ra=0xf3 bsic=7 fn=15477 -> /dev/shm/calypso_rach
+  [montant]   trigger: d_task_ra=RACH_DSP_TASK (task_ra=0x000a d_rach=0xf31c)
+  [rom-tx] #7383 tick=15478 fn=21798 (tick+dec) RACH offset=8 @3cc1: 00111010...
+  [a_cd-idle] tick=15543 fn_bts=21863 p51=35 FIRE KO L2=ac 0b 36 4e | ok=342 ko=4
+pont : dedicated channel armed: TS1 SDCCH/8 SS=0
+  [montant] dedicated channel (side-band seq=6): armed TS1 SDCCH/8 SS=0
+  fn=15619   page=1 insn=1073    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=15624 irq=1 iq=0
+  [a5-arm] tick=15717 d_a5mode=1 a_kc=c800 93b7 bfcf 0f63
+  [cle-tchf] A5/1 key 0f63bfcf93b7c800
+  [montant] ciphering A5/1: Kc published to /dev/shm/calypso_kc_l1 (seq=6)
+  [a5] flux a 22133 trames du COUNT du firmware : keystream descendant pris sur fn 22133
+  fn=15836   page=1 insn=1073    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=15841 irq=1 iq=0
+  [a5] flux a 22235 trames du COUNT du firmware : keystream descendant pris sur fn 22235
+  [montant] TCH (seq=2): TS2 TSC=7 announced by the bridge, BSP switches at the firmware's first TCH task
+  [a5] flux a 22337 trames du COUNT du firmware : keystream descendant pris sur fn 22337
+  [montant] TCH: the firmware posts task 13 at fn=16024, BSP switches to TS2 (TSC=7)
+  [ctrl-tch] tick=16024 pg=0 taches=1 tch=1 W0: task_d=000d ctrl=0311 | W1: task_d=0018 ctrl=0030
+  [ctrl-tch] tick=16025 pg=1 taches=1 tch=1 W0: task_d=000d ctrl=0311 | W1: task_d=000e ctrl=0011
+  [ctrl-tch] tick=16026 pg=0 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000e ctrl=0011
+  [sync-dl] tick=16026 page W0: d_ctrl_tch |= B_SYNC_TCH_DL -> 0211 (setting 1)
+  [ctrl-tch] tick=16027 pg=1 taches=1 tch=1 W0: task_d=000d ctrl=0211 | W1: task_d=000d ctrl=0011
+  [ctrl-tch] tick=16028 pg=0 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0011
+  [ctrl-tch] tick=16029 pg=1 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0011
+  [ctrl-tch] tick=16030 pg=0 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0011
+  [ctrl-tch] tick=16031 pg=1 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0011
+  [ctrl-tch] tick=16032 pg=0 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0011
+  [ctrl-tch] tick=16033 pg=1 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0011
+  [ctrl-tch] tick=16034 pg=0 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0011
+  [ctrl-tch] tick=16035 pg=1 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0011
+  [ctrl-tch] tick=16036 pg=0 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0011
+  [ctrl-tch] tick=16037 pg=1 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0011
+  [montant] dedicated channel (side-band seq=7): TCH/F TS2 SS=0, firmware on the TCH (BSP already on the TCH, SDCCH remembered)
+  fn=16053   page=0 insn=70724   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=16058 irq=1 iq=0
+  [montant] FACCH UL fn=16055 (at GO)
+  [montant] SACCH UL fn=16077 task=0x000e
+  [facch-dl] fn=22428: BTS FACCH placed in a_fd (01 73 01 2b, 0 err) [12]
+  [a_fd] fn=16108 fn%13=1 state=8000 BLUD=1 FIRE=0 d_tch_mode=ca00 L2=01 73 01 2b | ok=12 ko=0
+  [montant] FACCH UL fn=16111 (at GO)
+  [a5] flux a 22437 trames du COUNT du firmware : keystream descendant pris sur fn 22437
+  [facch-dl] fn=22488: BTS FACCH placed in a_fd (01 21 01 2b, 0 err) [13]
+  [a_fd] fn=16168 fn%13=9 state=8000 BLUD=1 FIRE=0 d_tch_mode=ca00 L2=01 21 01 2b | ok=13 ko=0
+  [a5] flux a 22489 trames du COUNT du firmware : keystream descendant pris sur fn 22489
+  [facch-dl] fn=22493: BTS FACCH placed in a_fd (03 20 09 83, 0 err) [14]
+  [a_fd] fn=16173 fn%13=1 state=8000 BLUD=1 FIRE=0 d_tch_mode=ca00 L2=03 20 09 83 | ok=14 ko=0
+  [montant] FACCH UL fn=16176 (at GO)
+  [a5] flux a 22541 trames du COUNT du firmware : keystream descendant pris sur fn 22541
+  [facch-dl] fn=22553: BTS FACCH placed in a_fd (03 22 09 83, 0 err) [15]
+  [a_fd] fn=16233 fn%13=9 state=8000 BLUD=1 FIRE=0 d_tch_mode=ca00 L2=03 22 09 83 | ok=15 ko=0
+  [ctrl-tch] tick=16235 pg=1 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0311
+  [ctrl-tch] tick=16236 pg=0 taches=1 tch=1 W0: task_d=000d ctrl=0011 | W1: task_d=000d ctrl=0311
+  [a5-trace] fn=22582 d: -3:0 -2:0 -1:0 0:7692 +1:0 +2:0 +3:0 hors:308 sans:0
+  [a5-ul] 7600 NB : fn-COUNT -3:0 -2:0 -1:0 0:7559 +1:1 +2:0 +3:0 hors:40 | datation hors a_a5fn:1 (derniere src=1 e=0)
+  [montant] FACCH UL fn=16267 (at GO)
+  fn=16270   page=1 insn=44906   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=16275 irq=1 iq=0
+  [montant] FACCH UL fn=16271 (at GO)
+  [a5] flux a 22593 trames du COUNT du firmware : keystream descendant pris sur fn 22593
+  [montant] SACCH UL fn=16285 task=0x000e
+  [facch-dl] fn=22618: BTS FACCH placed in a_fd (03 32 09 83, 0 err) [16]
+  [a_fd] fn=16298 fn%13=9 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=03 32 09 83 | ok=16 ko=0
+  [montant] FACCH UL fn=16302 (at GO)
+  [facch-dl] fn=22644: BTS FACCH placed in a_fd (01 41 01 2b, 0 err) [17]
+  [a_fd] fn=16324 fn%13=9 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=01 41 01 2b | ok=17 ko=0
+  [a5] flux a 22645 trames du COUNT du firmware : keystream descendant pris sur fn 22645
+  [tchf-dl] 1800 blocks: 17 FACCH, 1688 speech (A5/1)
+  [a5] flux a 22697 trames du COUNT du firmware : keystream descendant pris sur fn 22697
+  [a_dd] fn=16415 state=8000 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=1800 ko=98 bfi=0
+  [a5] flux a 22749 trames du COUNT du firmware : keystream descendant pris sur fn 22749
+  fn=16487   page=0 insn=45196   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=16492 irq=1 iq=0
+  [montant] SACCH UL fn=16493 task=0x000e
+  [rom-tx] 8000 bursts published: RACH 3, NB 7997, SB 0, DUMMY 0, FB 0, unknown 0
+  [a5-ul] 8000 NB : fn-COUNT -3:0 -2:0 -1:0 0:7959 +1:1 +2:0 +3:0 hors:40 | datation hors a_a5fn:1 (derniere src=1 e=0)
+  [montant] SACCH UL fn=16701 task=0x000e
+  fn=16704   page=1 insn=44818   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=16709 irq=1 iq=0
+  [a5-trace] fn=23082 d: -3:0 -2:0 -1:0 0:8173 +1:0 +2:0 +3:0 hors:327 sans:0
+  [a_dd] fn=16849 state=8000 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=1900 ko=98 bfi=0
+  [montant] SACCH UL fn=16909 task=0x000e
+  fn=16921   page=0 insn=45008   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=16926 irq=1 iq=0
+  [a_cd] fn=17092 p51=7 p102=58 state=8000 ok L2=10 00 03 03 | ok=135 ko=15
+  [a5-ul] 8400 NB : fn-COUNT -3:0 -2:0 -1:0 0:8359 +1:1 +2:0 +3:0 hors:40 | datation hors a_a5fn:1 (derniere src=1 e=0)
+  fn=17138   page=1 insn=45062   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=17143 irq=1 iq=0
+  [tchf-dl] 2000 blocks: 17 FACCH, 1888 speech (A5/1)
+  [a5-trace] fn=23582 d: -3:0 -2:0 -1:0 0:8653 +1:0 +2:0 +3:0 hors:347 sans:0
+  [a_dd] fn=17282 state=8000 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=2000 ko=98 bfi=0
+  [montant] SACCH UL fn=17325 task=0x000e
+  fn=17355   page=0 insn=45146   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=17360 irq=1 iq=0
+  [a5] flux a 23763 trames du COUNT du firmware : keystream descendant pris sur fn 23763
+  [a5] flux a 23815 trames du COUNT du firmware : keystream descendant pris sur fn 23815
+  [a5-ul] 8800 NB : fn-COUNT -3:0 -2:0 -1:0 0:8759 +1:1 +2:0 +3:0 hors:40 | datation hors a_a5fn:1 (derniere src=1 e=0)
+  [a5] flux a 23867 trames du COUNT du firmware : keystream descendant pris sur fn 23867
+  fn=17572   page=1 insn=99271   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=17577 irq=1 iq=0
+  [a5] flux a 23919 trames du COUNT du firmware : keystream descendant pris sur fn 23919
+  [a5] flux a 23971 trames du COUNT du firmware : keystream descendant pris sur fn 23971
+  [a5] flux a 24023 trames du COUNT du firmware : keystream descendant pris sur fn 24023
+  [a_dd] fn=17715 state=8000 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=2100 ko=98 bfi=0
+  [a5] flux a 24075 trames du COUNT du firmware : keystream descendant pris sur fn 24075
+  [a5-trace] fn=24082 d: -3:0 -2:0 -1:0 0:9134 +1:0 +2:0 +3:0 hors:366 sans:0
+  fn=17789   page=0 insn=99158   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=17794 irq=1 iq=0
+  [montant] SACCH UL fn=17845 task=0x000e
+  [a5-ul] 9200 NB : fn-COUNT -3:0 -2:0 -1:0 0:9159 +1:1 +2:0 +3:0 hors:40 | datation hors a_a5fn:1 (derniere src=1 e=0)
+  fn=18006   page=1 insn=99228   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=18011 irq=1 iq=0
+  [tchf-dl] 2200 blocks: 17 FACCH, 2088 speech (A5/1)
+  [a_dd] fn=18149 state=8000 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=2200 ko=98 bfi=0
+  fn=18223   page=0 insn=1567    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=18228 irq=1 iq=0
+  [a5-trace] fn=24582 d: -3:0 -2:0 -1:0 0:9615 +1:0 +2:0 +3:0 hors:385 sans:0
+  [a5-ul] 9600 NB : fn-COUNT -3:0 -2:0 -1:0 0:9559 +1:1 +2:0 +3:0 hors:40 | datation hors a_a5fn:1 (derniere src=1 e=0)
+  fn=18440   page=1 insn=79658   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=18445 irq=1 iq=0
+  [a_dd] fn=18582 state=8000 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=2300 ko=98 bfi=0
+  fn=18657   page=0 insn=79780   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=18662 irq=1 iq=0
+  [montant] SACCH UL fn=18677 task=0x000e
+  [rom-tx] 10000 bursts published: RACH 3, NB 9997, SB 0, DUMMY 0, FB 0, unknown 0
+  [a5-ul] 10000 NB : fn-COUNT -3:0 -2:0 -1:0 0:9959 +1:1 +2:0 +3:0 hors:40 | datation hors a_a5fn:1 (derniere src=1 e=0)
+  [a5-trace] fn=25082 d: -3:0 -2:0 -1:0 0:10096 +1:0 +2:0 +3:0 hors:404 sans:0
+  [a5] flux a 25089 trames du COUNT du firmware : keystream descendant pris sur fn 25089
+  [a5] flux a 25141 trames du COUNT du firmware : keystream descendant pris sur fn 25141
+  [a5] flux a 25193 trames du COUNT du firmware : keystream descendant pris sur fn 25193
+  fn=18874   page=1 insn=79378   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=18879 irq=1 iq=0
+  [a5] flux a 25245 trames du COUNT du firmware : keystream descendant pris sur fn 25245
+  [tchf-dl] 2400 blocks: 17 FACCH, 2288 speech (A5/1)
+  [a5] flux a 25297 trames du COUNT du firmware : keystream descendant pris sur fn 25297
+  [a_dd] fn=19015 state=8000 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=2400 ko=98 bfi=0
+  [a5] flux a 25349 trames du COUNT du firmware : keystream descendant pris sur fn 25349
+  [a5] flux a 25401 trames du COUNT du firmware : keystream descendant pris sur fn 25401
+  fn=19091   page=0 insn=45244   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=19096 irq=1 iq=0
+  [a5-ul] 10400 NB : fn-COUNT -3:0 -2:0 -1:0 0:10359 +1:1 +2:0 +3:0 hors:40 | datation hors a_a5fn:1 (derniere src=1 e=0)
+  [a5-trace] fn=25582 d: -3:0 -2:0 -1:0 0:10577 +1:0 +2:0 +3:0 hors:423 sans:0
+  fn=19308   page=1 insn=45106   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=19313 irq=1 iq=0
+  [a_dd] fn=19449 state=8000 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=2500 ko=98 bfi=0
+  fn=19525   page=0 insn=45204   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=19530 irq=1 iq=0
+  [a5-ul] 10800 NB : fn-COUNT -3:0 -2:0 -1:0 0:10759 +1:1 +2:0 +3:0 hors:40 | datation hors a_a5fn:1 (derniere src=1 e=0)
+  fn=19742   page=1 insn=45278   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=19747 irq=1 iq=0
+  [a5-trace] fn=26082 d: -3:0 -2:0 -1:0 0:11057 +1:0 +2:0 +3:0 hors:443 sans:0
+  [tchf-dl] 2600 blocks: 17 FACCH, 2488 speech (A5/1)
+  [a_dd] fn=19882 state=8000 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=2600 ko=98 bfi=0
+  fn=19959   page=0 insn=45016   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=19964 irq=1 iq=0
+  [a5-ul] 11200 NB : fn-COUNT -3:0 -2:0 -1:0 0:11159 +1:1 +2:0 +3:0 hors:40 | datation hors a_a5fn:1 (derniere src=1 e=0)
+  [a5] flux a 26415 trames du COUNT du firmware : keystream descendant pris sur fn 26415
+  [a5] flux a 26467 trames du COUNT du firmware : keystream descendant pris sur fn 26467
+  fn=20176   page=1 insn=44912   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=20181 irq=1 iq=0
+  [a5] flux a 26519 trames du COUNT du firmware : keystream descendant pris sur fn 26519
+  [a5] flux a 26571 trames du COUNT du firmware : keystream descendant pris sur fn 26571
+  [a5-trace] fn=26582 d: -3:0 -2:0 -1:0 0:11538 +1:0 +2:0 +3:0 hors:462 sans:0
+  [a5] flux a 26623 trames du COUNT du firmware : keystream descendant pris sur fn 26623
+  [a_dd] fn=20315 state=8000 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=2700 ko=98 bfi=0
+  [a5] flux a 26675 trames du COUNT du firmware : keystream descendant pris sur fn 26675
+  fn=20393   page=0 insn=99290   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=20398 irq=1 iq=0
+  [a5] flux a 26727 trames du COUNT du firmware : keystream descendant pris sur fn 26727
+  [a5-ul] 11600 NB : fn-COUNT -3:0 -2:0 -1:0 0:11559 +1:1 +2:0 +3:0 hors:40 | datation hors a_a5fn:1 (derniere src=1 e=0)
+  fn=20610   page=1 insn=99019   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=20615 irq=1 iq=0
+  [tchf-dl] 2800 blocks: 17 FACCH, 2688 speech (A5/1)
+  [a_dd] fn=20749 state=8000 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=2800 ko=98 bfi=0
+  [a5-trace] fn=27082 d: -3:0 -2:0 -1:0 0:12019 +1:0 +2:0 +3:0 hors:481 sans:0
+  [rom-tx] 12000 bursts published: RACH 3, NB 11997, SB 0, DUMMY 0, FB 0, unknown 0
+  fn=20827   page=0 insn=98752   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=20832 irq=1 iq=0
+  [a5-ul] 12000 NB : fn-COUNT -3:0 -2:0 -1:0 0:11959 +1:1 +2:0 +3:0 hors:40 | datation hors a_a5fn:1 (derniere src=1 e=0)
+  fn=21044   page=1 insn=99545   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=21049 irq=1 iq=0
+  [a_dd] fn=21182 state=8000 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=2900 ko=103 bfi=0
+  [a5-ul] 12400 NB : fn-COUNT -3:0 -2:0 -1:0 0:12359 +1:1 +2:0 +3:0 hors:40 | datation hors a_a5fn:1 (derniere src=1 e=0)
+  fn=21261   page=0 insn=79612   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=21266 irq=1 iq=0
+  [a5-trace] fn=27582 d: -3:0 -2:0 -1:0 0:12500 +1:0 +2:0 +3:0 hors:500 sans:0
+  [a5] flux a 27741 trames du COUNT du firmware : keystream descendant pris sur fn 27741
+  [a5] flux a 27793 trames du COUNT du firmware : keystream descendant pris sur fn 27793
+  fn=21478   page=1 insn=79926   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=21483 irq=1 iq=0
+  [a5] flux a 27845 trames du COUNT du firmware : keystream descendant pris sur fn 27845
+  [tchf-dl] 3000 blocks: 17 FACCH, 2882 speech (A5/1)
+  [a5] flux a 27897 trames du COUNT du firmware : keystream descendant pris sur fn 27897
+  [a_dd] fn=21615 state=8000 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=3000 ko=104 bfi=0
+  [a5] flux a 27949 trames du COUNT du firmware : keystream descendant pris sur fn 27949
+  [a5-ul] 12800 NB : fn-COUNT -3:0 -2:0 -1:0 0:12759 +1:1 +2:0 +3:0 hors:40 | datation hors a_a5fn:1 (derniere src=1 e=0)
+  [a5] flux a 28001 trames du COUNT du firmware : keystream descendant pris sur fn 28001
+  fn=21695   page=0 insn=80038   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=21700 irq=1 iq=0
+  [a5] flux a 28053 trames du COUNT du firmware : keystream descendant pris sur fn 28053
+  [a5-trace] fn=28082 d: -3:0 -2:0 -1:0 0:12980 +1:0 +2:0 +3:0 hors:520 sans:0
+  fn=21912   page=1 insn=45034   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=21917 irq=1 iq=0
+  [a_dd] fn=22049 state=8000 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=3100 ko=104 bfi=0
+  [a5-ul] 13200 NB : fn-COUNT -3:0 -2:0 -1:0 0:13159 +1:1 +2:0 +3:0 hors:40 | datation hors a_a5fn:1 (derniere src=1 e=0)
+  fn=22129   page=0 insn=44916   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=22134 irq=1 iq=0
+  [a5-trace] fn=28582 d: -3:0 -2:0 -1:0 0:13461 +1:0 +2:0 +3:0 hors:539 sans:0
+  [a_cd] fn=22292 p51=5 p102=56 state=8000 ok L2=13 00 03 03 | ok=185 ko=15
+  fn=22346   page=1 insn=44922   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=22351 irq=1 iq=0
+  [tchf-dl] 3200 blocks: 17 FACCH, 3082 speech (A5/1)
+  [a_dd] fn=22482 state=8000 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=3200 ko=104 bfi=0
+  [a5-ul] 13600 NB : fn-COUNT -3:0 -2:0 -1:0 0:13559 +1:1 +2:0 +3:0 hors:40 | datation hors a_a5fn:1 (derniere src=1 e=0)
+  fn=22563   page=0 insn=44896   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=22568 irq=1 iq=0
+  [a5] flux a 29067 trames du COUNT du firmware : keystream descendant pris sur fn 29067
+  [a5-trace] fn=29082 d: -3:0 -2:0 -1:0 0:13942 +1:0 +2:0 +3:0 hors:558 sans:0
+  fn=22780   page=1 insn=45166   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=22785 irq=1 iq=0
+  [a5] flux a 29119 trames du COUNT du firmware : keystream descendant pris sur fn 29119
+  [rom-tx] 14000 bursts published: RACH 3, NB 13997, SB 0, DUMMY 0, FB 0, unknown 0
+  [a5] flux a 29171 trames du COUNT du firmware : keystream descendant pris sur fn 29171
+  [a5] flux a 29223 trames du COUNT du firmware : keystream descendant pris sur fn 29223
+  [a_dd] fn=22915 state=8000 FIRE=0 BFI=0 err=0 (gap 4 frames) | seen=3300 ko=104 bfi=0
+  [a5-ul] 14000 NB : fn-COUNT -3:0 -2:0 -1:0 0:13959 +1:1 +2:0 +3:0 hors:40 | datation hors a_a5fn:1 (derniere src=1 e=0)
+  [a5] flux a 29275 trames du COUNT du firmware : keystream descendant pris sur fn 29275
+  fn=22997   page=0 insn=45082   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=23002 irq=1 iq=0
+  [a5] flux a 29327 trames du COUNT du firmware : keystream descendant pris sur fn 29327
+  [a5] flux a 29379 trames du COUNT du firmware : keystream descendant pris sur fn 29379
+  fn=23214   page=1 insn=98437   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=23219 irq=1 iq=0
+  [a5-trace] fn=29582 d: -3:0 -2:0 -1:0 0:14423 +1:0 +2:0 +3:0 hors:577 sans:0
+  [tchf-dl] 3400 blocks: 17 FACCH, 3282 speech (A5/1)
+  [montant] FACCH UL fn=23309 (at GO)
+  [a5-ul] 14400 NB : fn-COUNT -3:0 -2:0 -1:0 0:14359 +1:1 +2:0 +3:0 hors:40 | datation hors a_a5fn:1 (derniere src=1 e=0)
+  [a_dd] fn=23349 state=8000 FIRE=0 BFI=0 err=0 (gap 5 frames) | seen=3400 ko=104 bfi=0
+  [facch-dl] fn=29682: BTS FACCH placed in a_fd (01 61 01 2b, 0 err) [18]
+  [a_fd] fn=23362 fn%13=1 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=01 61 01 2b | ok=18 ko=0
+  [facch-dl] fn=29686: BTS FACCH placed in a_fd (03 64 19 83, 0 err) [19]
+  [a_fd] fn=23366 fn%13=5 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=03 64 19 83 | ok=19 ko=0
+  [montant] FACCH UL fn=23369 (at GO)
+  [montant] FACCH UL fn=23374 (at GO)
+  [facch-dl] fn=29747: BTS FACCH placed in a_fd (01 81 01 2b, 0 err) [20]
+  [a_fd] fn=23427 fn%13=1 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=01 81 01 2b | ok=20 ko=0
+  [facch-dl] fn=29751: BTS FACCH placed in a_fd (03 86 0d 06, 0 err) [21]
+  [a_fd] fn=23431 fn%13=5 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=03 86 0d 06 | ok=21 ko=0
+  fn=23431   page=0 insn=100076  IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=23436 irq=1 iq=0
+  [montant] SACCH UL fn=23461 task=0x000e
+  [facch-dl] fn=29812: BTS FACCH placed in a_fd (01 73 01 2b, 0 err) [22]
+  [a_fd] fn=23492 fn%13=1 state=8000 BLUD=1 FIRE=0 d_tch_mode=0a00 L2=01 73 01 2b | ok=22 ko=0
+  [a5-arm] tick=23493 d_a5mode=0 a_kc=c800 93b7 bfcf 0f63  (BSP on the TCH)
+  [montant] back to clear (seq=7)
+  [montant] FB task posted: the mobile is searching for sync, dedicated channel released (TS0 returned to FCCH/SCH)
+  [bsp-off] tick=23527 stream offset 6320 -> 6321
+  [bsp-off] tick=23536 stream offset 6321 -> 6322
+  [bsp-cale] tick=23566 firmware reads fn=29888, stream was at 29889: moved by -1 (#3)
+  [bsp-off] tick=23567 stream offset 6322 -> 6321
+  [montant] dedicated channel (side-band seq=8): released TS0 SDCCH/4 SS=0
+pont : dedicated channel released: TS0 SDCCH/8 SS=0
+  [montant] TCH (seq=0): announcement TS2 withdrawn (the firmware was not there)
+  fn=23648   page=1 insn=1147    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=23653 irq=1 iq=0
+  fn=23865   page=1 insn=1147    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=23870 irq=1 iq=0
+  [bsp-off] tick=23903 stream offset 6321 -> 6322
+  fn=24082   page=1 insn=38415   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=24087 irq=1 iq=0
+  fn=24299   page=0 insn=1147    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=24304 irq=1 iq=0
+  fn=24516   page=1 insn=1147    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=24521 irq=1 iq=0
+  [a_cd-idle] tick=24538 fn_bts=30860 p51=5 ok L2=59 06 1a 00 | ok=396 ko=4
+  fn=24733   page=0 insn=1147    IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=24738 irq=1 iq=0
+  fn=24950   page=1 insn=91891   IDLE   d_fb_det=0     a_sch=0100 0000 0000 0000 sync=0000 1198 ffff  | frames=24955 irq=1 iq=0
