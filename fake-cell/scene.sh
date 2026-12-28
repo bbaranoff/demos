@@ -4,42 +4,38 @@
 # 001-02-3-4, in the system information the DSP hands to the ARM: the firmware believes it, updates
 # its location, and its own VTY says it is registered on 001-02-3-4. The network still sees the phone
 # on the real cell: nothing went over the air. Then the setting is put back and the mobile returns.
-# Second half: keep, and the lie holds until cgi off. Played by ti/run.sh fake-cell (DSPCON_ROM = the
-# free ROM). Slide « Demo: the DSP lies about the cell ».
+# Second half: keep, and the lie holds until cgi off.
+# On screen, only two terminals: the ARM's console (qosmocon) left, the mobile's own log right.
+# harvard.sh runs out of frame (its output: logs/harvard.log); the captions are the tmux status bar.
+# Played by ti/run.sh fake-cell (DSPCON_ROM = the free ROM). Slide « Demo: the DSP lies about the cell ».
 . "$BASE/ti/scene-lib.sh"
 cd "$W"
 [ -s "$ROMD/calypso_dsp.PROM0.bin" ] || { echo "fake-cell: no free ROM in $ROMD" >&2; exit 1; }
-hlog() { local f=$1; shift; printf '%sroot@%s:~#%s harvard.sh %s\n' "$G" "$H" "$Z" "$*"; OSMO_ALL_LOGS=$W script -q -e -a -c "$HARVARD $*" "$W/$f"; }   # harvard reads the mobile in $OSMO_ALL_LOGS/mobile.log: ours, not osmo-all's
+. "$BASE/ti/deux-terminaux.sh"
 
 phase 1.5
-say "Free mode: the network and the bridge are up; the phone is off"
-run "pgrep -a -f 'pont/pont_dsp.py' | cut -c1-70; systemctl is-active osmo-bts-trx osmo-msc"
-say "The phone: the DSP (c54x_exe, the free ROM), then QEMU, then the mobile"
+cap "Free mode, the bench from the PPA: the network and the bridge are up. The phone: the DSP on the free ROM, QEMU, the mobile"
 telephone
-vue qosmocon; phase 3
+ecrans; phase 3
+cap "The phone boots and camps. Left: the ARM's console. Right: the mobile's own log"
 camp 120; phase 1; sleep 3
 
-vue main; phase 1
-clear
-say "The cell: as the mobile sees it, as the network has it, and what the DSP forces (nothing yet)"
+cap "harvard.sh cgi  ·  the cell as the mobile sees it, as the network has it, and what the DSP forces: nothing yet"
 hlog harvard.log cgi
-sleep 4
-say "The DSP rewrites the cell identity in the system information it hands to the ARM: 001-02-3-4"
-say "The firmware believes it and updates its location. Nothing went over the air"
+cap "$(lu harvard.log | grep -a -E 'the mobile:|the network:|forced in the DSP' | sed 's/^ *//' | paste -sd'·' | sed 's/·/  ·  /g')"
+sleep 5
+cap "harvard.sh cgi 1 2 3 4  ·  the DSP rewrites MCC, MNC, LAC and cell id in the system information it hands to the ARM"
 hlog harvard.log cgi 1 2 3 4
-sleep 2
-vue mobile; sleep 6
-vue main
-say "The mobile's log: the location updates, and its monitor line while the lie held"
-run "grep -a 'LOCATION UPDATING' mobile.log | tail -4 | cut -c1-120"
-run "grep -a -c 'CGI=001-02-3-4' mobile.log"
-sleep 3
-say "keep: the lie holds until cgi off"
+cap "$(lu harvard.log | grep -a -E 'registered with CGI|back on the real cell' | sed 's/^ *//' | tail -2 | paste -sd'·' | sed 's/·/  ·  /g')"
+sleep 6
+cap "harvard.sh cgi 1 2 3 4 keep  ·  the lie holds until cgi off"
 hlog harvard.log cgi 1 2 3 4 keep
-sleep 12
-run "vty 'show ms' | grep -E 'cell selection|ARFCN'"
+sleep 14
+cap "the mobile, show ms: $(vty 'show ms' | grep -a -o 'CGI=[0-9-]*' | head -1)  ·  harvard.sh cgi off"
+sleep 3
 hlog harvard.log cgi off
 sleep 8
-run "vty 'show ms' | tee after.txt | grep -E 'cell selection|ARFCN|mobility'"
-sleep 3
+vty 'show ms' > after.txt
+cap "the mobile, show ms: $(grep -a -o 'CGI=[0-9-]*' after.txt | head -1)  ·  $(grep -a 'mobility' after.txt | sed 's/^ *//')"
+sleep 5
 phase end
