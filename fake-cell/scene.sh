@@ -9,7 +9,7 @@
 . "$BASE/ti/scene-lib.sh"
 cd "$W"
 [ -s "$ROMD/calypso_dsp.PROM0.bin" ] || { echo "fake-cell: no free ROM in $ROMD" >&2; exit 1; }
-hlog() { local f=$1; shift; printf '%sroot@%s:~#%s harvard.sh %s\n' "$G" "$H" "$Z" "$*"; script -q -e -a -c "$HARVARD $*" "$W/$f"; }
+hlog() { local f=$1; shift; printf '%sroot@%s:~#%s harvard.sh %s\n' "$G" "$H" "$Z" "$*"; OSMO_ALL_LOGS=$W script -q -e -a -c "$HARVARD $*" "$W/$f"; }   # harvard reads the mobile in $OSMO_ALL_LOGS/mobile.log: ours, not osmo-all's
 
 phase 1.5
 say "Free mode: the network and the bridge are up; the phone is off"
