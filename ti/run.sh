@@ -46,10 +46,11 @@ fin() {
   tmux -L "$SOCK" kill-server 2>/dev/null || true
   [ -n "$XPID" ] && kill "$XPID" 2>/dev/null
   arret_tel
-  for n in dspcon qosmocon mobile; do                 # the order osmo-all starts them in
-    [ -n "${AVANT[$n]:-}" ] && tmux respawn-window -k -t "osmo-all:$n" "${AVANT[$n]}"
-  done
+  # the logs first: set -e also rules this trap, and a respawn can fail (a window of osmo-all gone)
   for f in dspcon.log qosmocon.log mobile.log harvard.log harvard-before.log after.txt phases; do cp "$W/$f" "$HERE/logs/" 2>/dev/null || true; done
+  for n in dspcon qosmocon mobile; do                 # the order osmo-all starts them in
+    [ -z "${AVANT[$n]:-}" ] || tmux respawn-window -k -t "osmo-all:$n" "${AVANT[$n]}" 2>/dev/null || true
+  done
   rm -rf "$W"
 }
 trap fin EXIT
