@@ -5,7 +5,7 @@
 # the signature 40c3deadbeef: fake SMS, fake calls, USSD, hold and retrieve rejects, unknown messages,
 # nonsense on the SACCH, DSP errors... At the end harvard.sh puts the ROM back and verifies it word
 # for word, and the mobile is still on the cell.
-# On screen, only two terminals: the ARM's console (qosmocon) left, the mobile's own log right.
+# On screen, only two terminals: the ARM's console (qosmocon) left, the mobile's own log right, raw.
 # harvard.sh runs out of frame (its output: logs/harvard*.log); the captions are the tmux status bar.
 # Played by ti/run.sh chaos (DSPCON_ROM = the free ROM). Slide « Demo: chaos, on the free ROM ».
 . "$BASE/ti/scene-lib.sh"

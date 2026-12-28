@@ -5,7 +5,7 @@
 # its location, and its own VTY says it is registered on 001-02-3-4. The network still sees the phone
 # on the real cell: nothing went over the air. Then the setting is put back and the mobile returns.
 # Second half: keep, and the lie holds until cgi off.
-# On screen, only two terminals: the ARM's console (qosmocon) left, the mobile's own log right.
+# On screen, only two terminals: the ARM's console (qosmocon) left, the mobile's own log right, raw.
 # harvard.sh runs out of frame (its output: logs/harvard.log); the captions are the tmux status bar.
 # Played by ti/run.sh fake-cell (DSPCON_ROM = the free ROM). Slide « Demo: the DSP lies about the cell ».
 . "$BASE/ti/scene-lib.sh"
