@@ -22,11 +22,11 @@ camp 120; phase 1; sleep 3
 
 cap "harvard.sh cgi  ·  the cell as the mobile sees it, as the network has it, and what the DSP forces: nothing yet"
 hlog harvard.log cgi
-cap "$(lu harvard.log | grep -a -E 'the mobile:|the network:|forced in the DSP' | sed 's/^ *//' | paste -sd'·' | sed 's/·/  ·  /g')"
+cap "$(lu harvard.log | grep -a -E 'the mobile:|the network:|forced in the DSP' | sed 's/^ *//' | paste -sd'|' | sed 's/|/  ·  /g')"
 sleep 5
 cap "harvard.sh cgi 1 2 3 4  ·  the DSP rewrites MCC, MNC, LAC and cell id in the system information it hands to the ARM"
 hlog harvard.log cgi 1 2 3 4
-cap "$(lu harvard.log | grep -a -E 'registered with CGI|back on the real cell' | sed 's/^ *//' | tail -2 | paste -sd'·' | sed 's/·/  ·  /g')"
+cap "$(lu harvard.log | grep -a -E 'registered with CGI|back on the real cell' | sed 's/^ *//' | tail -2 | paste -sd'|' | sed 's/|/  ·  /g')"
 sleep 6
 cap "harvard.sh cgi 1 2 3 4 keep  ·  the lie holds until cgi off"
 hlog harvard.log cgi 1 2 3 4 keep

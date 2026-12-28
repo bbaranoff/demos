@@ -8,7 +8,7 @@
 #   hlog F CMD  harvard.sh CMD, recorded to $W/F (script(1) keeps the colours; grep -a reads it)
 #   lu F        $W/F without colours nor \r
 ecrans() {
-  tmux -L "$SOCK" split-window -h -d -t rec:qosmocon -l 50% "tail -n +1 -F $W/mobile.log | $COUPE 95"
+  tmux -L "$SOCK" split-window -h -d -t rec:qosmocon -l 50% "tail -n +1 -F $W/mobile.log | $COUPE 140"
   tmux -L "$SOCK" set -g status on
   tmux -L "$SOCK" set -g status-interval 1
   tmux -L "$SOCK" set -g status-style 'bg=#0b2a0b,fg=#ffd75f,bold'

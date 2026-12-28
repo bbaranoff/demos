@@ -32,6 +32,6 @@ cap "after: $(lu harvard.log | grep -a -o '[0-9]* lines written by the phone')  
 camp 60
 vty 'show ms' > after.txt
 sleep 2
-cap "$(grep -E 'cell selection|mobility' after.txt | sed 's/^ *//' | paste -sd'·' | sed 's/·/  ·  /g')"
+cap "$(grep -E 'cell selection|mobility' after.txt | sed 's/^ *//' | paste -sd'|' | sed 's/|/  ·  /g')"
 sleep 5
 phase end
