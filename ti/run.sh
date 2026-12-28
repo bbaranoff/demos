@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# ti/run.sh NAME: records a TI-mode demo of the bench (the DSP: c54x_exe on TI's mask ROM, dspcon),
-# scene NAME/scene.sh, video NAME/videos/NAME.mp4. Demos: arm (the ARM under gdb), dsp-onoff.
+# ti/run.sh NAME: records a demo of the bench in TI mode (the DSP: c54x_exe on TI's mask ROM, dspcon)
+# or, with DSPCON_ROM pointing at the free ROM's images, in free mode (osmo-all --rom-free pbx).
+# Scene NAME/scene.sh, video NAME/videos/NAME.mp4. Demos: arm, dsp-onoff, dsp-dump (TI); chaos, fake-cell (free).
 #   ti/run.sh NAME               record, then the MP4
 #   ti/run.sh NAME --mp4-only    the MP4 again from NAME/videos/raw.mkv and NAME/logs/phases
 # The bench is up in TI mode: osmo-all pbx (interface with pont_dsp.py, Osmocom network, Asterisk).
@@ -12,7 +13,7 @@
 # Then each stretch is sped up as the scene asked (logs/phases): commun/montage.py.
 # Needs: Xvfb xterm xdotool ffmpeg tmux gdb-multiarch, harvard.sh of c54x_exe ($HARVARD).
 set -euo pipefail
-NAME=${1:?NAME (arm, dsp-onoff)}
+NAME=${1:?NAME (arm, dsp-onoff, dsp-dump, chaos, fake-cell)}
 BASE="$(cd "$(dirname "$0")/.." && pwd)"; HERE="$BASE/$NAME"; TI="$BASE/ti"
 [ -f "$HERE/scene.sh" ] || { echo "ti/run.sh: no $HERE/scene.sh" >&2; exit 1; }
 SOCK=ti-$NAME; DPY=:77; FS=${FS:-17}
@@ -48,7 +49,7 @@ fin() {
   for n in dspcon qosmocon mobile; do                 # the order osmo-all starts them in
     [ -n "${AVANT[$n]:-}" ] && tmux respawn-window -k -t "osmo-all:$n" "${AVANT[$n]}"
   done
-  for f in dspcon.log qosmocon.log mobile.log phases; do cp "$W/$f" "$HERE/logs/" 2>/dev/null || true; done
+  for f in dspcon.log qosmocon.log mobile.log harvard.log harvard-before.log after.txt phases; do cp "$W/$f" "$HERE/logs/" 2>/dev/null || true; done
   rm -rf "$W"
 }
 trap fin EXIT
@@ -56,7 +57,8 @@ arret_tel
 { echo "date_utc: $(date -u +%Y-%m-%dT%H:%M:%SZ)  host: $(hostname -s) ($(. /etc/os-release; echo "$PRETTY_NAME"))"
   dpkg-query -W qosmo c54x-exe osmo-banc-interface osmo-bts-trx 2>/dev/null || true
   echo "harvard.sh: $HARVARD ($(git -C "$(dirname "$HARVARD")" rev-parse --short HEAD 2>/dev/null))"
-  echo "ROM: TI 3606, $(sha256sum /root/.cache/dspcon/rom/calypso_dsp.PROM0.bin 2>/dev/null | cut -c1-16) PROM0"
+  ROMD=${DSPCON_ROM:-/root/.cache/dspcon/rom}; case $ROMD in *rom-libre*) r="free ROM ($ROMD)" ;; *) r="TI 3606" ;; esac
+  echo "ROM: $r, $(sha256sum "$ROMD/calypso_dsp.PROM0.bin" 2>/dev/null | cut -c1-16) PROM0"
   echo "sound: $PULSE_SERVER, gsm_audio.monitor; screen: Xvfb $DPY 1920x1080, xterm DejaVu Sans Mono $FS"; } > "$HERE/logs/run.log"
 
 Xvfb "$DPY" -screen 0 1920x1080x24 -nolisten tcp >/dev/null 2>&1 & XPID=$!
@@ -64,7 +66,7 @@ export DISPLAY=$DPY; for _ in $(seq 50); do xdotool getdisplaygeometry >/dev/nul
 tmux -L "$SOCK" kill-server 2>/dev/null || true
 cat > "$W/main.sh" <<M
 #!/usr/bin/env bash
-W=$W HERE=$HERE BASE=$BASE TI=$TI SOCK=$SOCK HARVARD=$HARVARD PULSE_SERVER=$PULSE_SERVER DISPLAY=$DPY bash $HERE/scene.sh; echo \$? > $W/rc
+W=$W HERE=$HERE BASE=$BASE TI=$TI SOCK=$SOCK HARVARD=$HARVARD DSPCON_ROM=${DSPCON_ROM:-} PULSE_SERVER=$PULSE_SERVER DISPLAY=$DPY bash $HERE/scene.sh; echo \$? > $W/rc
 tmux -L $SOCK kill-server
 M
 cat > "$W/tmux.sh" <<T
