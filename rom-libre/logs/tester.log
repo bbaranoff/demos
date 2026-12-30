@@ -1,7 +1,8 @@
+  [voc] vocodeur FR natif (libgsm)
 dsp_tester : ROM rom (API 3606), 300000 insn/trame, BSIC 7 ; l'ARM et la BTS sont simules, rien n'est envoye au dehors
-[PASS    ] boot       -              chargeur : BL_STATUS=1 apres 256 insn ; demarrage 0x7000 -> IDLE en 1812 insn ; version API 3606 f001
-[PASS    ] idle       0 (aucune)     100 trames, 99 IT trame ; 183 insn/trame en moyenne, max 186 ; trames finies hors IDLE : 0 ; d_error_status : 0
-[PASS    ] checksum   33 CHECKSUM    R0 a_pm=f001 483c 0000 d_task_md=33 | R1 a_pm=0000 0000 0000 d_task_md=0 | patch (API 0x08DB)=f001
+[PASS    ] boot       -              chargeur : BL_STATUS=1 apres 256 insn ; demarrage 0x7000 -> IDLE en 1818 insn ; version API 3606 f001
+[PASS    ] idle       0 (aucune)     100 trames, 99 IT trame ; 195 insn/trame en moyenne, max 198 ; trames finies hors IDLE : 0 ; d_error_status : 0
+[PASS    ] checksum   33 CHECKSUM    R0 a_pm=f001 8a84 0000 d_task_md=33 | R1 a_pm=0000 0000 0000 d_task_md=0 | patch (API 0x08DB)=f001
 [PASS    ] fb0        5 FB, mode 0   essai 0 : recherche des fn=4 -> FB0 att=7 TOA=7505 (residu -18 symb.) PM=563 angle=-1 (-1 Hz) SNR=16384 ; FCCH deduite 10
                                       essai 1 : recherche des fn=23 -> FB0 att=8 TOA=8755 (residu -18 symb.) PM=563 angle=-1 (-1 Hz) SNR=16384 ; FCCH deduite 30
                                       essai 2 : recherche des fn=50 -> FB0 att=2 TOA=1255 (residu -18 symb.) PM=563 angle=-1 (-1 Hz) SNR=16384 ; FCCH deduite 51
@@ -45,6 +46,7 @@ dsp_tester : ROM rom (API 3606), 300000 insn/trame, BSIC 7 ; l'ARM et la BTS son
                                                 flux de 160 bits : 1111111100111010010010110111111110011001101010100011110000011101001011101001000010110000011000001111111111111111111111111111111111111111111111111111111111111111 (burst a l'offset 8)
                                       RACH : 5/5 codages (36 bits) = gsm0503_rach_ext_encode ; 5/5 access-bursts complets dans le script TSP de la ROM
 [PASS    ] tx-sdcch   12 DUL         SDCCH/4 n0 montant (DUL, comme osmocom-bb) : 6/6 blocs identiques a gsm0503_xcch_encode (24/24 bursts, 0 non emis) ; burst final dans le script TSP : 24/24
+  [a5-trace] new Kc 123456789abcdef0 A5/1 COUNT fn=37 bts=0 d=99 (calc 0)
 [PASS    ] tx-sdcch-a5 12 DUL + A5    SDCCH/4 n0 montant chiffre A5/1 (DUL) : 6/6 blocs identiques a gsm0503_xcch_encode + A5 (24/24 bursts, 0 non emis) ; burst final dans le script TSP : 24/24
 [PASS    ] rach-v     10 RACH        RACH : 320/320 vecteurs (64 BSIC x RA 00/ff/55/aa + 64 aleatoires) = gsm0503_rach_ext_encode
 [PASS    ] tx-sdcch-v 12 DUL         SDCCH/4 montant, 208 vecteurs, serie 0 (fn 0) : 16/16 blocs identiques a gsm0503_xcch_encode (64/64 bursts, 0 non emis) ; burst final dans le script TSP : 64/64
@@ -76,19 +78,48 @@ dsp_tester : ROM rom (API 3606), 300000 insn/trame, BSIC 7 ; l'ARM et la BTS son
                                       sigma 36000 (Es/N0  -4.6 dB) : ROM   0/100 blocs justes,  6152 erreurs canal | hote   0/100,  7458 erreurs canal sur 45600 bits
                                       courbe : ./rx-bruit.csv (pas de seuil de reussite)
 [PASS    ] rx-tch-fr  13+14 TCHT/A   TCH/F parole FR descendante : parole 169/169 trames justes dans a_dd_0 (0 fausses ou sans B_BLUD) ; FACCH/F 42/42 blocs justes dans a_fd (0 FIRE KO ou sans B_BLUD, 0 contenu faux) ; SACCH/TF 8/8 blocs justes dans a_cd (0 FIRE KO ou sans B_BLUD, 0 contenu faux)
+  [a5-trace] new Kc 1f2e3d4c5b6a7988 A5/1 COUNT fn=2 bts=0 d=99 (calc 0)
+  [a5-trace] fn=521 d: -3:0 -2:0 -1:0 0:0 +1:0 +2:0 +3:0 hors:0 sans:500
 [PASS    ] rx-a5      13+14 TCHT/A + A5 A5/1 descendant (Kc 1f2e3d4c5b6a7988) : TCH/F parole FR descendante : parole 169/169 trames justes dans a_dd_0 (0 fausses ou sans B_BLUD) ; FACCH/F 42/42 blocs justes dans a_fd (0 FIRE KO ou sans B_BLUD, 0 contenu faux) ; SACCH/TF 8/8 blocs justes dans a_cd (0 FIRE KO ou sans B_BLUD, 0 contenu faux)
+[PASS    ] tx-tch-f96 13+14 TCHT/A   TCH/F9.6 montant, 208 blocs de 240 bits + SACCH/TF : 209 blocs charges ; bursts parole identiques : 812/812 (0 non emis) ; SACCH/TF : 39/39 bursts identiques a gsm0503_xcch_encode (0 non emis) ; burst final dans le script TSP : 851/851
+[PASS    ] tx-f96-facch 13+14 TCHT/A   TCH/F9.6 montant, 208 blocs, un FACCH/F par-dessus un bloc sur 4 + SACCH/TF : 209 blocs charges ; bursts FACCH identiques : 812/812 (0 non emis) ; SACCH/TF : 39/39 bursts identiques a gsm0503_xcch_encode (0 non emis) ; burst final dans le script TSP : 851/851
+[PASS    ] rx-tch-f96 13+14 TCHT/A   TCH/F9.6 descendant, 1 bloc sur 5 vole par un FACCH/F : data 209/209 blocs justes dans a_dd_0 (0 faux ou sans B_BLUD) ; FACCH/F 42/42 blocs justes dans a_fd (0 FIRE KO ou sans B_BLUD, 0 contenu faux) ; SACCH/TF 8/8 blocs justes dans a_cd (0 FIRE KO ou sans B_BLUD, 0 contenu faux)
+  [a5-trace] new Kc 1f2e3d4c5b6a7988 A5/1 COUNT fn=2 bts=0 d=99 (calc 0)
+  [a5-trace] fn=521 d: -3:0 -2:0 -1:0 0:0 +1:0 +2:0 +3:0 hors:0 sans:500
+[PASS    ] rx-f96-a5  13+14 TCHT/A + A5 A5/1 descendant (Kc 1f2e3d4c5b6a7988) : TCH/F9.6 descendant, 1 bloc sur 5 vole par un FACCH/F : data 209/209 blocs justes dans a_dd_0 (0 faux ou sans B_BLUD) ; FACCH/F 42/42 blocs justes dans a_fd (0 FIRE KO ou sans B_BLUD, 0 contenu faux) ; SACCH/TF 8/8 blocs justes dans a_cd (0 FIRE KO ou sans B_BLUD, 0 contenu faux)
 [PASS    ] rx-facch   13+14 TCHT/A   TCH/F signalisation descendante : FACCH/F 211/211 blocs justes dans a_fd (0 FIRE KO ou sans B_BLUD, 0 contenu faux) ; SACCH/TF 8/8 blocs justes dans a_cd (0 FIRE KO ou sans B_BLUD, 0 contenu faux)
+  [voc] natif : 0 trames decodees, 1 codees
 [PASS    ] tx-facch   13+14 TCHT/A   TCH/F signalisation, FACCH/F 208 blocs + SACCH/TF : 209 blocs charges ; bursts FACCH identiques : 832/832 (0 non emis) ; SACCH/TF : 39/39 bursts identiques a gsm0503_xcch_encode (0 non emis) ; burst final dans le script TSP : 871/871
+  [voc] natif : 0 trames decodees, 1 codees
 [PASS    ] tx-tch-trou 13+14 TCHT/A   TCH/F parole FR, un bloc sur 3 sans trame de l'ARM (silence attendu) + SACCH/TF : 209 blocs charges ; bursts parole identiques : 832/832 (0 non emis) ; SACCH/TF : 39/39 bursts identiques a gsm0503_xcch_encode (0 non emis) ; burst final dans le script TSP : 871/871
+  [voc] natif : 0 trames decodees, 1 codees
 [PASS    ] tx-tch-fr  13+14 TCHT/A   TCH/F parole FR, 208 trames (ordre TI) + SACCH/TF : 209 blocs charges ; bursts parole identiques : 832/832 (0 non emis) ; SACCH/TF : 39/39 bursts identiques a gsm0503_xcch_encode (0 non emis) ; burst final dans le script TSP : 871/871
+  [voc] natif : 0 trames decodees, 1 codees
 [FAIL    ] tx-tch-efr 13+14 TCHT/A   TCH/F parole EFR, 208 trames (ordre TI) + SACCH/TF : 209 blocs charges ; bursts parole identiques : 0/832 (0 non emis) ; SACCH/TF : 39/39 bursts identiques a gsm0503_xcch_encode (0 non emis) ; burst final dans le script TSP : 39/871
                                       1er ecart : parole bloc 1, fn 8 (fn%13=8) : 1 bits faux sur 116 (dont 0 bits de vol)
                                       1er ecart TSP : parole bloc 1, fn 8 : burst normal absent du script TSP
+  [voc] natif : 0 trames decodees, 1 codees
+[PASS    ] tx-voc     13+14 TCHT/A   TCH/F parole FR, vocodeur de la ROM en marche sans micro : 209 blocs, 0 bursts emis
+  [voc] natif : 0 trames decodees, 1 codees
 [PASS    ] tx-l1phy   13+14 TCHT/A   parole FR montante codee par la ROM (micro sur le port voix, 37440 echantillons) : 231/231 trames sur l'air == gsm_encode (libgsm) ; lecture du micro : 231 blocs a la suite, 0 ruptures ; compteur IT 20 de la ROM faux : 0
+  [voc] natif : 1 trames decodees, 0 codees
 [PASS    ] rx-l1phy   13+14 TCHT/A   TCH/F parole FR descendante : parole 211/211 trames justes dans a_dd_0 (0 fausses ou sans B_BLUD) ; FACCH/F 0/0 blocs justes dans a_fd (0 FIRE KO ou sans B_BLUD, 0 contenu faux) ; SACCH/TF 8/8 blocs justes dans a_cd (0 FIRE KO ou sans B_BLUD, 0 contenu faux) ; mode l1phy : parametres decodes par la ROM == gsm_explode des trames recues : 210/210 blocs ; haut-parleur (DXR) : 34006/34006 echantillons == gsm_decode (libgsm) des 213 blocs de l'anneau, a la suite
 [PASS    ] tx-sacch-tch 14 TCHA        SACCH/TF 200 blocs (TCH/F en parole FR) : 4803 blocs charges ; bursts parole identiques : 19208/19208 (0 non emis) ; SACCH/TF : 805/805 bursts identiques a gsm0503_xcch_encode (0 non emis) ; burst final dans le script TSP : 20013/20013
 [PASS    ] rach-c     10 RACH        l1rom RACH contre la ROM : 320 vecteurs ; 36 bits = 0x3f8a : 320 ; burst de 88 bits dans le script TSP : 320 ; tache non vue : 0
 [PASS    ] dcch-c     12 DUL         l1rom SDCCH montant contre la ROM : 832 bursts (208 blocs) ; = ROM : 832 ; = gsm0503_xcch_encode : 832 ; non emis par l1rom : 0
+  [a5-trace] new Kc 0000000000000000 A5/1 COUNT fn=37 bts=0 d=99 (calc 0)
+  [a5-trace] new Kc ffffffffffffffff A5/1 COUNT fn=853 bts=0 d=99 (calc 64)
+  [a5-trace] new Kc 5555555555555555 A5/1 COUNT fn=1669 bts=0 d=99 (calc 128)
+  [a5-trace] new Kc aaaaaaaaaaaaaaaa A5/1 COUNT fn=2485 bts=0 d=99 (calc 192)
+  [a5-trace] new Kc 14602dedac32b06b A5/1 COUNT fn=3301 bts=0 d=99 (calc 256)
+  [a5-trace] new Kc 21e9df2b0d64f67f A5/1 COUNT fn=4117 bts=0 d=99 (calc 320)
+  [a5-trace] new Kc 90a1813e0375679f A5/1 COUNT fn=4933 bts=0 d=99 (calc 384)
+  [a5-trace] new Kc 1edc9c2e774593ee A5/1 COUNT fn=5749 bts=0 d=99 (calc 448)
+  [a5-trace] new Kc 23bda8b694a900fb A5/1 COUNT fn=6565 bts=0 d=99 (calc 512)
+  [a5-trace] new Kc 47d3d389c64f28a4 A5/1 COUNT fn=7381 bts=0 d=99 (calc 576)
+  [a5-trace] new Kc 6bf8c8f8740a30ab A5/1 COUNT fn=8197 bts=0 d=99 (calc 640)
+  [a5-trace] new Kc 34fa03c6e49f2883 A5/1 COUNT fn=9013 bts=0 d=99 (calc 704)
+  [a5-trace] new Kc be2fcccc4c241fb5 A5/1 COUNT fn=2715277 bts=0 d=99 (calc 768)
 [PASS    ] tx-a5-v    12 DUL + A5    SDCCH/4 montant A5/1, 208 vecteurs, 13 Kc, serie 0 (fn 0) : 16/16 blocs identiques a gsm0503_xcch_encode + A5 (64/64 bursts, 0 non emis) ; burst final dans le script TSP : 64/64
                                       SDCCH/4 montant A5/1, 208 vecteurs, 13 Kc, serie 1 (fn 810) : 16/16 blocs identiques a gsm0503_xcch_encode + A5 (64/64 bursts, 0 non emis) ; burst final dans le script TSP : 64/64
                                       SDCCH/4 montant A5/1, 208 vecteurs, 13 Kc, serie 2 (fn 1626) : 16/16 blocs identiques a gsm0503_xcch_encode + A5 (64/64 bursts, 0 non emis) ; burst final dans le script TSP : 64/64
@@ -103,4 +134,4 @@ dsp_tester : ROM rom (API 3606), 300000 insn/trame, BSIC 7 ; l'ARM et la BTS son
                                       SDCCH/4 montant A5/1, 208 vecteurs, 13 Kc, serie 11 (fn 8970) : 16/16 blocs identiques a gsm0503_xcch_encode + A5 (64/64 bursts, 0 non emis) ; burst final dans le script TSP : 64/64
                                       SDCCH/4 montant A5/1, 208 vecteurs, 13 Kc, serie 12 (fn 2715240) : 16/16 blocs identiques a gsm0503_xcch_encode + A5 (64/64 bursts, 0 non emis) ; burst final dans le script TSP : 64/64
                                       SDCCH/4 montant A5/1, 208 vecteurs, 13 Kc : 13/13 series entierement justes, 208 blocs dans les series justes sur 208
-bilan : 30 PASS, 1 FAIL, 0 NON-IMPL
+bilan : 35 PASS, 1 FAIL, 0 NON-IMPL

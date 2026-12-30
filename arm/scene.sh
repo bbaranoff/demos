@@ -2,7 +2,7 @@
 # arm: the ARM under gdb. TI mode (the DSP: c54x_exe on TI's ROM). The phone boots and camps; then
 # harvard.sh, through gdb-telnet (gdb-multiarch on QEMU's gdbstub), stops the layer 1 firmware,
 # writes "hello a 40c3" into its RAM and calls its own puts(): the line comes out of the firmware's
-# console (qosmocon), in colour. gdb lets go, harvard.sh checks that the ARM runs again.
+# console (qosmocon), in colour. gdb lets go, the mobile's state shows that the ARM runs again.
 # Played by ti/run.sh arm. Slide « Demo: the ARM, under gdb ».
 . "$BASE/ti/scene-lib.sh"
 cd "$W"
@@ -19,7 +19,7 @@ vue main; phase 1
 say "The ARM: layer 1 of OsmocomBB in QEMU, under gdb (gdb-telnet, telnet 44444)"
 run "harvard.sh gdb fn"
 say "gdb stops the firmware, writes hello a 40c3 into its RAM, calls its puts(), lets go"
-run "harvard.sh demo arm hello"
+run "harvard.sh gdb demo hello"
 sleep 2
 vue qosmocon; sleep 8
 vue main

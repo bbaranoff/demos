@@ -30,6 +30,9 @@ W=$(mktemp -d -p /var/tmp "ti-$NAME.XXXXXX")
 PS=${PULSE_SERVER:-}; for s in ${PS#unix:} /run/user/*/pulse/native; do [ -S "$s" ] && PULSE_SERVER="unix:$s" pactl info >/dev/null 2>&1 && { export PULSE_SERVER="unix:$s"; break; }; done
 [ -n "${PULSE_SERVER:-}" ] || { echo "ti/run.sh: no sound server" >&2; exit 1; }
 pactl list short sinks | grep -qw gsm_audio || { echo "ti/run.sh: no gsm_audio sink (interface makes it)" >&2; exit 1; }
+# the sound server remembers a sink's mute and volume by name: gsm_audio muted once comes back muted, and
+# its monitor, which is what we record, gives only zeros
+for k in gsm_audio gsm_mic; do pactl list short sinks | grep -qw "$k" || continue; pactl set-sink-mute "$k" 0; pactl set-sink-volume "$k" 100%; done
 
 # osmo-all's phone windows, to start them again as they were
 declare -A AVANT=()
@@ -40,6 +43,12 @@ fi
 arret_tel() { for n in mobile qosmocon qemu-system-arm dspcon c54x_exe; do pkill -x "$n" 2>/dev/null || true; done
               for i in $(seq 25); do pgrep -x 'mobile|qosmocon|qemu-system-arm|dspcon|c54x_exe' >/dev/null || break; sleep 0.2; done
               rm -f /tmp/osmocom_l2; }
+# tmux gives the command back quoted ("bash -c '...'"): unquoted here, or the window starts a program of
+# that whole name, dies, and the phone stays off for the next demo. A window already closed: a new one
+fenetre_tel() { local c=$2
+  case $c in \"*\") c=${c#\"}; c=${c%\"}; c=$(printf '%s\n' "$c" | sed 's/\\\\\$/$/g; s/\\\(["\\$`]\)/\1/g') ;; esac   # nothing expanded: it holds $(seq ...)
+  tmux respawn-window -k -t "osmo-all:$1" "$c" 2>/dev/null || tmux new-window -d -t osmo-all: -n "$1" "$c" \
+    || echo "ti/run.sh: window osmo-all:$1 not restored" >&2; }
 XPID=""; FPID=""
 fin() {
   [ -n "$FPID" ] && kill -TERM "$FPID" 2>/dev/null && wait "$FPID" 2>/dev/null
@@ -49,7 +58,7 @@ fin() {
   # the logs first: set -e also rules this trap, and a respawn can fail (a window of osmo-all gone)
   for f in dspcon.log qosmocon.log mobile.log harvard.log harvard-before.log after.txt captions phases; do cp "$W/$f" "$HERE/logs/" 2>/dev/null || true; done
   for n in dspcon qosmocon mobile; do                 # the order osmo-all starts them in
-    [ -z "${AVANT[$n]:-}" ] || tmux respawn-window -k -t "osmo-all:$n" "${AVANT[$n]}" 2>/dev/null || true
+    [ -z "${AVANT[$n]:-}" ] || fenetre_tel "$n" "${AVANT[$n]}" || true
   done
   rm -rf "$W"
 }

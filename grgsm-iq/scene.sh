@@ -64,7 +64,7 @@ run "vty 'sms 1 10001 Hello from qosmo, gr-gsm mode' | grep -v '^sms'"
 vue mobile; attendre 40 'RP-ACK|SMS.*(sent|ACK)' "$W/mobile.log"; sleep 3
 vue main
 say "SMS from the network (MT): the MSC sends hello 40c3 to the phone"
-run "msc 'subscriber msisdn 100101 sms sender msisdn 10001 send hello 40c3' | grep -v '^subscriber'"
+run "msc 'subscriber imsi 001010001000001 sms sender msisdn 10001 send hello 40c3' | grep -v '^subscriber'"
 vue mobile; attendre 60 'hello 40c3|RX SMS|SMS deliver' "$W/mobile.log"; sleep 3
 vue main
 run "tail -2 /root/.osmocom/bb/sms.txt"

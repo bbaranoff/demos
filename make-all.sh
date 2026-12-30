@@ -11,7 +11,7 @@
 #         mp4    every MP4 from its cast + audio: callouts (key lines large, headings in English), each typed
 #                command at least 0.5 s on screen (cast_speedup.py --cmd-hold), sound in sync
 #         sync   videos, casts, logs, audio and scripts into the talk repo; the logs the slides quote into quarto/logs
-#         slides tools/excerpts.sh (tools/rom-a5.sh if the ROM dump is there), tools/script.py, quarto render
+#         slides tools/excerpts.sh (tools/rom-a5.sh if the ROM dump is there), tools/values.py (the numbers of the slides, from the takes), tools/script.py, quarto render
 #         video  the deck as a video (tools/deck-video.py): 5 s per step, demo videos in full with their sound,
 #                in the deck's navigation order -> /opt/GSM/demos/deck/videos/deck.mp4
 # Not here: the uplink bonus (the speaker says hello 40c3: osmo/uplink-live.sh), logs/demo2-core.txt (MSC/HLR VTY dump of a second demo2 run).
@@ -65,12 +65,12 @@ for s in $STEPS; do
   case $s in
     images-omo)
       # From blank: no layer from the cache, base images pulled again. osmo-minioperator is built from the
-      # public repos (BUILD_DEB=1: qosmo and c54x_exe compiled at QOSMO_REF / C54X_EXE_REF, default: their GitHub
-      # HEAD), calypso-demo2 by its build.sh. demo1 and toa23 start from ubuntu:24.04 in their own scripts.
+      # public repos (BUILD_DEB=1: qosmo and c54x_exe compiled at QOSMO_REF / C54X_EXE_REF, default: their
+      # tag 40c3), calypso-demo2 by its build.sh. demo1 and toa23 start from ubuntu:24.04 in their own scripts.
       say "images from blank (docker build --no-cache --pull)"
       need_docker; need_apt git ca-certificates
-      QREF=${QOSMO_REF:-$(git ls-remote https://github.com/bbaranoff/qosmo HEAD | cut -f1)}
-      CREF=${C54X_EXE_REF:-$(git ls-remote https://github.com/bbaranoff/c54x_exe HEAD | cut -f1)}
+      QREF=${QOSMO_REF:-40c3}
+      CREF=${C54X_EXE_REF:-40c3}
       OREF=${OMO_REF:-$(git ls-remote https://github.com/bbaranoff/osmo-minioperator HEAD | cut -f1)}
       echo "  osmo-minioperator $OREF, qosmo $QREF, c54x_exe $CREF"
       W=$(mktemp -d); git init -q "$W/omo"; git -C "$W/omo" fetch -q --depth 1 https://github.com/bbaranoff/osmo-minioperator "$OREF"; git -C "$W/omo" checkout -q FETCH_HEAD
@@ -125,7 +125,7 @@ for s in $STEPS; do
       say "slides"
       need_quarto; need_py
       (cd "$Q" && { [ -e "${PROM0:-/opt/GSM/calypso_dsp.PROM0.bin}" ] && tools/rom-a5.sh || echo "  rom-a5.sh skipped (no ROM dump here)"; }
-       tools/excerpts.sh && python3 -I tools/script.py && quarto render talk.qmd) ;;
+       tools/excerpts.sh && { [ ! -f tools/values.py ] || python3 -I tools/values.py; } && python3 -I tools/script.py && quarto render talk.qmd) ;;
     video)
       say "deck video"
       need_playwright; need_ffmpeg

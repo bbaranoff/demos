@@ -12,6 +12,12 @@ run fetch bbaranoff/c54x_exe c54x_exe "$C54X_EXE_REF"
 run fetch bbaranoff/qosmo qosmo "$QOSMO_REF"
 run fetch osmocom/osmocom-bb osmocom-bb "$OSMOCOM_BB_REF"
 run fetch bbaranoff/osmo-ppa osmo-ppa "$OSMO_PPA_REF"
+say "libosmocore: Ubuntu 24.04 has 1.7, too old for TCH/F9.6; the commit of the PPA"
+run "read -r _ url sha < <(grep ^libosmocore osmo-ppa/c54x/SOURCES); echo \$sha"
+run "git init -q libosmocore && git -C libosmocore fetch -q --depth 1 \$url \$sha && git -C libosmocore checkout -q FETCH_HEAD"
+echo 1.12.1 > libosmocore/.tarball-version     # as the PPA does: a shallow clone has no tag to name its version
+run "(cd libosmocore && autoreconf -fi && ./configure --disable-doxygen --disable-pcsc --disable-libusb --disable-libmnl --disable-uring --disable-gnutls --disable-systemd-logging --disable-utilities --disable-gb --disable-external-tests && make -j\$(nproc) install && ldconfig) > libosmocore.log 2>&1 || { tail -20 libosmocore.log; false; }"
+run pkg-config --modversion libosmocoding
 say "GNU binutils for the TI C54x, from Ubuntu's binutils-source (2.42)"
 run tar xf /usr/src/binutils/binutils-2.42.tar.xz
 run "mkdir tic54x && cd tic54x && ../binutils-2.42/configure --target=tic54x-coff --disable-nls --disable-werror --disable-gdb --disable-sim MAKEINFO=true >/dev/null 2>&1 && make -j\$(nproc) all-gas all-binutils all-ld MAKEINFO=true >/dev/null 2>&1 && cd .."

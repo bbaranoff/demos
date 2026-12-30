@@ -23,7 +23,8 @@ montage() { python3 -I "$HERE/../commun/montage.py" "$HERE"; }   # videos/raw.mk
 [ "${1:-}" = --mp4-only ] && { montage; exit; }
 
 pgrep -f 'pont/pont.py' >/dev/null || { echo "run.sh: the bridge is not pont.py: osmo-all --no-rom pbx (or interface --grgsm)" >&2; exit 1; }
-systemctl is-active -q osmo-msc asterisk || { echo "run.sh: network or Asterisk down: osmo-all --no-rom pbx" >&2; exit 1; }
+# Asterisk is asked itself: osmo-all may start it outside systemd
+systemctl is-active -q osmo-msc && asterisk -rx "core show uptime" >/dev/null 2>&1 || { echo "run.sh: network or Asterisk down: osmo-all --no-rom pbx" >&2; exit 1; }
 command -v Xvfb xterm xdotool ffmpeg tmux grgsm_livemon grgsm_capture grgsm_decode >/dev/null
 W=$(mktemp -d -p /var/tmp grgsm-iq.XXXXXX)
 
@@ -31,9 +32,15 @@ PS=${PULSE_SERVER:-}; for s in ${PS#unix:} /run/user/*/pulse/native; do [ -S "$s
 [ -n "${PULSE_SERVER:-}" ] || { echo "run.sh: no sound server" >&2; exit 1; }
 MODS=""
 for k in gsm_audio gsm_mic; do pactl list short sinks | grep -qw "$k" || MODS="$MODS $(pactl load-module module-null-sink sink_name=$k rate=8000 channels=1)"; done
+# the sound server remembers a sink's mute and volume by name: gsm_audio muted once comes back muted, and
+# its monitor, which is what we record, gives only zeros
+for k in gsm_audio gsm_mic; do pactl set-sink-mute "$k" 0; pactl set-sink-volume "$k" 100%; done
 
 arret_tel() { for n in mobile qosmocon qemu-system-arm; do pkill -x "$n" 2>/dev/null || true; done
               for i in $(seq 25); do pgrep -x 'mobile|qosmocon|qemu-system-arm' >/dev/null || break; sleep 0.2; done; rm -f /tmp/osmocom_l2; }
+# a window of osmo-all closes when its program is killed and its final « read » fails: then a new one
+fenetre_tel() { tmux respawn-window -k -t "osmo-all:$1" "$2" 2>/dev/null || tmux new-window -d -t osmo-all: -n "$1" "$2" \
+                || echo "run.sh: window osmo-all:$1 not restored" >&2; }
 XPID=""; FPID=""
 fin() {
   [ -n "$FPID" ] && kill -TERM "$FPID" 2>/dev/null && wait "$FPID" 2>/dev/null
@@ -41,12 +48,13 @@ fin() {
   pkill -f "grgsm_livemon --args=rtl_tcp=127.0.0.1:1234" 2>/dev/null || true
   [ -n "$XPID" ] && kill "$XPID" 2>/dev/null
   arret_tel
+  # the evidence first: under set -e, whatever fails below would end the trap before it
+  cp "$W/qosmocon.log" "$W/mobile.log" "$W/phases" "$W/grgsm-decode.out" "$HERE/logs/" 2>/dev/null || true
   for m in $MODS; do pactl unload-module "$m" 2>/dev/null || true; done
   if tmux has-session -t osmo-all 2>/dev/null; then
-    tmux respawn-window -k -t osmo-all:qosmocon "bash -c 'qosmocon -D none 2>&1 | tee /tmp/osmo-all/qosmocon.log; read _'"
-    tmux respawn-window -k -t osmo-all:mobile "bash -c 'until ss -lxH | grep -qw /tmp/osmocom_l2; do sleep 0.2; done; sleep 1; mobile -c /root/.osmocom/bb/mobile_grgsm.cfg 2>&1 | tee /tmp/osmo-all/mobile.log; read _'"
+    fenetre_tel qosmocon "bash -c 'qosmocon -D none 2>&1 | tee /tmp/osmo-all/qosmocon.log; read _'"
+    fenetre_tel mobile "bash -c 'until ss -lxH | grep -qw /tmp/osmocom_l2; do sleep 0.2; done; sleep 1; mobile -c /root/.osmocom/bb/mobile_grgsm.cfg 2>&1 | tee /tmp/osmo-all/mobile.log; read _'"
   fi
-  cp "$W/qosmocon.log" "$W/mobile.log" "$W/phases" "$W/grgsm-decode.out" "$HERE/logs/" 2>/dev/null || true
   rm -rf "$W"
 }
 trap fin EXIT
